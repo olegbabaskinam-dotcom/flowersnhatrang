@@ -371,17 +371,18 @@ function ntParts(now) {
 }
 function pad(n) { return n < 10 ? "0" + n : "" + n; }
 function isoDate(t) { return t.y + "-" + pad(t.mo) + "-" + pad(t.d); }
-function isClosedDeliveryDate(iso) { return iso >= "2026-10-17" && iso <= "2026-10-20"; } // Вьетнамский женский день
+function isClosedDeliveryDate(iso) { return iso === "2026-12-02"; } // 02.12.2026 не работаем (Олег)
+var DEC_TXT = "🌸 Здравствуйте! 1 декабря до 15:00 и весь день 2 декабря онлайн-оформление заказов закрыто. С 3 декабря работаем в обычном режиме, с 07:00 до 21:00. Спасибо за понимание!";
 function skipClosedDeliveryDate(base) {
   while (isClosedDeliveryDate(base.getUTCFullYear() + "-" + pad(base.getUTCMonth() + 1) + "-" + pad(base.getUTCDate()))) base.setUTCDate(base.getUTCDate() + 1);
   return base;
 }
 function specialOrderClosed(now) {
   var t = ntParts(now), d = isoDate(t);
-  return false; // 17–20.10 закрыты только даты
+  return (d === "2026-12-01" && t.h < 15) || d === "2026-12-02"; // онлайн-оформление закрыто 01.12 до 15:00 и весь день 02.12; 03.12 само открывается
 }
 function updateSpecialOrderUi() {
-  var t = ntParts(), d = isoDate(t), active = d >= "2026-10-17" && d <= "2026-10-20";
+  var t = ntParts(), d = isoDate(t), active = false; // плашка 01–02.12 — только по нажатию «Оформить заказ»
   var notice = document.getElementById("specialScheduleNotice");
   if (notice) {
     notice.classList.toggle("hidden", !active);
@@ -389,7 +390,8 @@ function updateSpecialOrderUi() {
   }
   var btn = document.getElementById("submitBtn"), closed = specialOrderClosed();
   if (btn) {
-    if (closed) { if (!btn.dataset.normalText) btn.dataset.normalText = btn.textContent; btn.disabled = true; btn.textContent = "Онлайн-заказы закрыты до 21 октября"; }
+    if (!closed) { var pq = document.getElementById("closedPlaque"); if (pq) pq.classList.add("hidden"); }
+    if (false) {}
     else if (btn.dataset.normalText) { btn.disabled = false; btn.textContent = btn.dataset.normalText; delete btn.dataset.normalText; }
   }
 }
@@ -412,11 +414,11 @@ async function rebuildTimes() {
   if (inp.value && inp.value < MIN_DATE) inp.value = MIN_DATE;
   var selectedDate = inp.value;
   var adjusted = isClosedDeliveryDate(selectedDate);
-  if (adjusted) inp.value = "2026-10-21";
+  if (adjusted) inp.value = "2026-12-03";
   var dateNotice = document.getElementById("dateScheduleNotice");
   if (dateNotice) {
     var message = isClosedDeliveryDate(selectedDate)
-      ? "🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября."
+      ? DEC_TXT
       : "";
     dateNotice.classList.toggle("hidden", !message);
     dateNotice.textContent = message;
@@ -425,6 +427,7 @@ async function rebuildTimes() {
   var zone = window.__zoneKey;
   if (!zone || window.__outside) { sel.innerHTML = '<option value="">Сначала укажите адрес на карте</option>'; hint.textContent = "Сначала укажите адрес на карте"; return; }
   var startMin = ((inp.value === MIN_DATE) ? MIN_START : 7) * 60;
+  if (inp.value === "2026-12-01") startMin = Math.max(startMin, 15 * 60); // 01.12 доставка только с 15:00
   sel.innerHTML = '<option value="">Загружаем свободное время…</option>'; hint.textContent = "Загружаем свободное время…";
   var myDate = inp.value;
   try {
@@ -592,8 +595,8 @@ function submitOrder(e) {
   if (document.getElementById("website").value) return;
   var err = document.getElementById("err1"); err.textContent = "";
   var form = e.target;
-  if (specialOrderClosed()) { err.textContent = "19 и 20 октября не работаем — Вьетнамский женский день (аналог 8 марта). 21 октября возобновляем работу в обычном режиме."; updateSpecialOrderUi(); return; }
-  if (isClosedDeliveryDate(document.getElementById("deliveryDate").value)) { err.textContent = "🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября."; return; }
+  if (specialOrderClosed()) { var pq = document.getElementById("closedPlaque"); if (pq) { pq.textContent = DEC_TXT; pq.classList.remove("hidden"); pq.scrollIntoView({ behavior: "smooth", block: "center" }); } return; }
+  if (isClosedDeliveryDate(document.getElementById("deliveryDate").value)) { err.textContent = DEC_TXT; return; }
 
   var its = cartRead();
   if (!its.length) { err.textContent = "Корзина пуста."; return; }

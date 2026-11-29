@@ -86,6 +86,7 @@ var I18N_RAW={
  special_closed:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
  special_closed_btn:{ru:"Онлайн-заказы закрыты до 21 октября",en:"Online ordering closed until October 21",ko:"10월 21일까지 온라인 주문 마감"},
  special_delivery_closed:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
+ special_dec:{ru:"🌸 Здравствуйте! 1 декабря до 15:00 и весь день 2 декабря онлайн-оформление заказов закрыто. С 3 декабря работаем в обычном режиме, с 07:00 до 21:00. Спасибо за понимание!",en:"🌸 Hello! Online ordering is closed on December 1 until 15:00 and all day on December 2. From December 3 we work as usual, 07:00–21:00. Thank you for understanding!",ko:"🌸 안녕하세요! 12월 1일 15:00까지, 12월 2일은 하루 종일 온라인 주문이 마감됩니다. 12월 3일부터 평소대로 07:00~21:00 운영합니다. 양해해 주셔서 감사합니다!"},
  special_date_sep3:{ru:"Здравствуйте! 3 сентября заказы принимаем только до 14:00. 4 сентября мы не работаем. Спасибо за понимание 🌸",en:"Hello! On September 3, we accept orders only until 14:00. We are closed on September 4. Thank you for understanding 🌸",ko:"안녕하세요! 9월 3일 주문은 14:00까지만 접수합니다. 9월 4일은 휴무입니다. 양해해 주셔서 감사합니다 🌸"},
  special_date_sep4:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
  help:{ru:"💬 Есть вопросы или нужна помощь с выбором и оформлением? Напишите нам лично — ответим быстро:",en:"💬 Questions or need help choosing and ordering? Message us directly — we reply fast:",ko:"💬 궁금한 점이 있거나 선택·주문에 도움이 필요하신가요? 바로 메시지 주세요 — 빠르게 답변드립니다:"},
@@ -643,6 +644,7 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
              style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 
       <button type="submit" class="btn" id="submitBtn" data-i18n="submitBtn">Оформить заказ → перейти к оплате</button>
+      <div class="note hidden" id="closedPlaque" style="margin-top:12px;margin-bottom:0;text-align:center"></div>
       <div class="err" id="err1"></div>
     </form>
   </section>
@@ -1181,23 +1183,24 @@ function ntParts(now){
 }
 function pad(n){return n<10?'0'+n:''+n}
 function isoDate(t){return t.y+'-'+pad(t.mo)+'-'+pad(t.d)}
-function isClosedDeliveryDate(iso){return iso>='2026-10-17'&&iso<='2026-10-20'} // Вьетнамский женский день
+function isClosedDeliveryDate(iso){return iso==='2026-12-02'} // 02.12.2026 не работаем (Олег)
 function skipClosedDeliveryDate(base){
   while(isClosedDeliveryDate(base.getUTCFullYear()+'-'+pad(base.getUTCMonth()+1)+'-'+pad(base.getUTCDate()))) base.setUTCDate(base.getUTCDate()+1);
   return base;
 }
 function specialOrderClosed(now){
   const t=ntParts(now), d=isoDate(t);
-  return false; // 17–20.10 закрыты только даты, на 21+ онлайн открыт
+  return (d==='2026-12-01'&&t.h<15)||d==='2026-12-02'; // онлайн-оформление закрыто 01.12 до 15:00 и весь день 02.12; 03.12 само открывается
 }
 function updateSpecialOrderUi(){
-  const t=ntParts(), d=isoDate(t), active=d>='2026-10-17'&&d<='2026-10-20';
+  const t=ntParts(), d=isoDate(t), active=false; // плашка 01–02.12 показывается только по нажатию «Оформить заказ»
   const notice=document.getElementById('specialScheduleNotice');
   if(notice){ notice.classList.toggle('hidden',!active); notice.textContent=specialOrderClosed()?tr('special_closed'):tr('special_schedule'); }
   const btn=document.getElementById('submitBtn');
   if(btn&&!currentId){
     const closed=specialOrderClosed();
-    if(closed){ if(!btn.dataset.normalText) btn.dataset.normalText=btn.textContent; btn.disabled=true; btn.textContent=tr('special_closed_btn'); }
+    if(!closed){ var pq=document.getElementById('closedPlaque'); if(pq) pq.classList.add('hidden'); }
+    if(false){}
     else if(btn.dataset.normalText){ btn.disabled=false; btn.textContent=tr('submitBtn'); delete btn.dataset.normalText; }
   }
 }
@@ -1223,17 +1226,18 @@ async function rebuildTimes(){
   if(inp.value && inp.value<MIN_DATE){ inp.value=MIN_DATE; }
   const selectedDate=inp.value;
   const adjusted=isClosedDeliveryDate(selectedDate);
-  if(adjusted) inp.value='2026-10-21';
+  if(adjusted) inp.value='2026-12-03';
   const dateNotice=document.getElementById('dateScheduleNotice');
   if(dateNotice){
-    const key=isClosedDeliveryDate(selectedDate)?'special_date_sep4':'';
+    const key=isClosedDeliveryDate(selectedDate)?'special_dec':'';
     dateNotice.classList.toggle('hidden',!key);
     dateNotice.textContent=key?tr(key):'';
   }
   const sel=document.getElementById('deliveryTime'); const hint=document.getElementById('timeHint');
   const zone=window.__zoneKey;
   if(!zone || window.__outside){ sel.innerHTML='<option value="">'+tr('time_need_addr')+'</option>'; hint.textContent=tr('time_need_addr'); return; }
-  const startMin=((inp.value===MIN_DATE)?MIN_START:7)*60;
+  let startMin=((inp.value===MIN_DATE)?MIN_START:7)*60;
+  if(inp.value==='2026-12-01') startMin=Math.max(startMin,15*60); // 01.12 доставка только с 15:00
   sel.innerHTML='<option value="">'+tr('time_loading')+'</option>'; hint.textContent=tr('time_loading');
   const myDate=inp.value;
   try{
@@ -1505,8 +1509,8 @@ form.addEventListener('submit',async e=>{
   if(document.getElementById('website').value) return;
   const btn=document.getElementById('submitBtn'), err=document.getElementById('err1');
   err.textContent="";
-  if(!currentId && specialOrderClosed()){ err.textContent=tr('special_closed'); updateSpecialOrderUi(); return; }
-  if(isClosedDeliveryDate(form.deliveryDate.value)){ err.textContent=tr('special_delivery_closed'); return; }
+  if(!currentId && specialOrderClosed()){ var pq=document.getElementById('closedPlaque'); if(pq){ pq.textContent=tr('special_dec'); pq.classList.remove('hidden'); pq.scrollIntoView({behavior:'smooth',block:'center'}); } return; }
+  if(isClosedDeliveryDate(form.deliveryDate.value)){ err.textContent=tr('special_dec'); return; }
   if(window.Cart){ var its=Cart.items(); if(its.length){
     var hc=its.some(function(x){return /(^|\s)cakes(\s|$)/.test(x.cat);});
     var ho=its.some(function(x){return !/(^|\s)cakes(\s|$)/.test(x.cat);});
