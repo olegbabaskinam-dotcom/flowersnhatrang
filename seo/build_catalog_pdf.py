@@ -810,7 +810,8 @@ def draw_gifts(c, F, t, lang, by):
     h3 = y - 76
     box(M, y, CW, h3, accent=True); head("crown", G["t4"], xL, y, CW)
     PH3 = min(110, h3 - 128)
-    photos(pick("t4"), xL, y - 46 - PH3, CW - 32, PH3)
+    w4 = min(CW - 32, PH3 * 0.75 * 3 + 12)   # фото 3:4 без лишнего размытого фона, по центру
+    photos(pick("t4"), M + (CW - w4) / 2, y - 46 - PH3, w4, PH3)
     yy = y - 46 - PH3 - 20
     sub_in(xL, yy); yy -= 18
     gift_lines(c, F, [("card", G["card"]), ("cry", G["cry"])], xL, yy, half, size=9.5, lead=17, ic=13)
