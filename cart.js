@@ -67,6 +67,28 @@
   };
   window.Cart = Cart;
 
+  /* 05.12.2026: смена цен. Корзина в браузере клиента сверяется с /products.json при каждом открытии страницы:
+     цены и категории обновляются на актуальные, снятые с продажи товары (25 роз и комбо с ними) удаляются. */
+  var REMOVED = ["101-rozovaya-roza-25-belyh-roz-2-tary-shar", "101-rozovaya-roza-v-korzine-51-25-25-roz-tort", "151-fioletovaya-roza-fioletovaya-upakovka-25-persikovyh-roz", "2-nabora-sharov-m-zolotoy-serebryanyy-4-buketa", "25-belo-rozovaya-roza-belaya-upakovka-3-folgirovannyh-shara", "25-belo-rozovyh-roz-rozovaya-upakovka", "25-belo-rozovyh-roz-shokoladnyy-tort", "25-belyh-roz", "25-belyh-roz-krasnaya-upakovka-3-shara", "25-belyh-roz-pirozhnoe-otkrytka", "25-belyh-roz-rozovaya-lenta", "25-belyh-roz-v-yarkoy-upakovke", "25-krasnyh-roz", "25-krasnyh-roz-belaya-upakovka-7-krasnyh-sharov-serdec", "25-malinovyh-roz-v-upakovke", "25-nezhno-rozovaya-roza-belaya-upakovka-otkrytka", "25-oranzhevaya-roza-belaya-upakovka", "25-persikovyh-roz-7-rozovo-bezhevyh-sharov", "25-persikovyh-roz-tort-glazur", "25-rozovo-persikovyh-roz-v-upakovke", "25-rozovyh-pionovidnyh-roz", "25-rozovyh-roz", "25-rozovyh-roz-3-gelievyh-shara-serdca", "25-rozovyh-roz-belaya-upakovka-shokoladnyy-tort", "25-rozovyh-roz-i-nabor-sharov-cifry-25", "25-rozovyh-roz-i-nabor-sharov-s", "25-rozovyh-roz-shokoladnyy-tort-podarki", "25-rozovyh-roz-v-upakovke", "51-belo-rozovaya-roza-25-persikovyh-roz-shar-tara-otkrytka", "51-korallovaya-roza-25-krasnyh-roz-belaya-upakovka", "51-krasnaya-i-2-buketa-25-rozovyh-roz", "7-folgirovannyh-sharov-tort-25-nezhno-rozovyh-roz", "nabor-sharov-l-101-krasnaya-51-belaya-25-rozovyh", "nabor-sharov-s-7-serdec-25-malinovyh-roz", "nabor-sharov-s-7-serdec-25-roz", "nabor-shary-cifry-25-belyh-roz-tort", "nezhnyy-sbornyy-25-krasnyh-25-rozovo-persik", "nezhnyy-sbornyy-buket-25-rozovo-persikovyh-roz", "sbornyy-buket-51-belaya-roza-evkalipt-eustomy-25-rozovyh-roz-tort", "stilnaya-sbornaya-korzina-101-rozovaya-25-rozovaya-eustoma", "stilnyy-sbornyy-3-buketa-roz", "svyazka-9-rozovo-krasnyh-serdec-25-rozovyh-roz"];
+  function baseId(id) { return String(id || "").split("~")[0]; }
+  (function syncCart() {
+    try {
+      var c = read(); if (!c.length) return;
+      var c1 = c.filter(function (x) { return REMOVED.indexOf(baseId(x.id)) < 0; });
+      if (c1.length !== c.length) write(c1);
+      fetch("/products.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+        var P = {}; (d.products || []).forEach(function (p) { P[p.slug] = p; });
+        var c2 = read(), ch = false;
+        c2.forEach(function (x) {
+          var p = P[baseId(x.id)]; if (!p || x.cat === "addon") return;
+          if (p.price_vnd && x.price !== p.price_vnd) { x.price = p.price_vnd; ch = true; }
+          var cat = (p.cats || []).join(" "); if (cat && x.cat !== cat) { x.cat = cat; ch = true; }
+        });
+        if (ch) write(c2);
+      }).catch(function () {});
+    } catch (e) {}
+  })();
+
   window.fmtMoney = function (vnd, cur) {
     var r = window.FLW_CFG.rates[cur] || 1, s = window.FLW_CFG.sym[cur] || "₫";
     var v = vnd / r;
@@ -127,7 +149,7 @@
     btn.style.cssText = "display:block;width:" + w + ";margin:" + m + ";padding:" + (wide ? "14px" : "11px") + ";border:none;border-radius:.75rem;background:" + ROSE + ";color:#fff;font:700 " + (wide ? "15px" : "13px") + " system-ui;cursor:pointer";
     btn.addEventListener("mouseenter", function () { btn.style.background = ROSE_D; });
     btn.addEventListener("mouseleave", function () { btn.style.background = ROSE; });
-    btn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); Cart.add(d); toast(L().added + " " + d.name); });
+    btn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var x = d.get ? d.get() : d; Cart.add(x); toast(L().added + " " + x.name); });
     return btn;
   }
   function injectButtons() {
@@ -145,6 +167,28 @@
     });
   }
 
+  // 05.12.2026: корзины с буквой/цифрой — поле «другая буква или цифра» (ровно 1 символ: A–Z или 0–9)
+  var LETTER = ["101-rozovyh-roz-korzina-bukva-k", "101-rozovaya-roza-korzina-bukva-n", "101-rozovaya-roza-korzina-bukva-a", "101-krasnaya-roza-korzina-cifra-1", "101-malinovaya-roza-korzina-bukva-v", "101-rozovaya-korzina-k-101-rozovaya-fioletovaya-upakovka-nabor-sharov-s"];
+  var LTX = {
+    ru: { q: "🔤 Нужна другая буква или цифра? Укажите один символ: латинская буква A–Z или цифра 0–9", ph: "M", tag: "буква/цифра" },
+    en: { q: "🔤 Need a different letter or number? Enter one character: a letter A–Z or a digit 0–9", ph: "M", tag: "letter/number" },
+    ko: { q: "🔤 다른 글자나 숫자가 필요하신가요? 한 글자만 입력해 주세요: 영문 A–Z 또는 숫자 0–9", ph: "M", tag: "글자/숫자" }
+  };
+  function letterBox(pb, d) {
+    var t = LTX[pageLang()];
+    var w = document.createElement("div"); w.className = "flw-letter";
+    w.style.cssText = "margin:0 0 12px;padding:12px 14px;border:1.5px dashed #e3a5b4;border-radius:.9rem;background:#fff7f9;font:14px/1.4 system-ui,-apple-system,sans-serif;color:#57534e";
+    w.innerHTML = '<label for="flwLetter" style="display:block;font-weight:600;margin-bottom:8px">' + t.q + '</label>' +
+      '<input id="flwLetter" type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + t.ph + '" style="width:5.5rem;text-align:center;font:700 22px system-ui;padding:8px;border:1.5px solid #e3c4cd;border-radius:.6rem;text-transform:uppercase">';
+    var inp = w.querySelector("input");
+    inp.addEventListener("input", function () { var v = (inp.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 1); if (inp.value !== v) inp.value = v; });
+    pb.parentNode.insertBefore(w, pb.nextSibling);
+    return function () {
+      var v = (inp.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 1);
+      if (!v) return d;
+      return { id: d.id + "~" + v, name: d.name + " · " + t.tag + " «" + v + "»", price: d.price, img: d.img, cat: d.cat };
+    };
+  }
   // страница товара (detail): цена в .price-box
   function injectProductPage() {
     var pb = document.querySelector(".price-box");
@@ -158,6 +202,12 @@
     var img = document.querySelector(".pcard-slide");
     var d = { id: id, name: h1 ? h1.textContent.trim() : "Товар", price: price,
               img: img ? img.getAttribute("src") : "", cat: /^(tort|cake)/.test(id) ? "cakes" : "" };
+    if (LETTER.indexOf(id) >= 0) {
+      d.get = letterBox(pb, d);
+      var lb = document.querySelector(".flw-letter");
+      lb.parentNode.insertBefore(mkBtn(d, true), lb.nextSibling);
+      return;
+    }
     pb.parentNode.insertBefore(mkBtn(d, true), pb.nextSibling);
   }
 
@@ -226,7 +276,7 @@
    LATEX / LATEX_ONLY — тот же список, что в catalog-*.html, build_site.py, tg/app.js, build_category_landings.py.
    ============================================================ */
 (function () {
-  var LATEX = ["zolotye-cifry-33-10-rezinovyh-sharov-miks", "nabor-sharov-s-2-cifry-10-sharov", "101-belaya-roza-korzina-shary-serdca", "101-belaya-roza-rozovaya-upakovka-cifry-25-sharov", "35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "101-rozovaya-roza-korzina-25-persikovyh-roz-15-sharov", "yarkaya-sbornaya-korzina-15-rozovyh-sharov", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto", "svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca"];
+  var LATEX = ["zolotye-cifry-33-10-rezinovyh-sharov-miks", "nabor-sharov-s-2-cifry-10-sharov", "101-belaya-roza-korzina-shary-serdca", "35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "yarkaya-sbornaya-korzina-15-rozovyh-sharov", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto", "svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca"];
   var LATEX_ONLY = ["35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto"];
   var T = {"ru": {"f": ["Фольгированные шары", "летают в среднем 7 дней"], "l": ["Резиновые шары", "летают в среднем 12 часов"]},
            "en": {"f": ["Foil balloons", "float about 7 days on average"], "l": ["Latex balloons", "float about 12 hours on average"]},

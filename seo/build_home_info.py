@@ -48,7 +48,7 @@ for fn, lang in (("index.html", "ru"), ("index-en.html", "en"), ("index-kr.html"
 
 # ===== 22.10.2026: блок «🎁 Подарки к заказу» — на главных (сразу после «Основной информации»)
 # и в каталогах catalog-ru/en/ko (перед товарами, после витрины SHOWCASE). Идемпотентно: <!--GIFTS-START--> … <!--GIFTS-END-->.
-# Тексты = страница 3 PDF-каталога 6.0 (GIFTS в build_catalog_pdf.py), фото 25/51/101 = INFO_PICK (белые/розовые/красные).
+# Тексты = страница «Подарки к заказу» PDF-каталога (GIFTS в build_catalog_pdf.py), фото 51/101 = INFO_PICK, 151/сборные/от 3 млн = GIFT_PICK.
 import csv, sys
 sys.path.insert(0, os.path.join(ROOT, "seo"))
 from build_catalog_pdf import GIFTS, INFO_PICK, GIFT_PICK
@@ -71,11 +71,12 @@ def gifts_html(lang):
     h = lambda e, t: f'<h3 class="font-serif" style="font-size:21px;font-weight:700;color:#1a1a1a;margin:0;display:flex;gap:8px;align-items:center"><span>{e}</span>{t}</h3>'
     ul = lambda items: '<ul style="list-style:none;padding:0;margin:12px 0 0">' + "".join(li(e, t) for e, t in items) + '</ul>'
     inn = f'<div style="color:#a94f63;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:16px">{G["in"]}</div>'
-    c1 = f'<div style="{card}">{h("🌹", G["t1"])}{row("r25",500000)}{row("r51",1000000)}{inn}{ul([("💌",G["card"]),("💎",G["cry"])])}</div>'
-    c2 = (f'<div style="{card}">{h("🌹", G["t2"])}{row("r101",1500000)}'
+    # 05.12.2026: подарки по СУММЕ заказа (без доп-товаров): до 1,5 млн · от 1,5 млн · от 3 млн
+    c1 = f'<div style="{card}">{h("🌹", G["t1"])}{row("r51",600000)}{row("r101",1000000)}{inn}{ul([("💌",G["card"]),("💎",G["cry"])])}</div>'
+    c2 = (f'<div style="{card}">{h("🌹", G["t2"])}'
+          f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px"><b style="font-size:15px;color:#57534e">{G["r151"]}</b>{chip(P(1500000))}</div>{ph("r151", GIFT_PICK["r151"], G["r151"])}'
           f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px"><b style="font-size:15px;color:#57534e">💐 {G["mixed"]}</b>{chip(P(1500000))}</div>{ph("mixed", GIFT_PICK["mixed"], G["mixed"])}'
           f'{inn}{ul([("💌",G["card"]),("💎",G["cry"]),("🎈",G["bal"])])}</div>')
-    c3 = f'<div style="{card}">{h("🎈", G["t3"])}<div style="color:#78716c;font-size:13.5px;margin-top:4px">{G["t3s"]}</div>{ph("t3", GIFT_PICK["t3"], G["t3"])}{inn}{ul([("💌",G["card"]),("💎",G["cry"]),("🏺",G["tara"])])}</div>'
     c4 = (f'<div style="{card}background:linear-gradient(160deg,#fff7f9,#fdecf1);border:1.5px solid #c0687a;">{h("👑", G["t4"])}{ph("t4", GIFT_PICK["t4"], G["t4"])}'
           f'{inn}{ul([("💌",G["card"]),("💎",G["cry"]),("🎈",G["bt"]),("🧸",G["toy"])])}</div>')
     return ('<section id="gifts" style="padding:10px 16px 40px;max-width:1024px;margin:0 auto;width:100%;">'
@@ -83,8 +84,9 @@ def gifts_html(lang):
             f'<p style="text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a94f63;margin:0 0 8px;">{_KICK[lang]}</p>'
             f'<h2 class="font-serif" style="text-align:center;font-size:clamp(28px,4.6vw,40px);font-weight:700;color:#1a1a1a;margin:0;">🎁 {G["title"]}</h2>'
             '<div style="width:90px;height:2px;background:#c9a36b;margin:14px auto 26px;"></div>'
-            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:start">{c1}{c2}{c3}{c4}</div>'
-            f'<p style="text-align:center;color:#8f4659;font-weight:600;font-size:15px;margin:22px 0 0">🧸 {G["toys"]}</p>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:start">{c1}{c2}{c4}</div>'
+            f'<p style="text-align:center;color:#57534e;font-size:14px;margin:20px 0 0">{G["sum"]}</p>'
+            f'<p style="text-align:center;color:#8f4659;font-weight:600;font-size:15px;margin:10px 0 0">🧸 {G["toys"]}</p>'
             f'<p style="text-align:center;color:#78716c;font-size:13.5px;margin:6px 0 0">{_CART[lang]}</p>'
             '</div></section>')
 

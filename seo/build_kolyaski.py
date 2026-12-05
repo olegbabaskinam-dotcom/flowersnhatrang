@@ -3,7 +3,7 @@
 
 kolyaski*.html — ГЛАВНАЯ раздела (как torty/balloons): сетка позиций (коляски, манежи…) + условия.
 catalog/<slug>-<ru|en|ko>.html — страница каждой позиции (фото, цены, характеристики, условия).
-Шапка/подвал: раздел — из podarki*.html, позиция — из catalog/25-rozovyh-roz-*.html.
+Шапка/подвал: раздел — из podarki*.html, позиция — из catalog/51-rozovaya-roza-v-upakovke-*.html.
 Новая позиция: добавить словарь в STROLLERS (+ фото в img/products/<slug>/) и перезапустить скрипт.
 Цены аренды — PRICES (VND), ₽/$ считаются по правилам сайта (₽ курс 280 вверх до 100, $ = /25000).
 """
@@ -305,13 +305,13 @@ def category(lang):
 
 def product(lang, s):
     t, x = T[lang], EXTRA[lang]
-    srcp = f"catalog/25-rozovyh-roz-{lang}.html"
+    srcp = f"catalog/51-rozovaya-roza-v-upakovke-{lang}.html"
     head, header, footer = parts(srcp)
     header = re.sub(r'<script type="application/ld\+json">.*?</script>', "", header, flags=re.S)
     files = PFILES(s["slug"]); fn = files[lang]; url = f"{DOMAIN}/{fn}"
     for l2 in ("ru", "en", "ko"):
-        header = header.replace(f'href="25-rozovyh-roz-{l2}.html"', f'href="{s["slug"]}-{l2}.html"')
-    cl = [(f"{DOMAIN}/catalog/25-rozovyh-roz-{l2}.html\"", f"{DOMAIN}/{files[l2]}\"") for l2 in ("ru", "en", "ko")]
+        header = header.replace(f'href="51-rozovaya-roza-v-upakovke-{l2}.html"', f'href="{s["slug"]}-{l2}.html"')
+    cl = [(f"{DOMAIN}/catalog/51-rozovaya-roza-v-upakovke-{l2}.html\"", f"{DOMAIN}/{files[l2]}\"") for l2 in ("ru", "en", "ko")]
     name = s["name"][lang]
     title = f"{name} — {t['h1']}"
     desc = f"{name}. " + t["desc"]

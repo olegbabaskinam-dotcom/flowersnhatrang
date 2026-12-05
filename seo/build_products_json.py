@@ -30,7 +30,7 @@ def product_cats(slug, name_ru):
     cats = []
     for num in re.findall(r'(\d+)\s*[а-яё-]*\s*роз', n):
         v = int(num)
-        c = "r101" if v >= 101 else ("r51" if v == 51 else ("r25" if v == 25 else None))
+        c = "r101" if v >= 101 else ("r51" if v == 51 else None)  # 05.12.2026: 25 роз сняты
         if c and c not in cats:
             cats.append(c)
     has_balloons = ("shar" in s) or ("шар" in n)
@@ -60,7 +60,7 @@ def product_cats(slug, name_ru):
         cats.insert(0, "mixed")  # id157/id160: сборная корзина в комбо
     # 22.10.2026 (Олег): несколько букетов в одном товаре = КОМБО. В разделах 25/51/101 — только одиночные букеты,
     # всё составное — только в «Комбо-наборах» (иначе люди путаются). 'multi' = несколько букетов одной категории.
-    if "сборн" in n and any(c in cats for c in ("r25", "r51", "r101")) and "mixed" not in cats:
+    if "сборн" in n and any(c in cats for c in ("r51", "r101")) and "mixed" not in cats:
         cats.insert(0, "mixed")
     if len(re.findall(r'(\d+)\s*[а-яё-]*\s*роз', n)) >= 2 and len(cats) == 1:
         cats.append("multi")
@@ -167,7 +167,6 @@ def main():
         {"key": "all",      "label": "Все"},
         {"key": "r101",     "label": "101 роза"},
         {"key": "r51",      "label": "51 роза"},
-        {"key": "r25",      "label": "25 роз"},
         {"key": "mixed",    "label": "Сборные букеты"},
         {"key": "balloons", "label": "Шары"},
         {"key": "nabory",   "label": "Наборы"},

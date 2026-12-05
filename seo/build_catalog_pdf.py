@@ -81,7 +81,7 @@ L = {
         "title": "КАТАЛОГ", "sub": "Русскоязычная доставка цветов,\nшаров и подарков в Нячанге",
         "toc": "Содержание", "items": "товаров", "pages": "стр.",
         "site": "flowers-nha-trang.online", "price_cur": "₫",
-        "cats": {"r25":"25 роз","r51":"51 роза","r101":"101 роза","mixed":"Сборные букеты",
+        "cats": {"r51":"51 роза","r101":"101 роза","mixed":"Сборные букеты",
                  "nabory":"Подарочные наборы","prazdnik":"Готовые наборы для праздника",
                  "cakes":"Торты","balloons":"Гелиевые шары","combo":"Комбо-наборы","addon":"Дополнения к заказу"},
         "brand":"Surprise Service Nha Trang", "made":"День в день — при заказе до 17:00",
@@ -90,7 +90,7 @@ L = {
         "title": "CATALOG", "sub": "Flowers, balloons & gifts\ndelivery in Nha Trang",
         "toc": "Contents", "items": "items", "pages": "pp.",
         "site": "flowers-nha-trang.online", "price_cur": "₫",
-        "cats": {"r25":"25 Roses","r51":"51 Roses","r101":"101 Roses","mixed":"Mixed Bouquets",
+        "cats": {"r51":"51 Roses","r101":"101 Roses","mixed":"Mixed Bouquets",
                  "nabory":"Gift Sets","prazdnik":"Festive Ready Sets",
                  "cakes":"Cakes","balloons":"Helium Balloons","combo":"Combo Sets","addon":"Order Add-ons"},
         "brand":"Surprise Service Nha Trang", "made":"Same-day delivery — order by 17:00",
@@ -99,7 +99,7 @@ L = {
         "title": "카탈로그", "sub": "나트랑 꽃·풍선·선물 배달",
         "toc": "목차", "items": "개", "pages": "페이지",
         "site": "flowers-nha-trang.online", "price_cur": "₫",
-        "cats": {"r25":"장미 25송이","r51":"장미 51송이","r101":"장미 101송이","mixed":"믹스 꽃다발",
+        "cats": {"r51":"장미 51송이","r101":"장미 101송이","mixed":"믹스 꽃다발",
                  "nabory":"선물 세트","prazdnik":"축하 세트",
                  "cakes":"케이크","balloons":"헬륨 풍선","combo":"콤보 세트","addon":"추가 상품"},
         "brand":"Surprise Service Nha Trang", "made":"당일 배달 — 17:00까지 주문",
@@ -113,7 +113,7 @@ INFO = {
            "boxes": [("Время работы", "07:00 – 21:00", "ежедневно · Камрань 07:00–20:00"),
                      ("Заказ на сегодня", "до 17:00", "день в день · все зоны")],
            "pos_h": "Основные позиции",
-           "pos": ["25 роз", "51 роза", "101 роза", "Сборные букеты", "Гелиевые шары", "Подарки", "Оформление праздников"],
+           "pos": ["51 роза", "101 роза", "Сборные букеты", "Гелиевые шары", "Подарки", "Оформление праздников"],
            "zones_h": "Зоны доставки",
            "zones": {"center": "Центр Нячанга", "north": "Крайний север", "west": "Запад",
                      "south": "Ближний юг", "camranh": "Камрань"},
@@ -129,7 +129,7 @@ INFO = {
            "boxes": [("Working hours", "07:00 – 21:00", "daily · Cam Ranh 07:00–20:00"),
                      ("Same-day orders", "until 17:00", "same day · all zones")],
            "pos_h": "Main products",
-           "pos": ["25 roses", "51 roses", "101 roses", "Mixed bouquets", "Helium balloons", "Gifts", "Party decor"],
+           "pos": ["51 roses", "101 roses", "Mixed bouquets", "Helium balloons", "Gifts", "Party decor"],
            "zones_h": "Delivery zones",
            "zones": {"center": "Nha Trang center", "north": "Far north", "west": "West",
                      "south": "Near south", "camranh": "Cam Ranh"},
@@ -145,7 +145,7 @@ INFO = {
            "boxes": [("영업시간", "07:00 – 21:00", "매일 / 깜라인 07:00–20:00"),
                      ("당일 주문", "17:00까지", "당일 배달 · 전 지역")],
            "pos_h": "주요 상품",
-           "pos": ["장미 25송이", "장미 51송이", "장미 101송이", "믹스 꽃다발", "헬륨 풍선", "선물", "파티 데코"],
+           "pos": ["장미 51송이", "장미 101송이", "믹스 꽃다발", "헬륨 풍선", "선물", "파티 데코"],
            "zones_h": "배달 지역",
            "zones": {"center": "나트랑 중심", "north": "최북단", "west": "서쪽",
                      "south": "남쪽 인근", "camranh": "깜라인"},
@@ -238,15 +238,15 @@ def draw_info(c, F, t, lang):
     c.drawCentredString(PW/2, 26, t["brand"] + "  ·  " + t["site"])
     c.showPage()
 
-CAT_ORDER = ["r25","r51","r101","mixed","nabory","prazdnik","cakes","balloons","combo","addon"]
+CAT_ORDER = ["r51","r101","mixed","nabory","prazdnik","cakes","balloons","combo","addon"]
 # Каталог 5.0: стр.3 «Основная информация» — категории, по 3 главных фото разных позиций
-INFO_CATS = ["r25","r51","r101","mixed","balloons","cakes","nabory","prazdnik"]
+INFO_CATS = ["r51","r101","mixed","balloons","cakes","nabory","prazdnik","combo"]
 INFO2 = {"ru": {"title": "Основная информация", "sub": "Что мы доставляем — основные категории"},
          "en": {"title": "Key information", "sub": "What we deliver — main categories"},
          "ko": {"title": "기본 안내", "sub": "배달 상품 — 주요 카테고리"}}
 
 # стр.3: вручную выбранные позиции — 3 РАЗНЫХ цвета в каждой категории (решение Олега 26.09)
-INFO_PICK = {"r25": ["2","1","3"], "r51": ["25","19","58"], "r101": ["49","18","33"],
+INFO_PICK = {"r51": ["25","19","58"], "r101": ["49","18","33"],
              "mixed": ["16","14","56"], "balloons": ["57","55","163"]}
 
 def pick_info_items(items, k=3, cat=None):
@@ -686,33 +686,33 @@ def draw_cat_header(c, F, t, cat, n):
     c.drawRightString(PW-M-18, top+band_h/2-3, f"{n} {t['items']}")
     return top - 16   # y для первой карточки
 
-# ---------- Каталог 6.0: стр.3 «Подарки к заказу» (22.10.2026) ----------
-# 3 фото 25/51/101 (белые/розовые/красные, INFO_PICK) + уровни подарков. Иконки — seo/_icons/*.png (Noto Emoji).
+# ---------- стр.3 «Подарки к заказу» (05.12.2026: по СУММЕ заказа, без 25 роз) ----------
+# 3 уровня: до 1 500 000 ₫ (51/101 роза) · от 1 500 000 ₫ (151 роза / сборный букет) · от 3 000 000 ₫. Иконки — seo/_icons/*.png (Noto Emoji).
 GIFTS = {
  "ru": {"title": "Подарки к заказу", "sub": "Чем больше заказ — тем больше подарков",
         "in": "В подарок:", "card": "Открытка с вашим текстом", "cry": "Гранулы-кристаллы для свежести цветов",
-        "bal": "Фольгированный гелиевый шар на выбор (летает до 7 дней)", "tara": "Тара для букета — вместо шара",
+        "bal": "Фольгированный гелиевый шар на выбор (летает до 7 дней)",
         "bt": "Шар или тара для букета на выбор", "toy": "Мягкая игрушка на выбор",
-        "t1": "25 и 51 роза", "t2": "101 роза или сборный букет", "mixed": "Сборный букет",
-        "t3": "101 роза или сборный букет + набор шаров", "t3s": "наборы S / M / L, цифры и т.п.",
+        "t1": "Заказ до 1 500 000 ₫", "t2": "Заказ от 1 500 000 ₫", "mixed": "Сборный букет",
         "t4": "Заказ от 3 000 000 ₫", "toys": "Мягкие игрушки — 300 000 ₫, можно купить отдельно",
-        "r25": "25 роз", "r51": "51 роза", "r101": "101 роза"},
+        "sum": "Сумма — все товары заказа (букеты, шары, торты, наборы), кроме доп-товаров",
+        "r51": "51 роза", "r101": "101 роза", "r151": "151 роза"},
  "en": {"title": "Gifts with your order", "sub": "The bigger the order — the more gifts",
         "in": "Free gifts:", "card": "Greeting card with your text", "cry": "Water crystals to keep flowers fresh",
-        "bal": "Foil helium balloon of your choice (floats up to 7 days)", "tara": "Vase for the bouquet — instead of the balloon",
+        "bal": "Foil helium balloon of your choice (floats up to 7 days)",
         "bt": "Balloon or vase for the bouquet — your choice", "toy": "Soft toy of your choice",
-        "t1": "25 and 51 roses", "t2": "101 roses or a mixed bouquet", "mixed": "Mixed bouquet",
-        "t3": "101 roses or a mixed bouquet + a balloon set", "t3s": "sets S / M / L, numbers, etc.",
+        "t1": "Orders under 1,500,000 ₫", "t2": "Orders from 1,500,000 ₫", "mixed": "Mixed bouquet",
         "t4": "Orders from 3,000,000 ₫", "toys": "Soft toys — 300,000 ₫, also sold separately",
-        "r25": "25 roses", "r51": "51 roses", "r101": "101 roses"},
+        "sum": "The total counts all items in the order (bouquets, balloons, cakes, sets) except add-ons",
+        "r51": "51 roses", "r101": "101 roses", "r151": "151 roses"},
  "ko": {"title": "주문 선물", "sub": "주문이 클수록 선물도 더 많아져요",
         "in": "선물:", "card": "원하시는 문구의 카드", "cry": "꽃을 싱싱하게 유지하는 워터 크리스탈",
-        "bal": "원하시는 호일 헬륨 풍선 (최대 7일)", "tara": "풍선 대신 꽃병",
+        "bal": "원하시는 호일 헬륨 풍선 (최대 7일)",
         "bt": "풍선 또는 꽃병 중 선택", "toy": "원하시는 봉제 인형",
-        "t1": "장미 25송이 / 51송이", "t2": "장미 101송이 또는 믹스 꽃다발", "mixed": "믹스 꽃다발",
-        "t3": "장미 101송이 또는 믹스 꽃다발 + 풍선 세트", "t3s": "S / M / L 세트, 숫자 풍선 등",
+        "t1": "1 500 000동 미만 주문", "t2": "1 500 000동 이상 주문", "mixed": "믹스 꽃다발",
         "t4": "3 000 000동 이상 주문", "toys": "봉제 인형 — 300 000동, 따로 구매 가능",
-        "r25": "장미 25송이", "r51": "장미 51송이", "r101": "장미 101송이"},
+        "sum": "합계는 추가 상품을 제외한 주문의 모든 상품(꽃다발, 풍선, 케이크, 세트)으로 계산해요",
+        "r51": "장미 51송이", "r101": "장미 101송이", "r151": "장미 151송이"},
 }
 ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_icons")
 def icon(c, name, x, y, s):
@@ -738,7 +738,7 @@ def price_tag(c, txt, xr, y):
     c.setFillColor(ROSE_D); c.drawCentredString(xr - w / 2, y, txt)
 
 # фото для уровней подарков (выбор 22.10.2026 по просьбе Олега): сборные — 3 разных; букет/корзина + шары; большие заказы от 3 000 000
-GIFT_PICK = {"mixed": ["31", "34", "199"], "t3": ["104", "82", "107"], "t4": ["84", "114", "121"]}
+GIFT_PICK = {"mixed": ["31", "34", "199"], "r151": ["258", "116", "123"], "t4": ["84", "268", "121"]}
 
 def draw_gifts(c, F, t, lang, by):
     G = GIFTS[lang]
@@ -785,47 +785,37 @@ def draw_gifts(c, F, t, lang, by):
     half = (CW - 16 * 3) / 2
     xL, xR = M + 16, M + 16 + half + 16
     y = PH - 130
-    # --- 1. 25 и 51 роза ---
+    # --- 1. до 1 500 000 ₫: 51 и 101 роза ---
     h1 = 182
     box(M, y, CW, h1); head("rose", G["t1"], xL, y, CW)
-    for x, cat, price in ((xL, "r25", 500000), (xR, "r51", 1000000)):
+    for x, cat, price in ((xL, "r51", 600000), (xR, "r101", 1000000)):
         label(G[cat], price, x, y - 46, half)
         photos(pick_info_items(by[cat], cat=cat), x, y - 56 - PHH, half, PHH)
     sub_in(xL, y - 148)
     gift_lines(c, F, [("card", G["card"])], xL, y - 166, half)
     gift_lines(c, F, [("cry", G["cry"])], xR, y - 166, half)
     y -= h1 + 10
-    # --- 2. 101 роза или сборный букет ---
+    # --- 2. от 1 500 000 ₫: 151 роза или сборный букет ---
     h2 = 210
     box(M, y, CW, h2); head("rose", G["t2"], xL, y, CW)
-    label(G["r101"], 1500000, xL, y - 46, half)
-    photos(pick_info_items(by["r101"], cat="r101"), xL, y - 56 - PHH, half, PHH)
+    label(G["r151"], 1500000, xL, y - 46, half)
+    photos(pick("r151"), xL, y - 56 - PHH, half, PHH)
     label(G["mixed"], 1500000, xR, y - 46, half)
     photos(pick("mixed"), xR, y - 56 - PHH, half, PHH)
     sub_in(xL, y - 148)
     gift_lines(c, F, [("card", G["card"]), ("cry", G["cry"])], xL, y - 166, half)
     gift_lines(c, F, [("bal", G["bal"])], xR, y - 166, half)
     y -= h2 + 10
-    # --- 3 и 4 рядом ---
-    bw = (CW - 10) / 2
-    h3 = y - 58
-    for k, (ico, title, key, items, acc) in enumerate((
-            ("bal", G["t3"], "t3", [("card", G["card"]), ("cry", G["cry"]), ("tara", G["tara"])], False),
-            ("crown", G["t4"], "t4", [("card", G["card"]), ("cry", G["cry"]), ("bal", G["bt"]), ("toy", G["toy"])], True))):
-        x = M + k * (bw + 10); xi = x + 14; wi = bw - 28
-        box(x, y, bw, h3, accent=acc)
-        tl = wrap(c, title, F["serifb"], 13, wi - 24)
-        head(ico, tl[0], xi, y, wi, size=13)
-        yy = y - 42
-        for ln in tl[1:]:
-            c.setFillColor(INK); c.setFont(F["serifb"], 13); c.drawString(xi + 22, y - 41, ln); yy -= 16
-        if key == "t3":
-            c.setFillColor(GREY); c.setFont(F["sans"], 9); c.drawString(xi, yy, G["t3s"]); yy -= 8
-        PH3 = 82 if key == "t4" else 82 - 16 * (len(tl) - 1) + 12
-        photos(pick(key), xi, yy - PH3 - 4, wi, PH3)
-        yy -= PH3 + 22
-        sub_in(xi, yy); yy -= 18
-        yy = gift_lines(c, F, items, xi, yy, wi, size=9.5, lead=17, ic=13)
+    # --- 3. от 3 000 000 ₫ ---
+    h3 = y - 76
+    box(M, y, CW, h3, accent=True); head("crown", G["t4"], xL, y, CW)
+    PH3 = min(110, h3 - 128)
+    photos(pick("t4"), xL, y - 46 - PH3, CW - 32, PH3)
+    yy = y - 46 - PH3 - 20
+    sub_in(xL, yy); yy -= 18
+    gift_lines(c, F, [("card", G["card"]), ("cry", G["cry"])], xL, yy, half, size=9.5, lead=17, ic=13)
+    gift_lines(c, F, [("bal", G["bt"]), ("toy", G["toy"])], xR, yy, half, size=9.5, lead=17, ic=13)
+    c.setFillColor(GREY); c.setFont(F["sans"], 8.5); c.drawCentredString(PW/2, 60, G["sum"])
     icon(c, "toy", PW/2 - pdfmetrics.stringWidth(G["toys"], F["sans"], 10)/2 - 20, 39, 13)
     c.setFillColor(ROSE_D); c.setFont(F["sans"], 10); c.drawCentredString(PW/2, 42, G["toys"])
     c.setFillColor(GREY); c.setFont("Sans", 8)

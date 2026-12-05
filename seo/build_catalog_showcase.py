@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # «Мини-презентация каталога» (01.10.2026): вертикальные плитки 3:4 по категориям перед сеткой товаров
 # в catalog-{ru,en,ko}.html. Блок между <!--SHOWCASE-START--> и <!--SHOWCASE-END-->; идемпотентно.
-# Клик по плитке → фильтр каталога (#r25, #b-latex ...) + прокрутка к товарам.
+# Клик по плитке → фильтр каталога (#r51, #b-latex ...) + прокрутка к товарам.
 # ⚠️ Полный build_site.render_catalog этот блок не делает — после него перезапустить этот скрипт.
 import os, re, sys, json, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
@@ -15,15 +15,15 @@ MATCH["b-latex"] = L.bLatex
 MATCH["b-helium"] = lambda c: L.has(c, "balloons") and c["slug"] not in L.LATEX_ONLY
 
 GROUPS = [
- ("flowers", ["r25", "r51", "r101", "baskets", "mixed"]),
+ ("flowers", ["r51", "r101", "baskets", "mixed"]),
  ("balloons", ["b-helium", "b-latex", "b-combo"]),
  ("gifts", ["cakes", "nabory"]),
  ("decor", ["decor"]),
 ]
 # фото плиток (выбраны вручную по фото 01.10.2026)
-PICK = {"r25": "25-krasnyh-roz", "r51": "51-belaya-roza-v-upakovke", "r101": "101-krasno-rozovaya-roza-rozovaya-upakovka",
+PICK = {"r51": "51-belaya-roza-v-upakovke", "r101": "101-krasno-rozovaya-roza-rozovaya-upakovka",
         "baskets": "101-malinovaya-roza-korzina-bukva-v", "mixed": "stilnyy-sbornyy-buket-rozovyy", "b-helium": "nabor-sharov-m-cherno-zolotoy",
-        "b-latex": "35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "b-combo": "svyazka-9-rozovo-krasnyh-serdec-25-rozovyh-roz",
+        "b-latex": "35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "b-combo": "51-rozovaya-roza-nabor-sharov-s-7-folgirovannyh",
         "nabory": "podarochnyy-nabor-vkus-vietnama-kofeynyy"}
 HEAD = {
  "ru": {"h1": "Каталог цветов, шаров и подарков в Нячанге", "t1": "<b>2000+</b> букетов доставлено", "t2": "<b>157</b> отзывов на Google", "t3": "💵 оплата при получении"},
@@ -36,17 +36,17 @@ ZPAGE = {"flowers": "cvety", "balloons": "balloons", "gifts": "podarki", "decor"
 TXT = {
  "ru": {"h": "Наш каталог", "sub": "Выберите категорию — покажем все позиции", "open": "Смотреть →",
         "g": {"flowers": "💐 Цветы", "balloons": "🎈 Шары", "gifts": "🎁 Подарки", "decor": "🎉 Оформление"},
-        "t": {"r25": "25 роз", "r51": "51 роза", "r101": "101 роза и больше", "baskets": "Корзины с цветами", "mixed": "Сборные букеты",
+        "t": {"r51": "51 роза", "r101": "101 роза и больше", "baskets": "Корзины с цветами", "mixed": "Сборные букеты",
               "b-helium": "Фольгированные шары", "b-latex": "Резиновые шары", "b-combo": "Шары с цветами", "cakes": "Торты", "nabory": "Подарочные наборы", "decor": "Готовое оформление"},
         "n": lambda n: f"{n} поз.", "bal": {"b-helium": "летают в среднем 7 дней", "b-latex": "летают в среднем 12 часов"}},
  "en": {"h": "Our catalog", "sub": "Pick a category — we'll show every item", "open": "View →",
         "g": {"flowers": "💐 Flowers", "balloons": "🎈 Balloons", "gifts": "🎁 Gifts", "decor": "🎉 Party décor"},
-        "t": {"r25": "25 roses", "r51": "51 roses", "r101": "101 roses & more", "baskets": "Flower baskets", "mixed": "Mixed bouquets",
+        "t": {"r51": "51 roses", "r101": "101 roses & more", "baskets": "Flower baskets", "mixed": "Mixed bouquets",
               "b-helium": "Foil balloons", "b-latex": "Latex balloons", "b-combo": "Balloons with flowers", "cakes": "Cakes", "nabory": "Gift sets", "decor": "Ready party décor"},
         "n": lambda n: f"{n} items", "bal": {"b-helium": "float ~7 days on average", "b-latex": "float ~12 hours on average"}},
  "ko": {"h": "카탈로그", "sub": "카테고리를 선택하면 모든 상품을 보여드립니다", "open": "보기 →",
         "g": {"flowers": "💐 꽃", "balloons": "🎈 풍선", "gifts": "🎁 선물", "decor": "🎉 파티 데코"},
-        "t": {"r25": "장미 25송이", "r51": "장미 51송이", "r101": "장미 101송이 이상", "baskets": "꽃바구니", "mixed": "믹스 꽃다발",
+        "t": {"r51": "장미 51송이", "r101": "장미 101송이 이상", "baskets": "꽃바구니", "mixed": "믹스 꽃다발",
               "b-helium": "호일 풍선", "b-latex": "라텍스 풍선", "b-combo": "꽃과 함께하는 풍선", "cakes": "케이크", "nabory": "선물 세트", "decor": "파티 데코 세트"},
         "n": lambda n: f"{n}개", "bal": {"b-helium": "평균 약 7일", "b-latex": "평균 약 12시간"}},
 }

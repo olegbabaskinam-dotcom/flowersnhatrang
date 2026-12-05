@@ -25,32 +25,32 @@ ROOT = Path(__file__).resolve().parent.parent
 CORE: dict[str, tuple[str, str, str | None]] = {
     "index.html": (
         "Доставка цветов в Нячанге — цветы, шары и торты | Surprise Service",
-        "Доставка цветов в Нячанге и Камрани: розы, букеты и корзины от 500 000 ₫, гелиевые шары и торты. Бесплатно по городу, заказ онлайн со следующего дня.",
+        "Доставка цветов в Нячанге и Камрани: розы, букеты и корзины от 600 000 ₫, гелиевые шары и торты. Бесплатно по городу, заказ онлайн со следующего дня.",
         "Доставка цветов и шаров в Нячанге",
     ),
     "index-en.html": (
         "Flower Delivery Nha Trang — Balloons, Cakes & Gifts | Surprise Service",
-        "Flower delivery in Nha Trang and Cam Ranh: roses, bouquets and baskets from 500,000₫, helium balloons and cakes. Free city delivery from the next day; English support via WhatsApp.",
+        "Flower delivery in Nha Trang and Cam Ranh: roses, bouquets and baskets from 600,000₫, helium balloons and cakes. Free city delivery from the next day; English support via WhatsApp.",
         "Flower Delivery in Nha Trang",
     ),
     "index-kr.html": (
         "나트랑 꽃배달 — 꽃·풍선·케이크·선물 배달 | Surprise Service",
-        "나트랑 꽃배달 전문점. 장미·꽃다발·꽃바구니 500,000동부터, 헬륨풍선과 케이크까지 시내 무료 배달. 온라인 주문은 다음 날부터 가능하며 카카오톡으로 상담합니다.",
+        "나트랑 꽃배달 전문점. 장미·꽃다발·꽃바구니 600,000동부터, 헬륨풍선과 케이크까지 시내 무료 배달. 온라인 주문은 다음 날부터 가능하며 카카오톡으로 상담합니다.",
         "나트랑 꽃배달·꽃집",
     ),
     "catalog-ru.html": (
         "Каталог цветов в Нячанге — цены на букеты и доставку",
-        "Каталог цветов и букетов в Нячанге с ценами от 500 000 ₫. Розы, корзины, шары и наборы; бесплатная онлайн-доставка со следующего дня.",
+        "Каталог цветов и букетов в Нячанге с ценами от 600 000 ₫. Розы, корзины, шары и наборы; бесплатная онлайн-доставка со следующего дня.",
         "Каталог цветов и букетов в Нячанге",
     ),
     "catalog-en.html": (
         "Flower & Bouquet Catalog Nha Trang — Prices & Delivery",
-        "Browse flowers and bouquets in Nha Trang with prices from 500,000₫. Roses, baskets, balloons and gifts; free city delivery from the next day.",
+        "Browse flowers and bouquets in Nha Trang with prices from 600,000₫. Roses, baskets, balloons and gifts; free city delivery from the next day.",
         "Flower & Bouquet Catalog in Nha Trang",
     ),
     "catalog-ko.html": (
         "나트랑 꽃배달 카탈로그 — 장미·꽃다발 가격",
-        "나트랑 꽃배달 상품과 가격을 한눈에 확인하세요. 장미·꽃다발·꽃바구니 500,000동부터, 시내 무료 배달은 온라인 주문 다음 날부터 가능합니다.",
+        "나트랑 꽃배달 상품과 가격을 한눈에 확인하세요. 장미·꽃다발·꽃바구니 600,000동부터, 시내 무료 배달은 온라인 주문 다음 날부터 가능합니다.",
         "나트랑 꽃배달 카탈로그",
     ),
     "balloons.html": (
@@ -144,10 +144,6 @@ PRIORITY_PRODUCTS: dict[str, tuple[str, str]] = {
         "7 гелиевых шаров в Нячанге — набор S за 1 000 000 ₫",
         "Набор S из 7 гелиевых шаров за 1 000 000 ₫. Бесплатная доставка по Нячангу со следующего дня; цвета согласуем перед заказом.",
     ),
-    "catalog/25-rozovyh-roz-en.html": (
-        "25 Pink Roses in Nha Trang — 500,000₫ Delivery",
-        "Order 25 fresh pink roses for 500,000₫. Free Nha Trang delivery from the next day, with a bouquet photo before dispatch and English support.",
-    ),
     "catalog/nabor-sharov-s-en.html": (
         "7 Helium Balloons in Nha Trang — Set S, 1,000,000₫",
         "Order a Set S of 7 helium balloons for 1,000,000₫. Free Nha Trang delivery from the next day; choose colours with our English-speaking operator.",
@@ -165,16 +161,12 @@ PRIORITY_PRODUCTS: dict[str, tuple[str, str]] = {
         "대형 숫자 2개와 헬륨풍선 3개로 구성한 나트랑 풍선 세트 M, 1,500,000동. 시내 무료 배달, 카카오톡 주문 상담.",
     ),
     "catalog/101-fioletovaya-roza-v-upakovke-ko.html": (
-        "나트랑 보라 장미 101송이 — 1,500,000동 꽃배달",
-        "보라 장미 101송이 꽃다발 1,500,000동. 나트랑 시내 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
+        "나트랑 보라 장미 101송이 — 1,000,000동 꽃배달",
+        "보라 장미 101송이 꽃다발 1,000,000동. 나트랑 시내 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
     ),
     "catalog/101-krasnaya-roza-v-upakovke-ko.html": (
-        "나트랑 빨간 장미 101송이 — 1,500,000동 꽃배달",
-        "화이트 포장 빨간 장미 101송이 1,500,000동. 나트랑 시내 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
-    ),
-    "catalog/25-rozovyh-roz-ko.html": (
-        "나트랑 핑크 장미 25송이 — 500,000동 꽃배달",
-        "핑크 장미 25송이 꽃다발 500,000동. 나트랑 시내 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
+        "나트랑 빨간 장미 101송이 — 1,000,000동 꽃배달",
+        "화이트 포장 빨간 장미 101송이 1,000,000동. 나트랑 시내 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
     ),
 }
 

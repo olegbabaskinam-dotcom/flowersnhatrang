@@ -267,7 +267,7 @@ CARD_SHORT = {
     "nabor-prazdnik-den-rozhdeniya-devochki": {"ru": "Детский день рождения девочки", "en": "Girl's birthday party", "ko": "여아 생일 파티"},
     "nabor-prazdnik-den-rozhdeniya-malchika": {"ru": "Детский день рождения мальчика", "en": "Boy's birthday party", "ko": "남아 생일 파티"},
     "nabor-prazdnik-vzroslyy-zolotaya-gamma": {"ru": "Мужской праздничный набор", "en": "Men's party set", "ko": "남성 파티 세트"},
-    "nabor-prazdnik-vzroslyy-rozovyy": {"ru": "День рождения девушки + 2 букета по 25 розовых роз", "en": "Women's birthday party + 2 bouquets of 25 pink roses", "ko": "여성 생일 파티 + 핑크 장미 25송이 꽃다발 2개"},
+    "nabor-prazdnik-vzroslyy-rozovyy": {"ru": "День рождения девушки + 51 роза (2 букета по 25 роз)", "en": "Women's birthday party + 51 roses (2 bouquets of 25)", "ko": "여성 생일 파티 + 장미 51송이 (25송이 꽃다발 2개)"},
     "nabor-prazdnik-den-rozhdeniya-parnya": {"ru": "День рождения парня", "en": "Young man's birthday party", "ko": "청년 생일 파티"},
     "nabor-prazdnik-romanticheskiy-vecher-rozovyy": {"ru": "Романтический вечер", "en": "Romantic evening", "ko": "로맨틱 이브닝"},
     "nabor-prazdnik-medovyy-mesyac-krasnyy": {"ru": "Медовый месяц", "en": "Honeymoon", "ko": "허니문"},
@@ -322,19 +322,19 @@ CARD_JS = """<script>/*MARK-CARD-JS*/
   function isCombo(c){return cats(c).filter(function(x){return x!=='nabory'&&x!=='prazdnik';}).length>1;}
   // «Чистая» позиция для выбранной категории = в ней есть эта категория и это НЕ комбо-набор.
   function isPure(c,sel){return sel.length>0&&matchAny(c)&&!isCombo(c);}
-  var PARENT={baskets:'flowers',mixed:'flowers',roses:'flowers',r25:'roses',r51:'roses',r101:'roses','b-helium':'balloons','b-latex':'balloons','b-combo':'balloons',nabory:'gifts',cakes:'gifts'};
+  var PARENT={baskets:'flowers',mixed:'flowers',roses:'flowers',r51:'roses',r101:'roses','b-helium':'balloons','b-latex':'balloons','b-combo':'balloons',nabory:'gifts',cakes:'gifts'};
   function has(c,x){return cats(c).indexOf(x)>-1;}
   function toks(c){var a=c.querySelector('a[href*="catalog/"]');var s=a?a.getAttribute('href').replace(/^.*catalog\//,'').replace(/-(ru|en|ko)\.html$/,''):'';return s.split('-');}
   function flowerSlug(c){return toks(c).some(function(t){return /^(roz|roza|rozy|buket|korzina|korzine|liliy|eustom|eustomy)$/.test(t);});}
-  function isFlower(c){return has(c,'r25')||has(c,'r51')||has(c,'r101')||has(c,'mixed')||(has(c,'balloons')&&flowerSlug(c));}
+  function isFlower(c){return has(c,'r51')||has(c,'r101')||has(c,'mixed')||(has(c,'balloons')&&flowerSlug(c));}
   function bCombo(c){return has(c,'balloons')&&(isFlower(c)||has(c,'cakes'));}
-  var LATEX=['zolotye-cifry-33-10-rezinovyh-sharov-miks', 'nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '101-belaya-roza-rozovaya-upakovka-cifry-25-sharov', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '101-rozovaya-roza-korzina-25-persikovyh-roz-15-sharov', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto', 'svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca', 'nebolshaya-sbornaya-korzina-15-sharov', 'svyazka-oranzhevo-chernyh-sharov-happy-birthday', '51-roza-miks-15-rezinovyh-sharov', '51-belo-rozovaya-roza-miks-7-sharov'],LATEX_ONLY=['35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto']; // шары с резиновыми (латексными) шарами — проверено по фото 01.10.2026
+  var LATEX=['zolotye-cifry-33-10-rezinovyh-sharov-miks', 'nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto', 'svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca', 'nebolshaya-sbornaya-korzina-15-sharov', 'svyazka-oranzhevo-chernyh-sharov-happy-birthday', '51-roza-miks-15-rezinovyh-sharov', '51-belo-rozovaya-roza-miks-7-sharov'],LATEX_ONLY=['35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto']; // шары с резиновыми (латексными) шарами — проверено по фото 01.10.2026
   function bslug(c){return toks(c).join('-');}
   function bLatex(c){return has(c,'balloons')&&LATEX.indexOf(bslug(c))>-1;}
   function match(c,k){
     if(!k)return true;
     if(k==='flowers')return isFlower(c);
-    if(k==='roses')return has(c,'r25')||has(c,'r51')||has(c,'r101');
+    if(k==='roses')return has(c,'r51')||has(c,'r101');
     if(k==='baskets')return isFlower(c)&&toks(c).some(function(t){return /^(korzina|korzine|korzinoy)$/.test(t);});
     if(k==='b-combo')return bCombo(c);
     if(k==='b-latex')return bLatex(c);
@@ -708,7 +708,7 @@ def product_cat(p):
     # числа роз в НАЗВАНИИ (перед словом «роз…»): 25/51/101/151
     for num in _re.findall(r'(\d+)\s*[а-яё-]*\s*роз', n):
         _v = int(num)
-        c = "r101" if _v >= 101 else ("r51" if _v == 51 else ("r25" if _v == 25 else None))
+        c = "r101" if _v >= 101 else ("r51" if _v == 51 else None)  # 05.12.2026: 25 роз сняты с продажи
         if c and c not in cats:
             cats.append(c)
     has_balloons = ("shar" in s) or ("шар" in n)
@@ -741,7 +741,7 @@ def product_cat(p):
         cats.insert(0, "mixed")  # id157/id160: сборная корзина в комбо
     # 22.10.2026 (Олег): несколько букетов в одном товаре = КОМБО. В разделах 25/51/101 — только одиночные букеты,
     # всё составное — только в «Комбо-наборах» (иначе люди путаются). 'multi' = несколько букетов одной категории.
-    if "сборн" in n and any(c in cats for c in ("r25", "r51", "r101")) and "mixed" not in cats:
+    if "сборн" in n and any(c in cats for c in ("r51", "r101")) and "mixed" not in cats:
         cats.insert(0, "mixed")
     if len(_re.findall(r'(\d+)\s*[а-яё-]*\s*роз', n)) >= 2 and len(cats) == 1:
         cats.append("multi")
@@ -822,7 +822,7 @@ def seo_kind(p):
     cats = product_cat(p).split()
     if "nabory" in cats: return "gift"
     if "prazdnik" in cats: return "party"
-    if any(c in cats for c in ("r25", "r51", "r101", "mixed", "multi")): return "flowers"
+    if any(c in cats for c in ("r51", "r101", "mixed", "multi")): return "flowers"
     if "balloons" in cats: return "balloons"
     if "cakes" in cats: return "cakes"
     return "flowers"
@@ -893,9 +893,9 @@ def gallery(p, base, alt):
         </div>'''
 
 COMBO_PARTS = {
-    "ru": {"r25": "25 роз", "r51": "51 роза", "r101": "101 роза", "balloons": "шары", "cakes": "торт", "mixed": "сборный букет"},
-    "en": {"r25": "25 roses", "r51": "51 roses", "r101": "101 roses", "balloons": "balloons", "cakes": "cake", "mixed": "mixed bouquet"},
-    "ko": {"r25": "장미 25송이", "r51": "장미 51송이", "r101": "장미 101송이", "balloons": "풍선", "cakes": "케이크", "mixed": "혼합 부케"},
+    "ru": {"r51": "51 роза", "r101": "101 роза", "balloons": "шары", "cakes": "торт", "mixed": "сборный букет"},
+    "en": {"r51": "51 roses", "r101": "101 roses", "balloons": "balloons", "cakes": "cake", "mixed": "mixed bouquet"},
+    "ko": {"r51": "장미 51송이", "r101": "장미 101송이", "balloons": "풍선", "cakes": "케이크", "mixed": "혼합 부케"},
 }
 COMBO_LABEL = {"ru": "В наборе", "en": "Includes", "ko": "구성"}
 
@@ -1163,17 +1163,17 @@ def reviews_block(lang, base=""):
 TREE={
  'ru':[('l1',None,[('','🌸 Все'),('flowers','💐 Цветы'),('balloons','🎈 Шары'),('gifts','🎁 Подарки'),('decor','🎉 Оформление праздников')]),
        ('sub','flowers',[('flowers','Все цветы'),('mixed','💐 Сборные'),('baskets','🧺 Корзины'),('roses','🌹 Розы')]),
-       ('sub','roses',[('roses','Все розы'),('r25','25 роз'),('r51','51 роза'),('r101','101+ роз')]),
+       ('sub','roses',[('roses','Все розы'),('r51','51 роза'),('r101','101+ роз')]),
        ('sub','balloons',[('balloons','Все шары'),('b-helium','🎈 Фольгированные'),('b-latex','🎈 Резиновые'),('b-combo','💐 С цветами и тортом')]),
        ('sub','gifts',[('gifts','Все подарки'),('nabory','🎁 Подарочные наборы'),('cakes','🎂 Торты')])],
  'en':[('l1',None,[('','🌸 All'),('flowers','💐 Flowers'),('balloons','🎈 Balloons'),('gifts','🎁 Gifts'),('decor','🎉 Party decor')]),
        ('sub','flowers',[('flowers','All flowers'),('mixed','💐 Mixed'),('baskets','🧺 Baskets'),('roses','🌹 Roses')]),
-       ('sub','roses',[('roses','All roses'),('r25','25 roses'),('r51','51 roses'),('r101','101+ roses')]),
+       ('sub','roses',[('roses','All roses'),('r51','51 roses'),('r101','101+ roses')]),
        ('sub','balloons',[('balloons','All balloons'),('b-helium','🎈 Foil'),('b-latex','🎈 Latex'),('b-combo','💐 With flowers & cake')]),
        ('sub','gifts',[('gifts','All gifts'),('nabory','🎁 Gift sets'),('cakes','🎂 Cakes')])],
  'ko':[('l1',None,[('','🌸 전체'),('flowers','💐 꽃'),('balloons','🎈 풍선'),('gifts','🎁 선물'),('decor','🎉 파티 데코')]),
        ('sub','flowers',[('flowers','꽃 전체'),('mixed','💐 혼합'),('baskets','🧺 꽃바구니'),('roses','🌹 장미')]),
-       ('sub','roses',[('roses','장미 전체'),('r25','장미 25'),('r51','장미 51'),('r101','장미 101+')]),
+       ('sub','roses',[('roses','장미 전체'),('r51','장미 51'),('r101','장미 101+')]),
        ('sub','balloons',[('balloons','풍선 전체'),('b-helium','🎈 호일'),('b-latex','🎈 라텍스'),('b-combo','💐 꽃·케이크 콤보')]),
        ('sub','gifts',[('gifts','선물 전체'),('nabory','🎁 선물 세트'),('cakes','🎂 케이크')])],
 }
@@ -1201,11 +1201,11 @@ def render_catalog(lang, products):
         meta = "나트랑 꽃배달 상품과 가격을 한눈에 확인하세요. 장미·꽃다발·꽃바구니 500,000동부터, 시내 무료 배달은 온라인 주문 다음 날부터 가능합니다."
     cards = "\n            ".join(product_card(p, lang, base, t) for p in products)
     FILT = {
-        "ru": {"cat": [("", "🌸 Все"), ("r25", "🌹 25 роз"), ("r51", "🌹 51 роза"), ("r101", "🌹 101+ роз"), ("mixed", "💐 Сборные"), ("balloons", "🎈 Шары"), ("cakes", "🎂 Торты"), ("nabory", "🎁 Наборы")],
+        "ru": {"cat": [("", "🌸 Все"), ("r51", "🌹 51 роза"), ("r101", "🌹 101+ роз"), ("mixed", "💐 Сборные"), ("balloons", "🎈 Шары"), ("cakes", "🎂 Торты"), ("nabory", "🎁 Наборы")],
                "color": [("", "🎨 Все цвета"), ("red", "❤️ Красные"), ("white", "🤍 Белые"), ("pink", "💗 Розовые"), ("purple", "💜 Фиолетовые")]},
-        "en": {"cat": [("", "🌸 All"), ("r25", "🌹 25 roses"), ("r51", "🌹 51 roses"), ("r101", "🌹 101+ roses"), ("mixed", "💐 Mixed"), ("balloons", "🎈 Balloons"), ("cakes", "🎂 Cakes"), ("nabory", "🎁 Gift sets")],
+        "en": {"cat": [("", "🌸 All"), ("r51", "🌹 51 roses"), ("r101", "🌹 101+ roses"), ("mixed", "💐 Mixed"), ("balloons", "🎈 Balloons"), ("cakes", "🎂 Cakes"), ("nabory", "🎁 Gift sets")],
                "color": [("", "🎨 All colors"), ("red", "❤️ Red"), ("white", "🤍 White"), ("pink", "💗 Pink"), ("purple", "💜 Purple")]},
-        "ko": {"cat": [("", "🌸 전체"), ("r25", "🌹 장미 25"), ("r51", "🌹 장미 51"), ("r101", "🌹 장미 101+"), ("mixed", "💐 혼합"), ("balloons", "🎈 풍선"), ("cakes", "🎂 케이크"), ("nabory", "🎁 선물 세트")],
+        "ko": {"cat": [("", "🌸 전체"), ("r51", "🌹 장미 51"), ("r101", "🌹 장미 101+"), ("mixed", "💐 혼합"), ("balloons", "🎈 풍선"), ("cakes", "🎂 케이크"), ("nabory", "🎁 선물 세트")],
                "color": [("", "🎨 전체 색상"), ("red", "❤️ 레드"), ("white", "🤍 화이트"), ("pink", "💗 핑크"), ("purple", "💜 퍼플")]},
     }[lang]
     SORT = {

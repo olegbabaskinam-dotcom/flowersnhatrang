@@ -39,16 +39,16 @@ def cards_from_catalog(lang):
 def has(c, x): return x in c["cats"]
 def toks(c): return c["slug"].split("-")
 def flowerSlug(c): return any(re.match(r'^(roz|roza|rozy|buket|korzina|korzine|liliy|eustom|eustomy)$', t) for t in toks(c))
-def isFlower(c): return has(c,"r25") or has(c,"r51") or has(c,"r101") or has(c,"mixed") or (has(c,"balloons") and flowerSlug(c))
+def isFlower(c): return has(c,"r51") or has(c,"r101") or has(c,"mixed") or (has(c,"balloons") and flowerSlug(c))
 def bCombo(c): return has(c,"balloons") and (isFlower(c) or has(c,"cakes"))
 # шары с резиновыми (латексными) шарами — проверено по фото 01.10.2026 (тот же список в catalog-*.html, build_site.py, tg/app.js)
-LATEX = ['zolotye-cifry-33-10-rezinovyh-sharov-miks', 'nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '101-belaya-roza-rozovaya-upakovka-cifry-25-sharov', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '101-rozovaya-roza-korzina-25-persikovyh-roz-15-sharov', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto', 'svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca', 'nebolshaya-sbornaya-korzina-15-sharov', 'svyazka-oranzhevo-chernyh-sharov-happy-birthday', '51-roza-miks-15-rezinovyh-sharov', '51-belo-rozovaya-roza-miks-7-sharov']
+LATEX = ['zolotye-cifry-33-10-rezinovyh-sharov-miks', 'nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto', 'svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca', 'nebolshaya-sbornaya-korzina-15-sharov', 'svyazka-oranzhevo-chernyh-sharov-happy-birthday', '51-roza-miks-15-rezinovyh-sharov', '51-belo-rozovaya-roza-miks-7-sharov']
 LATEX_ONLY = ['35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto']
 def bLatex(c): return has(c,"balloons") and c["slug"] in LATEX
 def isCombo(c): return len([x for x in c["cats"] if x not in ("nabory","prazdnik")]) > 1
 
 M = {
- "r101": lambda c: has(c,"r101"), "r51": lambda c: has(c,"r51"), "r25": lambda c: has(c,"r25"),
+ "r101": lambda c: has(c,"r101"), "r51": lambda c: has(c,"r51"),
  "mixed": lambda c: isFlower(c),
  "b-helium": lambda c: has(c,"balloons") and not bCombo(c) and c["slug"] not in LATEX_ONLY,
  "b-latex": bLatex, "b-combo": bCombo,
@@ -104,19 +104,19 @@ L["ko"] = dict(
 
 PAGES = {
  "cvety": dict(base="cvety", hero="img/products/101-krasnaya-roza-chernaya-upakovka/1.webp",
-  order=["r25","r51","r101","mixed"], assign=["r101","r51","r25","mixed"],
+  order=["r51","r101","mixed"], assign=["r101","r51","mixed"],
   ru=dict(title="Цветы в Нячанге — купить и заказать букет с доставкой",
-          desc="Где купить цветы в Нячанге: букеты из 25, 51, 101 и более роз, сборные букеты и корзины с доставкой по Нячангу и Камрани. Онлайн-заказ со следующего дня, срочно сегодня — через оператора до 17:00.",
+          desc="Где купить цветы в Нячанге: букеты из 51, 101 и более роз, сборные букеты и корзины с доставкой по Нячангу и Камрани. Онлайн-заказ со следующего дня, срочно сегодня — через оператора до 17:00.",
           h1="Цветы в Нячанге с доставкой", wa="Здравствуйте,%20хочу%20заказать%20цветы", h2="цветы",
-          sec={"r25":"25 роз","r51":"51 роза","r101":"101 роза и больше","mixed":"Сборные букеты и корзины"}),
+          sec={"r51":"51 роза","r101":"101 роза и больше","mixed":"Сборные букеты и корзины"}),
   en=dict(title="Flowers Nha Trang — Order Roses, Bouquets & Baskets",
-          desc="Bouquets of 25, 51, 101 and more roses, mixed bouquets and flower baskets delivered across Nha Trang. Online orders from the next day, urgent today via an operator until 17:00.",
+          desc="Bouquets of 51, 101 and more roses, mixed bouquets and flower baskets delivered across Nha Trang. Online orders from the next day, urgent today via an operator until 17:00.",
           h1="Flowers in Nha Trang with Delivery", wa="Hello,%20I'd%20like%20to%20order%20flowers", h2="flowers",
-          sec={"r25":"25 roses","r51":"51 roses","r101":"101 roses and more","mixed":"Mixed bouquets & baskets"}),
+          sec={"r51":"51 roses","r101":"101 roses and more","mixed":"Mixed bouquets & baskets"}),
   ko=dict(title="나트랑 꽃집 — 장미 꽃다발·꽃바구니 주문",
-          desc="장미 25·51·101송이 이상 꽃다발, 믹스 꽃다발과 꽃바구니를 나트랑 전역에 배달합니다. 온라인 주문은 다음 날부터, 오늘 긴급 배송은 17:00까지 상담원 주문.",
+          desc="장미 51·101송이 이상 꽃다발, 믹스 꽃다발과 꽃바구니를 나트랑 전역에 배달합니다. 온라인 주문은 다음 날부터, 오늘 긴급 배송은 17:00까지 상담원 주문.",
           h1="나트랑 꽃집 · 꽃다발 주문", wa="", h2="꽃",
-          sec={"r25":"장미 25송이","r51":"장미 51송이","r101":"장미 101송이 이상","mixed":"믹스 꽃다발·꽃바구니"})),
+          sec={"r51":"장미 51송이","r101":"장미 101송이 이상","mixed":"믹스 꽃다발·꽃바구니"})),
  "balloons": dict(base="balloons", hero="img/products/nabor-sharov-m-cherno-zolotoy/1.webp",
   order=["b-helium","b-latex","b-combo"], assign=["b-combo","b-latex","b-helium"], multi=True,
   ru=dict(title="Доставка шаров в Нячанге — гелиевые шары, цифры и наборы", desc="Доставка гелиевых шаров в Нячанге: наборы S, M и L, цифры, сердца и комбо с цветами. Бесплатно по городу, онлайн-заказ со следующего дня.", h1="Доставка гелиевых шаров в Нячанге", wa="Здравствуйте,%20хочу%20заказать%20шары", h2="шары",

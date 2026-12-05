@@ -56,12 +56,30 @@ function cartSet(id, q) {
   cartWrite(c);
 }
 
+/* 05.12.2026: смена цен — корзина бота сверяется с products.json: цены/категории актуальные,
+   снятые с продажи товары (их нет в products.json) удаляются; доп-товары (addon) не трогаем. */
+function syncCartPrices() {
+  try {
+    var by = {}; PRODUCTS.forEach(function (p) { by[p.slug] = p; });
+    var c = cartRead(), ch = false;
+    c = c.filter(function (x) {
+      if ((x.cats || []).indexOf("addon") >= 0) return true;
+      var p = by[String(x.slug || "")]; if (!p) { ch = true; return false; }
+      if (x.price_vnd !== p.price_vnd) { x.price_vnd = p.price_vnd; x.price_sub = p.price_sub; ch = true; }
+      x.cats = p.cats; return true;
+    });
+    if (ch) cartWrite(c);
+  } catch (e) {}
+}
+/* 05.12.2026: корзины с буквой/цифрой — можно указать другую (1 символ: A–Z или 0–9) */
+var LETTER = ["101-rozovyh-roz-korzina-bukva-k","101-rozovaya-roza-korzina-bukva-n","101-rozovaya-roza-korzina-bukva-a","101-krasnaya-roza-korzina-cifra-1","101-malinovaya-roza-korzina-bukva-v","101-rozovaya-korzina-k-101-rozovaya-fioletovaya-upakovka-nabor-sharov-s"];
 /* ---- состояние ---- */
 var DATA = null, PRODUCTS = [], activeCat = "all", searchQ = "";
 
 /* ---- загрузка источника ---- */
 fetch("/products.json").then(function (r) { return r.json(); }).then(function (d) {
   DATA = d; PRODUCTS = d.products || [];
+  syncCartPrices();
   renderTabs(); renderGrid(); syncFab();
 }).catch(function () {
   document.getElementById("grid").innerHTML = "<div class='empty'>Не удалось загрузить каталог. Обновите страницу.</div>";
@@ -73,17 +91,17 @@ var TREE = [
   { key: "gifts", label: "🎁 Подарки" }, { key: "decor", label: "🎉 Оформление" }, { key: "kolyaski", label: "👶 Коляски" }];
 var SUB = {
   flowers: [["flowers", "Все цветы"], ["mixed", "💐 Сборные"], ["baskets", "🧺 Корзины"], ["roses", "🌹 Розы"]],
-  roses: [["roses", "Все розы"], ["r25", "25 роз"], ["r51", "51 роза"], ["r101", "101+ роз"]],
+  roses: [["roses", "Все розы"], ["r51", "51 роза"], ["r101", "101+ роз"]],
   balloons: [["balloons", "Все шары"], ["b-helium", "🎈 Фольгированные"], ["b-latex", "🎈 Резиновые"], ["b-combo", "💐 С цветами и тортом"]],
   gifts: [["gifts", "Все подарки"], ["nabory", "🎁 Подарочные наборы"], ["cakes", "🎂 Торты"]]
 };
-var PARENT = { baskets: "flowers", mixed: "flowers", roses: "flowers", r25: "roses", r51: "roses", r101: "roses", "b-helium": "balloons", "b-latex": "balloons", "b-combo": "balloons", nabory: "gifts", cakes: "gifts" };
+var PARENT = { baskets: "flowers", mixed: "flowers", roses: "flowers", r51: "roses", r101: "roses", "b-helium": "balloons", "b-latex": "balloons", "b-combo": "balloons", nabory: "gifts", cakes: "gifts" };
 function hasC(p, x) { return (p.cats || []).indexOf(x) >= 0; }
 function toks(p) { return String(p.slug || "").split("-"); }
 function flowerSlug(p) { return toks(p).some(function (t) { return /^(roz|roza|rozy|buket|korzina|korzine|liliy|eustom|eustomy)$/.test(t); }); }
-function isFlower(p) { return hasC(p, "r25") || hasC(p, "r51") || hasC(p, "r101") || hasC(p, "mixed") || (hasC(p, "balloons") && flowerSlug(p)); }
+function isFlower(p) { return hasC(p, "r51") || hasC(p, "r101") || hasC(p, "mixed") || (hasC(p, "balloons") && flowerSlug(p)); }
 function bCombo(p) { return hasC(p, "balloons") && (isFlower(p) || hasC(p, "cakes")); }
-var LATEX = ["zolotye-cifry-33-10-rezinovyh-sharov-miks", "nabor-sharov-s-2-cifry-10-sharov", "101-belaya-roza-korzina-shary-serdca", "101-belaya-roza-rozovaya-upakovka-cifry-25-sharov", "35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "101-rozovaya-roza-korzina-25-persikovyh-roz-15-sharov", "yarkaya-sbornaya-korzina-15-rozovyh-sharov", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto", "svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca"], LATEX_ONLY = ["35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto"]; // проверено по фото 01.10.2026
+var LATEX = ["zolotye-cifry-33-10-rezinovyh-sharov-miks", "nabor-sharov-s-2-cifry-10-sharov", "101-belaya-roza-korzina-shary-serdca", "35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "yarkaya-sbornaya-korzina-15-rozovyh-sharov", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto", "svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca"], LATEX_ONLY = ["35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto"]; // проверено по фото 01.10.2026
 var BAL_T = { f: "🎈 <b>Фольгированные шары</b> — <b>летают в среднем 7 дней</b>", l: "🎈 <b>Резиновые шары</b> — <b>летают в среднем 12 часов</b>" };
 function balType(p) { if (!p) return ""; var cs = p.cats || []; if (cs.indexOf("balloons") < 0) return ""; if (LATEX_ONLY.indexOf(p.slug) > -1) return "l"; if (LATEX.indexOf(p.slug) > -1) return "fl"; return "f"; }
 function balNote(p) { var t = balType(p); if (!t) return ""; var a = []; if (t.indexOf("f") > -1) a.push(BAL_T.f); if (t.indexOf("l") > -1) a.push(BAL_T.l); return a.map(function (x) { return '<div class="bnote">' + x + '</div>'; }).join(""); }
@@ -91,7 +109,7 @@ function bLatex(p) { return hasC(p, "balloons") && LATEX.indexOf(p.slug) > -1; }
 function match(p, k) {
   if (!k || k === "all") return true;
   if (k === "flowers") return isFlower(p);
-  if (k === "roses") return hasC(p, "r25") || hasC(p, "r51") || hasC(p, "r101");
+  if (k === "roses") return hasC(p, "r51") || hasC(p, "r101");
   if (k === "b-combo") return bCombo(p);
   if (k === "baskets") return isFlower(p) && toks(p).some(function (t) { return /^(korzina|korzine|korzinoy)$/.test(t); });
   if (k === "b-latex") return bLatex(p);
@@ -132,7 +150,7 @@ function renderTabs() {
 }
 
 /* ---- комбо: пометка «🎁 В наборе» + «чистые вперёд» (как на сайте, Каталог 4.2) ---- */
-var COMBO_PARTS = { r25: "25 роз", r51: "51 роза", r101: "101 роза", balloons: "шары", cakes: "торт", mixed: "сборный букет" };
+var COMBO_PARTS = { r51: "51 роза", r101: "101 роза", balloons: "шары", cakes: "торт", mixed: "сборный букет" };
 function catList(p) { return (p.cats || []); }
 function isCombo(p) { return catList(p).filter(function (c) { return c !== "nabory" && c !== "prazdnik"; }).length > 1; }
 function isPure(p, sel) { return !!sel && sel !== "all" && match(p, sel) && !isCombo(p); }
@@ -269,9 +287,20 @@ function renderAct(box, p) {
     bs[0].onclick = function () { cartSet(p.id, q - 1); renderAct(box, p); };
     bs[1].onclick = function () { cartAdd(p); renderAct(box, p); };
   } else {
-    var isCake = p.cats.indexOf("cakes") >= 0;
-    box.innerHTML = '<button class="add">' + (isCake ? "🎂 Добавить" : "🛒 В корзину") + '</button>';
-    box.querySelector("button").onclick = function () { cartAdd(p); renderAct(box, p); toast("Добавлено ✓"); };
+    var isCake = p.cats.indexOf("cakes") >= 0, hasL = LETTER.indexOf(p.slug) >= 0;
+    box.innerHTML = (hasL ? '<div style="margin:0 0 10px;padding:10px 12px;border:1.5px dashed #e3a5b4;border-radius:12px;background:#fff7f9;font:13.5px/1.4 system-ui"><div style="font-weight:600;margin-bottom:6px">🔤 Нужна другая буква или цифра? Укажите один символ: латинская буква A–Z или цифра 0–9</div><input class="ltr" type="text" maxlength="1" autocomplete="off" placeholder="M" style="width:5rem;text-align:center;font:700 20px system-ui;padding:6px;border:1.5px solid #e3c4cd;border-radius:9px;text-transform:uppercase"></div>' : '') +
+      '<button class="add">' + (isCake ? "🎂 Добавить" : "🛒 В корзину") + '</button>';
+    var li = box.querySelector(".ltr");
+    if (li) li.addEventListener("input", function () { var v = (li.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 1); if (li.value !== v) li.value = v; });
+    box.querySelector("button.add").onclick = function () {
+      var v = li ? (li.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 1) : "";
+      if (v) {
+        var c = cartRead(), id = p.id + "~" + v, ex = c.filter(function (x) { return x.id === id; })[0];
+        if (ex) ex.qty++; else c.push({ id: id, slug: p.slug, name: p.name + " · буква/цифра «" + v + "»", price_vnd: p.price_vnd, price_sub: p.price_sub, img: p.images[0], cats: p.cats, qty: 1 });
+        cartWrite(c); toast("Добавлено ✓ «" + v + "»"); li.value = ""; return;
+      }
+      cartAdd(p); renderAct(box, p); toast("Добавлено ✓");
+    };
   }
 }
 

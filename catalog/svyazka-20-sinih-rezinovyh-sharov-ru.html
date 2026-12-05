@@ -735,7 +735,7 @@
                 </div>
                 <a href="../catalog/nabor-folgirovannyh-sharov-drakony-lisichka-cifra-1-ru.html" class="p-5 flex flex-col flex-grow">
                     <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">Набор из фольгированных шаров: 2 дракона, лисичка, цифра «1» и шар Happy Birthday</h3>
-                    
+
                     <p class="text-stone-600 text-xs mb-3 flex-grow">Набор фольгированных гелиевых шаров: 2 шара-дракона, шар-лисичка, цифра «1» и круглый шар Happy Birthday. Оформление для детского дня рождения. Онлайн-доставка по Нячангу со следующего дня</p>
                     <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 750 000 донгов</p>
                     <p class="text-stone-500 text-xs mb-4">≈ $70 · 6 300 ₽</p>
@@ -749,10 +749,10 @@
                 </div>
                 <a href="../catalog/51-krasnaya-roza-chernaya-upakovka-ru.html" class="p-5 flex flex-col flex-grow">
                     <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">51 красная роза в черной упаковке</h3>
-                    
+
                     <p class="text-stone-600 text-xs mb-3 flex-grow">Букет из 51 красной розы в черной упаковке с красной лентой — классический подарок на любой повод. Онлайн-доставка по Нячангу со следующего дня</p>
-                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 донгов</p>
-                    <p class="text-stone-500 text-xs mb-4">≈ $40 · 3 600 ₽</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">600 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $24 · 2 200 ₽</p>
                     <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
                 </a>
             </div>
@@ -763,7 +763,7 @@
                 </div>
                 <a href="../catalog/yarkiy-sbornyy-buket-fioletovo-rozovyy-ru.html" class="p-5 flex flex-col flex-grow">
                     <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">Яркий сборный букет в фиолетово-розовых оттенках</h3>
-                    
+
                     <p class="text-stone-600 text-xs mb-3 flex-grow">Сборный букет в фиолетово-розовых оттенках в белой упаковке. Яркий подарок на день рождения или любой другой повод. Онлайн-доставка по Нячангу со следующего дня</p>
                     <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 500 000 донгов</p>
                     <p class="text-stone-500 text-xs mb-4">≈ $60 · 5 400 ₽</p>
@@ -847,7 +847,7 @@ document.querySelectorAll('a[href*="wa.me"], a[href*="t.me"], a[href*="instagram
   function flowerSlug(c){return toks(c).some(function(t){return /^(roz|roza|rozy|buket|korzina|korzine|liliy|eustom|eustomy)$/.test(t);});}
   function isFlower(c){return has(c,'r25')||has(c,'r51')||has(c,'r101')||has(c,'mixed')||(has(c,'balloons')&&flowerSlug(c));}
   function bCombo(c){return has(c,'balloons')&&(isFlower(c)||has(c,'cakes'));}
-  var LATEX=['nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '101-belaya-roza-rozovaya-upakovka-cifry-25-sharov', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '101-rozovaya-roza-korzina-25-persikovyh-roz-15-sharov', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka'],LATEX_ONLY=['35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka']; // шары с резиновыми (латексными) шарами — проверено по фото 01.10.2026
+  var LATEX=['nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka'],LATEX_ONLY=['35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka']; // шары с резиновыми (латексными) шарами — проверено по фото 01.10.2026
   function bslug(c){return toks(c).join('-');}
   function bLatex(c){return has(c,'balloons')&&LATEX.indexOf(bslug(c))>-1;}
   function match(c,k){
@@ -935,6 +935,6 @@ document.querySelectorAll('a[href*="wa.me"], a[href*="t.me"], a[href*="instagram
   window.addEventListener('hashchange',function(){var _h=decodeURIComponent((location.hash||'').replace('#',''));if(bar&&bar.querySelector('.filt-group[data-filter="tree"] .filt[data-val="'+_h+'"]')){selectCat(_h);bar.scrollIntoView({behavior:'smooth',block:'start'});}});
 })();
 </script>
-<script src="../cart.js?v=20261110" defer></script><script src="../js/gifts.js?v=20261031" defer></script>
+<script src="../cart.js?v=20261205" defer></script><script src="../js/gifts.js?v=20261205" defer></script>
 </body>
 </html>
