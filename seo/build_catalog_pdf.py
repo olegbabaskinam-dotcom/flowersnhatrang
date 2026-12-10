@@ -311,12 +311,12 @@ def draw_info_cats(c, F, t, lang, by, ranges):
 def load_products():
     return list(csv.DictReader(open(os.path.join(ROOT, "seo/products.csv"), encoding="utf-8")))
 
-# 25.10.2026: мягкие игрушки в наличии (реальные фото, js/gifts.js) — в «Дополнения к заказу»
-TOYS = [
-    ("dop-myagkaya-igrushka-1", "Розовый мишка", "Pink teddy bear", "핑크 곰 인형"),
-    ("dop-myagkaya-igrushka-2", "Мишка в свитере «I love you»", "Teddy bear in “I love you” sweater", "“I love you” 스웨터 곰 인형"),
-    ("dop-myagkaya-igrushka-3", "Зайка в платье", "Bunny in a dress", "드레스 입은 토끼 인형"),
-    ("dop-myagkaya-igrushka-4", "Щенок-бульдог", "Bulldog puppy", "불독 강아지 인형"),
+# мягкие игрушки в наличии (реальные фото, js/gifts.js) — в «Дополнения к заказу»
+TOYS = [   # 10.12.2026: как в js/gifts.js
+    ("dop-myagkaya-igrushka-7", "Белый мишка с красным бантом", "White teddy bear with a red bow", "빨간 리본 흰 곰 인형"),
+    ("dop-myagkaya-igrushka-8", "Бежевый мишка с коричневым бантом", "Beige teddy bear with a brown bow", "갈색 리본 베이지 곰 인형"),
+    ("dop-myagkaya-igrushka-5", "Мишка в колпачке с малышом", "Teddy bear in a nightcap with a baby bear", "나이트캡을 쓴 곰 인형과 아기 곰"),
+    ("dop-myagkaya-igrushka-6", "Белая зайка в жёлтом платье", "White bunny in a yellow dress", "노란 원피스를 입은 흰 토끼 인형"),
 ]
 def toy_products():
     out = []
@@ -363,7 +363,7 @@ def combo_line(p, lang):
 
 def pick_photos(slug):
     if slug.startswith("dop-myagkaya-igrushka-"):   # 25.10.2026: игрушка целиком, без обрезки головы
-        return [os.path.join(ROOT, f"seo/_catalog_toys/t{slug[-1]}.webp")]
+        return [os.path.join(ROOT, f"img/products/{slug}/1.webp")]   # 10.12.2026: реальные фото, как на сайте
     files = sorted(glob.glob(os.path.join(ROOT, f"img/products/{slug}/*.webp")))
     n = len(files)
     if n >= 5:
@@ -371,6 +371,13 @@ def pick_photos(slug):
     else:
         idx = [0, 1, 2]
     return [files[i] for i in idx if i < n]
+
+CUR_LANG = "ru"
+def clean_sub(sub):
+    """10.12.2026: в KO-каталоге рубли не показываем (правило проекта) — только $."""
+    if CUR_LANG == "ko":
+        sub = re.sub(r"\s*·\s*[\d\s]+₽", "", sub or "").strip()
+    return sub
 
 _CACHE = {}
 def jpg_crop(path, aspect, tw=440, q=80):
@@ -566,7 +573,7 @@ def draw_card(c, F, t, p, lang, x, y_top, w):
     pm = price_main(p) + " " + t["price_cur"]
     c.setFillColor(ROSE); c.setFont("SansB", 14)          # DejaVu Sans: есть ₫ ₽ $
     c.drawString(x, ty, pm)
-    sub = p["price_sub"]
+    sub = clean_sub(p["price_sub"])
     c.setFillColor(GREY); c.setFont("Sans", 9)
     c.drawString(x + pdfmetrics.stringWidth(pm, "SansB", 14) + 12, ty+1, sub)
     ty -= 10
@@ -669,7 +676,7 @@ def draw_gift_card(c, F, t, p, lang, x, y_top, w):
     c.setFillColor(ROSE); c.setFont("SansB", 15)
     c.drawString(x, ty, pm)
     c.setFillColor(GREY); c.setFont("Sans", 9)
-    c.drawString(x + pdfmetrics.stringWidth(pm, "SansB", 15) + 12, ty+1, p["price_sub"])
+    c.drawString(x + pdfmetrics.stringWidth(pm, "SansB", 15) + 12, ty+1, clean_sub(p["price_sub"]))
     ty -= 10
     return y_top - ty
 
@@ -825,7 +832,8 @@ def draw_gifts(c, F, t, lang, by):
 
 
 def build(lang, out_path, version="2.0"):
-    global TMP
+    global TMP, CUR_LANG
+    CUR_LANG = lang
     TMP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_catalog_tmp")
     os.makedirs(TMP, exist_ok=True)
     t = L[lang]
