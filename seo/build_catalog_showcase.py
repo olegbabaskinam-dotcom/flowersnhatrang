@@ -38,17 +38,17 @@ TXT = {
         "g": {"flowers": "💐 Цветы", "balloons": "🎈 Шары", "gifts": "🎁 Подарки", "decor": "🎉 Оформление"},
         "t": {"r51": "51 роза", "r101": "101 роза и больше", "baskets": "Корзины с цветами", "mixed": "Сборные букеты",
               "b-helium": "Фольгированные шары", "b-latex": "Резиновые шары", "b-combo": "Шары с цветами", "cakes": "Торты", "nabory": "Подарочные наборы", "decor": "Готовое оформление"},
-        "n": lambda n: f"{n} поз.", "bal": {"b-helium": "летают в среднем 7 дней", "b-latex": "летают в среднем 12 часов"}},
+        "n": lambda n: f"{n} поз.", "bal": {"b-helium": "летают 7–10 дней", "b-latex": "летают 3–5 дней"}},
  "en": {"h": "Our catalog", "sub": "Pick a category — we'll show every item", "open": "View →",
         "g": {"flowers": "💐 Flowers", "balloons": "🎈 Balloons", "gifts": "🎁 Gifts", "decor": "🎉 Party décor"},
         "t": {"r51": "51 roses", "r101": "101 roses & more", "baskets": "Flower baskets", "mixed": "Mixed bouquets",
               "b-helium": "Foil balloons", "b-latex": "Latex balloons", "b-combo": "Balloons with flowers", "cakes": "Cakes", "nabory": "Gift sets", "decor": "Ready party décor"},
-        "n": lambda n: f"{n} items", "bal": {"b-helium": "float ~7 days on average", "b-latex": "float ~12 hours on average"}},
+        "n": lambda n: f"{n} items", "bal": {"b-helium": "float 7–10 days", "b-latex": "float 3–5 days"}},
  "ko": {"h": "카탈로그", "sub": "카테고리를 선택하면 모든 상품을 보여드립니다", "open": "보기 →",
         "g": {"flowers": "💐 꽃", "balloons": "🎈 풍선", "gifts": "🎁 선물", "decor": "🎉 파티 데코"},
         "t": {"r51": "장미 51송이", "r101": "장미 101송이 이상", "baskets": "꽃바구니", "mixed": "믹스 꽃다발",
               "b-helium": "호일 풍선", "b-latex": "라텍스 풍선", "b-combo": "꽃과 함께하는 풍선", "cakes": "케이크", "nabory": "선물 세트", "decor": "파티 데코 세트"},
-        "n": lambda n: f"{n}개", "bal": {"b-helium": "평균 약 7일", "b-latex": "평균 약 12시간"}},
+        "n": lambda n: f"{n}개", "bal": {"b-helium": "7~10일", "b-latex": "3~5일"}},
 }
 CSS = """<style id="sc-css">
 .sc{max-width:78rem;margin:0 auto;padding:.9rem 1rem .4rem}

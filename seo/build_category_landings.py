@@ -161,9 +161,9 @@ TRUST_RX = re.compile(r'(<div class="text-2xl md:text-3xl font-bold" style="colo
 def fname(key, lang): return PAGES[key]["base"] + SUF[lang]
 
 BAL_INFO = {
- "ru": [("🎈 Фольгированные шары", "летают в среднем 7 дней"), ("🎈 Резиновые шары", "летают в среднем 12 часов")],
- "en": [("🎈 Foil balloons", "float for about 7 days on average"), ("🎈 Latex balloons", "float for about 12 hours on average")],
- "ko": [("🎈 호일 풍선", "평균 약 7일 동안 떠 있습니다"), ("🎈 라텍스 풍선", "평균 약 12시간 동안 떠 있습니다")],
+ "ru": [("🎈 Фольгированные шары", "летают 7–10 дней"), ("🎈 Резиновые шары", "летают 3–5 дней")],
+ "en": [("🎈 Foil balloons", "float for 7–10 days"), ("🎈 Latex balloons", "float for 3–5 days")],
+ "ko": [("🎈 호일 풍선", "7~10일 동안 떠 있습니다"), ("🎈 라텍스 풍선", "3~5일 동안 떠 있습니다")],
 }
 BAL_SEC = {"b-helium": 0, "b-latex": 1}
 

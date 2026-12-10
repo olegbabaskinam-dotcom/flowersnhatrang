@@ -271,16 +271,16 @@
 
 /* ============================================================
    🎈 СКОЛЬКО ЛЕТАЮТ ШАРЫ (01.10.2026, требование Олега — честно предупреждаем):
-   фольгированные — в среднем 7 дней, резиновые (латекс) — в среднем 12 часов.
+   фольгированные — 7–10 дней, резиновые (латекс) — 3–5 дней.
    Пометка на карточках с шарами, на странице товара и в корзине (window.FLW_BAL).
    LATEX / LATEX_ONLY — тот же список, что в catalog-*.html, build_site.py, tg/app.js, build_category_landings.py.
    ============================================================ */
 (function () {
   var LATEX = ["zolotye-cifry-33-10-rezinovyh-sharov-miks", "nabor-sharov-s-2-cifry-10-sharov", "101-belaya-roza-korzina-shary-serdca", "35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "yarkaya-sbornaya-korzina-15-rozovyh-sharov", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto", "svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca"];
   var LATEX_ONLY = ["35-serebristo-chernyh-gelievyh-sharov-pod-potolok", "27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka", "svyazka-20-sinih-rezinovyh-sharov", "svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye", "svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto"];
-  var T = {"ru": {"f": ["Фольгированные шары", "летают в среднем 7 дней"], "l": ["Резиновые шары", "летают в среднем 12 часов"]},
-           "en": {"f": ["Foil balloons", "float about 7 days on average"], "l": ["Latex balloons", "float about 12 hours on average"]},
-           "ko": {"f": ["호일 풍선", "평균 약 7일 동안 떠 있습니다"], "l": ["라텍스 풍선", "평균 약 12시간 동안 떠 있습니다"]}};
+  var T = {"ru": {"f": ["Фольгированные шары", "летают 7–10 дней"], "l": ["Резиновые шары", "летают 3–5 дней"]},
+           "en": {"f": ["Foil balloons", "float 7–10 days"], "l": ["Latex balloons", "float 3–5 days"]},
+           "ko": {"f": ["호일 풍선", "7~10일 동안 떠 있습니다"], "l": ["라텍스 풍선", "3~5일 동안 떠 있습니다"]}};
   var cats = null, waiters = [];
   function lang() {
     var w = window.FLW_LANG; if (w === "en" || w === "ko") return w;

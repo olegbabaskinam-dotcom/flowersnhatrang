@@ -31,7 +31,7 @@
 
   var T = {
     ru: { head: "🎁 В этом заказе в подарок:", card: "💌 Открытка с вашим текстом", cry: "💎 Гранулы-кристаллы для свежести цветов",
-      bal: "🎈 Фольгированный гелиевый шар на выбор (летает до 7 дней)", tara: "🏺 Тара для букета — вместо шара",
+      bal: "🎈 Фольгированный гелиевый шар на выбор (летает 7–10 дней)", tara: "🏺 Тара для букета — вместо шара",
       bt: "🎈 Шар или 🏺 тара для букета на выбор", toy: "🧸 Мягкая игрушка на выбор",
       pickBal: "Выберите шар в подарок:", auto: "Подберём сами", pickBT: "Что положить в подарок?", optBal: "🎈 Шар", optTara: "🏺 Тару для букета",
       pickToy: "Выберите мягкую игрушку:", req: "обязательно",
@@ -39,7 +39,7 @@
       errToy: "🧸 Выберите мягкую игрушку в подарок (блок «Подарки» в корзине).", errBT: "🎁 Выберите подарок: шар или тара для букета (блок «Подарки» в корзине).",
       toysH: "🧸 Мягкие игрушки", toysSub: "можно купить отдельно · при заказе от 3 000 000 ₫ — одна в подарок", add: "＋ Добавить", inOrder: "в заказе" },
     en: { head: "🎁 Gifts included in this order:", card: "💌 Greeting card with your text", cry: "💎 Water crystals to keep flowers fresh",
-      bal: "🎈 Foil helium balloon of your choice (floats up to 7 days)", tara: "🏺 Vase for the bouquet — instead of the balloon",
+      bal: "🎈 Foil helium balloon of your choice (floats 7–10 days)", tara: "🏺 Vase for the bouquet — instead of the balloon",
       bt: "🎈 Balloon or 🏺 vase of your choice", toy: "🧸 Soft toy of your choice",
       pickBal: "Choose your gift balloon:", auto: "Let us choose", pickBT: "Which gift would you like?", optBal: "🎈 Balloon", optTara: "🏺 Vase for the bouquet",
       pickToy: "Choose a soft toy:", req: "required",
@@ -47,7 +47,7 @@
       errToy: "🧸 Please choose your gift soft toy (Gifts block in the cart).", errBT: "🎁 Please choose your gift: balloon or vase (Gifts block in the cart).",
       toysH: "🧸 Soft toys", toysSub: "sold separately · one is free with orders from 3 000 000 ₫", add: "＋ Add", inOrder: "in order" },
     ko: { head: "🎁 이 주문에 포함된 선물:", card: "💌 원하시는 문구의 카드", cry: "💎 꽃을 싱싱하게 유지하는 워터 크리스탈",
-      bal: "🎈 원하시는 호일 헬륨 풍선 (최대 7일)", tara: "🏺 풍선 대신 꽃병",
+      bal: "🎈 원하시는 호일 헬륨 풍선 (7~10일)", tara: "🏺 풍선 대신 꽃병",
       bt: "🎈 풍선 또는 🏺 꽃병 중 선택", toy: "🧸 원하시는 봉제 인형",
       pickBal: "선물 풍선을 골라 주세요:", auto: "저희가 골라 드릴게요", pickBT: "어떤 선물을 원하세요?", optBal: "🎈 풍선", optTara: "🏺 꽃병",
       pickToy: "봉제 인형을 골라 주세요:", req: "필수",
