@@ -287,7 +287,7 @@ function renderAct(box, p) {
     bs[0].onclick = function () { cartSet(p.id, q - 1); renderAct(box, p); };
     bs[1].onclick = function () { cartAdd(p); renderAct(box, p); };
   } else {
-    var isCake = p.cats.indexOf("cakes") >= 0, hasL = LETTER.indexOf(p.slug) >= 0;
+    var isCake = p.cats.length === 1 && p.cats[0] === "cakes", hasL = LETTER.indexOf(p.slug) >= 0;
     box.innerHTML = (hasL ? '<div style="margin:0 0 10px;padding:10px 12px;border:1.5px dashed #e3a5b4;border-radius:12px;background:#fff7f9;font:13.5px/1.4 system-ui"><div style="font-weight:600;margin-bottom:6px">🔤 Нужна другая буква или цифра? Укажите один символ: латинская буква A–Z или цифра 0–9</div><input class="ltr" type="text" maxlength="1" autocomplete="off" placeholder="M" style="width:5rem;text-align:center;font:700 20px system-ui;padding:6px;border:1.5px solid #e3c4cd;border-radius:9px;text-transform:uppercase"></div>' : '') +
       '<button class="add">' + (isCake ? "🎂 Добавить" : "🛒 В корзину") + '</button>';
     var li = box.querySelector(".ltr");
@@ -631,7 +631,7 @@ function submitOrder(e) {
   if (!its.length) { err.textContent = "Корзина пуста."; return; }
   // торт нельзя отдельно
   var hasCake = its.some(function (x) { return x.cats.indexOf("cakes") >= 0; });
-  var hasOther = its.some(function (x) { return x.cats.indexOf("cakes") < 0; });
+  var hasOther = its.some(function (x) { return x.cats.some(function (c) { return c !== "cakes"; }); }); // 10.12.2026: комбо с тортом — не «только торт»
   if (hasCake && !hasOther) { err.textContent = "🎂 Торт заказывается только вместе с букетом, шарами или набором."; return; }
 
   if (window.FLW_GIFTS) { var gErr = FLW_GIFTS.check(its, "ru"); if (gErr) { err.textContent = gErr; var gb = document.getElementById("giftBox"); if (gb) gb.scrollIntoView({ behavior: "smooth", block: "center" }); return; } }

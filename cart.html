@@ -811,7 +811,7 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
         </div>
         <div class="sf-copy">&copy; 2026 Surprise Service Nha Trang. все права защищены.</div>
     </footer>
-<script src="cart.js?v=20261210b"></script><script src="js/gifts.js?v=20261210b"></script>
+<script src="cart.js?v=20261210c"></script><script src="js/gifts.js?v=20261210b"></script>
 <script>/*MARK-CARD-JS*/
 (function(){
   document.querySelectorAll('.pcard-slider').forEach(function(sl){
@@ -1116,7 +1116,7 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
     renderSets(items);
     var total=Cart.total();
     var hasCake=items.some(function(x){return /(^|\s)cakes(\s|$)/.test(x.cat);});
-    var hasOther=items.some(function(x){return !/(^|\s)cakes(\s|$)/.test(x.cat)&&x.cat!=='addon';});
+    var hasOther=items.some(function(x){var c=String(x.cat||'').trim(); if(!c) return !/^(tort|cake)/.test(String(x.id||'')); return c.split(/\s+/).some(function(k){return k!=='cakes'&&k!=='addon';});}); /* 10.12.2026: комбо с тортом (r51 cakes) — это уже букет/шары/набор */
     var cakeBlocked=hasCake&&!hasOther;
     document.getElementById("cakeWarn").style.display=cakeBlocked?"block":"none";
     var hasCakeAny=hasCake||items.some(function(x){return /торт|пирожн|cake|케이크/i.test(x.name||'');});
@@ -1514,7 +1514,7 @@ form.addEventListener('submit',async e=>{
   if(isClosedDeliveryDate(form.deliveryDate.value)){ err.textContent=tr('special_dec'); return; }
   if(window.Cart){ var its=Cart.items(); if(its.length){
     var hc=its.some(function(x){return /(^|\s)cakes(\s|$)/.test(x.cat);});
-    var ho=its.some(function(x){return !/(^|\s)cakes(\s|$)/.test(x.cat);});
+    var ho=its.some(function(x){var c=String(x.cat||'').trim(); if(!c) return !/^(tort|cake)/.test(String(x.id||'')); return c.split(/\s+/).some(function(k){return k!=='cakes'&&k!=='addon';});});
     if(hc&&!ho){ err.textContent=tr('err_cake'); return; }
   }}
   if(!latlng){ err.textContent=tr('err_addr'); return; }

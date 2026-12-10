@@ -140,7 +140,7 @@
              img: img ? img.getAttribute("src") : "", cat: card.getAttribute("data-cat") || "" };
   }
   function mkBtn(d, wide) {
-    var isCake = /(^|\s)cakes(\s|$)/.test(d.cat) || /^(tort|cake)/.test(d.id);
+    var isCake = String(d.cat || "").trim() === "cakes" || /^(tort|cake)/.test(d.id);
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = wide ? "flw-add-detail" : "flw-add";
     btn.textContent = isCake ? L().addcake : L().add;
