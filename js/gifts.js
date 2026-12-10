@@ -9,7 +9,8 @@
 (function () {
   var MID = 1500000, BIG = 3000000;
   var TOYS = [
-    { id: "dop-myagkaya-igrushka-4", price: 300000, img: "/img/products/dop-myagkaya-igrushka-4/1.webp", name: { ru: "Щенок-бульдог", en: "Bulldog puppy", ko: "불독 강아지 인형" } },
+    { id: "dop-myagkaya-igrushka-7", price: 300000, img: "/img/products/dop-myagkaya-igrushka-7/1.webp", name: { ru: "Белый мишка с красным бантом", en: "White teddy bear with a red bow", ko: "빨간 리본 흰 곰 인형" } },
+    { id: "dop-myagkaya-igrushka-8", price: 300000, img: "/img/products/dop-myagkaya-igrushka-8/1.webp", name: { ru: "Бежевый мишка с коричневым бантом", en: "Beige teddy bear with a brown bow", ko: "갈색 리본 베이지 곰 인형" } },
     { id: "dop-myagkaya-igrushka-5", price: 300000, img: "/img/products/dop-myagkaya-igrushka-5/1.webp", name: { ru: "Мишка в колпачке с малышом", en: "Teddy bear in a nightcap with a baby bear", ko: "나이트캡을 쓴 곰 인형과 아기 곰" } },
     { id: "dop-myagkaya-igrushka-6", price: 300000, img: "/img/products/dop-myagkaya-igrushka-6/1.webp", name: { ru: "Белая зайка в жёлтом платье", en: "White bunny in a yellow dress", ko: "노란 원피스를 입은 흰 토끼 인형" } }
   ];
