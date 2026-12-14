@@ -328,7 +328,7 @@ CARD_JS = """<script>/*MARK-CARD-JS*/
   function flowerSlug(c){return toks(c).some(function(t){return /^(roz|roza|rozy|buket|korzina|korzine|liliy|eustom|eustomy)$/.test(t);});}
   function isFlower(c){return has(c,'r51')||has(c,'r101')||has(c,'mixed')||(has(c,'balloons')&&flowerSlug(c));}
   function bCombo(c){return has(c,'balloons')&&(isFlower(c)||has(c,'cakes'));}
-  var LATEX=['zolotye-cifry-33-10-rezinovyh-sharov-miks', 'nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto', 'svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca', 'nebolshaya-sbornaya-korzina-15-sharov', 'svyazka-oranzhevo-chernyh-sharov-happy-birthday', '51-roza-miks-15-rezinovyh-sharov', '51-belo-rozovaya-roza-miks-7-sharov'],LATEX_ONLY=['35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto']; // шары с резиновыми (латексными) шарами — проверено по фото 01.10.2026
+  var LATEX=['dofaminovyy-buket-rozovye-cifry-29-35-sharov-pod-potolok-mini-tort', 'krasnaya-cifra-2-dve-stoyki-po-10-rezinovyh-sharov', 'zolotye-cifry-33-10-rezinovyh-sharov-miks', 'nabor-sharov-s-2-cifry-10-sharov', '101-belaya-roza-korzina-shary-serdca', '35-serebristo-chernyh-gelievyh-sharov-pod-potolok', 'yarkaya-sbornaya-korzina-15-rozovyh-sharov', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'nabor-sharov-l-raduzhnye-cifry-30-15-rozovyh', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto', 'svyazka-belyh-rezinovyh-sharov-zhemchuzhnye-serdca', 'nebolshaya-sbornaya-korzina-15-sharov', 'svyazka-oranzhevo-chernyh-sharov-happy-birthday', '51-roza-miks-15-rezinovyh-sharov', '51-belo-rozovaya-roza-miks-7-sharov'],LATEX_ONLY=['35-serebristo-chernyh-gelievyh-sharov-pod-potolok', '27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka', 'svyazka-20-sinih-rezinovyh-sharov', 'svyazka-15-rezinovyh-sharov-rozovye-belye-serebryanye', 'svyazka-15-hromirovannyh-rezinovyh-sharov-rozovoe-zoloto']; // шары с резиновыми (латексными) шарами — проверено по фото 01.10.2026
   function bslug(c){return toks(c).join('-');}
   function bLatex(c){return has(c,'balloons')&&LATEX.indexOf(bslug(c))>-1;}
   function match(c,k){
@@ -739,6 +739,13 @@ def product_cat(p):
         cats.append("cakes")  # 01.10: id188 — пирожное = раздел Торты (аудит матрицы)
     if s in ("yarkaya-sbornaya-korzina-nabor-sharov-l-cifry-29", "stilnaya-sbornaya-korzina-101-rozovaya-25-rozovaya-eustoma", "sbornyy-buket-51-belaya-roza-evkalipt-eustomy-25-rozovyh-roz-tort") and "mixed" not in cats:
         cats.insert(0, "mixed")  # id157/id160: сборная корзина в комбо
+    if s == "muzhskaya-stoyka-7-sharov-pirozhnoe" and "cakes" not in cats:
+        cats.append("cakes")  # 14.12.2026 id295: пирожное = раздел Торты → комбо
+    if s == "dofaminovyy-buket-rozovye-cifry-29-35-sharov-pod-potolok-mini-tort" and "mixed" not in cats:
+        cats.insert(0, "mixed")  # 14.12.2026 id296: дофаминовый (сборный) букет в комбо
+    if s == "zolotye-cifry-25-nezhnaya-sbornaya-korzina":
+        if "mixed" not in cats: cats.insert(0, "mixed")
+        if "balloons" not in cats: cats.append("balloons")  # 14.12.2026 id299: цифры «25» = фольгированные шары
     # 22.10.2026 (Олег): несколько букетов в одном товаре = КОМБО. В разделах 25/51/101 — только одиночные букеты,
     # всё составное — только в «Комбо-наборах» (иначе люди путаются). 'multi' = несколько букетов одной категории.
     if "сборн" in n and any(c in cats for c in ("r51", "r101")) and "mixed" not in cats:
@@ -757,6 +764,8 @@ NEW_BALLOONS_223 = ("nabor-sharov-s-rozovye-zvezdy-golubye-serdca", "nabor-sharo
 def product_color(p):
     """Цвет роз для фильтра (red/white/pink/purple/'')."""
     s = p["slug"].lower()
+    if s in ("krasnaya-cifra-2-dve-stoyki-po-10-rezinovyh-sharov", "dofaminovyy-buket-rozovye-cifry-29-35-sharov-pod-potolok-mini-tort"):
+        return ""  # 14.12.2026 id298 шары («kras» от цифры), id296 яркий микс («rozovye» от цифр) — фильтра цвета нет
     if s in NEW_BALLOONS_223:
         return ""  # id223–id242: наборы шаров — фильтра цвета роз нет
     if s.startswith("dop-"):
