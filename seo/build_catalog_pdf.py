@@ -693,32 +693,32 @@ def draw_cat_header(c, F, t, cat, n):
     c.drawRightString(PW-M-18, top+band_h/2-3, f"{n} {t['items']}")
     return top - 16   # y для первой карточки
 
-# ---------- стр.3 «Подарки к заказу» (05.12.2026: по СУММЕ заказа, без 25 роз) ----------
-# 3 уровня: до 1 500 000 ₫ (51/101 роза) · от 1 500 000 ₫ (151 роза / сборный букет) · от 3 000 000 ₫. Иконки — seo/_icons/*.png (Noto Emoji).
+# ---------- стр.3 «Подарки к заказу» (14.12.2026, Олег: шар больше не дарим) ----------
+# 2 блока: каждый букет (от 51 розы) → тара + гранулы + открытка (корзины без тары) · заказ от 3 000 000 ₫ → + мягкая игрушка. Иконки — seo/_icons/*.png.
 GIFTS = {
- "ru": {"title": "Подарки к заказу", "sub": "Чем больше заказ — тем больше подарков",
-        "in": "В подарок:", "card": "Открытка с вашим текстом", "cry": "Гранулы-кристаллы для свежести цветов",
-        "bal": "Фольгированный гелиевый шар на выбор (летает 7–10 дней)",
-        "bt": "Шар или тара для букета на выбор", "toy": "Мягкая игрушка на выбор",
-        "t1": "Заказ до 1 500 000 ₫", "t2": "Заказ от 1 500 000 ₫", "mixed": "Сборный букет",
-        "t4": "Заказ от 3 000 000 ₫", "toys": "Мягкие игрушки — 300 000 ₫, можно купить отдельно",
-        "sum": "Сумма — все товары заказа (букеты, шары, торты, наборы), кроме доп-товаров",
+ "ru": {"title": "Подарки к заказу", "sub": "Тара, гранулы и открытка — к каждому букету",
+        "in": "В подарок:", "tara": "Тара для букета", "cry": "Гранулы для свежести цветов",
+        "card": "Открытка с вашим текстом (по желанию)", "toy": "Мягкая игрушка на выбор",
+        "t1": "Каждый букет — от 51 розы", "n1": "Корзины — с гранулами и открыткой: тара в корзине не нужна",
+        "t4": "Заказ от 3 000 000 ₫", "n4": "К любому заказу: букеты, корзины, шары, наборы — плюс тара, гранулы и открытка к каждому букету",
+        "mixed": "Сборный букет", "toys": "Мягкие игрушки — 300 000 ₫, можно купить отдельно",
+        "sum": "Порог 3 000 000 ₫ — сумма всех товаров заказа (букеты, корзины, шары, торты, наборы), кроме доп-товаров",
         "r51": "51 роза", "r101": "101 роза", "r151": "151 роза"},
- "en": {"title": "Gifts with your order", "sub": "The bigger the order — the more gifts",
-        "in": "Free gifts:", "card": "Greeting card with your text", "cry": "Water crystals to keep flowers fresh",
-        "bal": "Foil helium balloon of your choice (floats 7–10 days)",
-        "bt": "Balloon or vase for the bouquet — your choice", "toy": "Soft toy of your choice",
-        "t1": "Orders under 1,500,000 ₫", "t2": "Orders from 1,500,000 ₫", "mixed": "Mixed bouquet",
-        "t4": "Orders from 3,000,000 ₫", "toys": "Soft toys — 300,000 ₫, also sold separately",
-        "sum": "The total counts all items in the order (bouquets, balloons, cakes, sets) except add-ons",
+ "en": {"title": "Gifts with your order", "sub": "A vase, granules and a card — with every bouquet",
+        "in": "Free gifts:", "tara": "Vase for the bouquet", "cry": "Water granules to keep flowers fresh",
+        "card": "Greeting card with your text (optional)", "toy": "Soft toy of your choice",
+        "t1": "Every bouquet — from 51 roses", "n1": "Baskets come with granules and a card — no vase needed",
+        "t4": "Orders from 3,000,000 ₫", "n4": "With any order: bouquets, baskets, balloons, sets — plus a vase, granules and a card for every bouquet",
+        "mixed": "Mixed bouquet", "toys": "Soft toys — 300,000 ₫, also sold separately",
+        "sum": "The 3,000,000 ₫ threshold counts all items in the order (bouquets, baskets, balloons, cakes, sets) except add-ons",
         "r51": "51 roses", "r101": "101 roses", "r151": "151 roses"},
- "ko": {"title": "주문 선물", "sub": "주문이 클수록 선물도 더 많아져요",
-        "in": "선물:", "card": "원하시는 문구의 카드", "cry": "꽃을 싱싱하게 유지하는 워터 크리스탈",
-        "bal": "원하시는 호일 헬륨 풍선 (7~10일)",
-        "bt": "풍선 또는 꽃병 중 선택", "toy": "원하시는 봉제 인형",
-        "t1": "1 500 000동 미만 주문", "t2": "1 500 000동 이상 주문", "mixed": "믹스 꽃다발",
-        "t4": "3 000 000동 이상 주문", "toys": "봉제 인형 — 300 000동, 따로 구매 가능",
-        "sum": "합계는 추가 상품을 제외한 주문의 모든 상품(꽃다발, 풍선, 케이크, 세트)으로 계산해요",
+ "ko": {"title": "주문 선물", "sub": "모든 꽃다발에 꽃병 · 수분 젤 · 카드",
+        "in": "선물:", "tara": "꽃다발용 꽃병", "cry": "꽃을 싱싱하게 유지하는 수분 젤",
+        "card": "원하시는 문구의 카드 (선택)", "toy": "원하시는 봉제 인형",
+        "t1": "모든 꽃다발 — 장미 51송이부터", "n1": "바구니는 꽃병이 필요 없어 수분 젤과 카드를 드려요",
+        "t4": "3 000 000동 이상 주문", "n4": "꽃다발·바구니·풍선·세트 등 모든 주문에 — 꽃다발마다 꽃병·수분 젤·카드도 함께",
+        "mixed": "믹스 꽃다발", "toys": "봉제 인형 — 300 000동, 따로 구매 가능",
+        "sum": "3 000 000동 기준은 추가 상품을 제외한 주문의 모든 상품(꽃다발, 바구니, 풍선, 케이크, 세트) 합계예요",
         "r51": "장미 51송이", "r101": "장미 101송이", "r151": "장미 151송이"},
 }
 ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_icons")
@@ -788,41 +788,40 @@ def draw_gifts(c, F, t, lang, by):
     def sub_in(x, y):
         c.setFillColor(ROSE); c.setFont(F["sansb"], 9.5); c.drawString(x, y, G["in"])
 
+    def note(txt, x, y, w, size=9):
+        for ln in wrap(c, txt, F["sans"], size, w):
+            c.setFillColor(GREY); c.setFont(F["sans"], size); c.drawString(x, y, ln); y -= size + 3
+        return y
+
     PHH = 74
     half = (CW - 16 * 3) / 2
     xL, xR = M + 16, M + 16 + half + 16
     y = PH - 130
-    # --- 1. до 1 500 000 ₫: 51 и 101 роза ---
-    h1 = 182
-    box(M, y, CW, h1); head("rose", G["t1"], xL, y, CW)
+    # --- 1. каждый букет: 51 / 101 / 151 роза / сборный ---
+    h1 = 340
+    box(M, y, CW, h1); head("bouq", G["t1"], xL, y, CW)
     for x, cat, price in ((xL, "r51", 600000), (xR, "r101", 1000000)):
         label(G[cat], price, x, y - 46, half)
         photos(pick_info_items(by[cat], cat=cat), x, y - 56 - PHH, half, PHH)
-    sub_in(xL, y - 148)
-    gift_lines(c, F, [("card", G["card"])], xL, y - 166, half)
-    gift_lines(c, F, [("cry", G["cry"])], xR, y - 166, half)
+    label(G["r151"], 1500000, xL, y - 150, half)
+    photos(pick("r151"), xL, y - 160 - PHH, half, PHH)
+    label(G["mixed"], 1500000, xR, y - 150, half)
+    photos(pick("mixed"), xR, y - 160 - PHH, half, PHH)
+    sub_in(xL, y - 256)
+    gift_lines(c, F, [("tara", G["tara"]), ("cry", G["cry"])], xL, y - 274, half)
+    gift_lines(c, F, [("card", G["card"])], xR, y - 274, half)
+    note(G["n1"], xL, y - 322, CW - 32)
     y -= h1 + 10
-    # --- 2. от 1 500 000 ₫: 151 роза или сборный букет ---
-    h2 = 210
-    box(M, y, CW, h2); head("rose", G["t2"], xL, y, CW)
-    label(G["r151"], 1500000, xL, y - 46, half)
-    photos(pick("r151"), xL, y - 56 - PHH, half, PHH)
-    label(G["mixed"], 1500000, xR, y - 46, half)
-    photos(pick("mixed"), xR, y - 56 - PHH, half, PHH)
-    sub_in(xL, y - 148)
-    gift_lines(c, F, [("card", G["card"]), ("cry", G["cry"])], xL, y - 166, half)
-    gift_lines(c, F, [("bal", G["bal"])], xR, y - 166, half)
-    y -= h2 + 10
-    # --- 3. от 3 000 000 ₫ ---
+    # --- 2. от 3 000 000 ₫ ---
     h3 = y - 76
     box(M, y, CW, h3, accent=True); head("crown", G["t4"], xL, y, CW)
-    PH3 = min(110, h3 - 128)
-    w4 = min(CW - 32, PH3 * 0.75 * 3 + 12)   # фото 3:4 без лишнего размытого фона, по центру
+    PH3 = min(150, h3 - 128)
+    w4 = min(CW - 32, PH3 * 0.75 * 3 + 12)
     photos(pick("t4"), M + (CW - w4) / 2, y - 46 - PH3, w4, PH3)
     yy = y - 46 - PH3 - 20
     sub_in(xL, yy); yy -= 18
-    gift_lines(c, F, [("card", G["card"]), ("cry", G["cry"])], xL, yy, half, size=9.5, lead=17, ic=13)
-    gift_lines(c, F, [("bal", G["bt"]), ("toy", G["toy"])], xR, yy, half, size=9.5, lead=17, ic=13)
+    yy = gift_lines(c, F, [("toy", G["toy"])], xL, yy, CW - 32)
+    note(G["n4"], xL, yy - 2, CW - 32)
     c.setFillColor(GREY); c.setFont(F["sans"], 8.5); c.drawCentredString(PW/2, 60, G["sum"])
     icon(c, "toy", PW/2 - pdfmetrics.stringWidth(G["toys"], F["sans"], 10)/2 - 20, 39, 13)
     c.setFillColor(ROSE_D); c.setFont(F["sans"], 10); c.drawCentredString(PW/2, 42, G["toys"])
