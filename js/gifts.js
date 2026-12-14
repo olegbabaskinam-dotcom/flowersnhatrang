@@ -1,114 +1,85 @@
-/* ==== ПОДАРКИ К ЗАКАЗУ (05.12.2026) — по СУММЕ корзины ====
+/* ==== ПОДАРКИ К ЗАКАЗУ (14.12.2026) ====
    Общий модуль: корзина сайта (cart.html), плашка на страницах каталога (через cart.js) и Telegram (tg/).
-   Сумма = все товары в корзине (букеты, шары, торты, наборы), КРОМЕ доп-товаров (категория addon).
-   Правила:
-   • цветы в заказе, сумма до 1 500 000 ₫ → 💌 открытка + 💎 гранулы-кристаллы
-   • сумма от 1 500 000 ₫ → открытка, кристаллы + 🎈 фольгированный шар на выбор
-   • сумма от 3 000 000 ₫ → открытка, кристаллы, 🎈 шар или 🏺 тара на выбор + 🧸 мягкая игрушка на выбор (выбор обязателен)
+   Правила (Олег, 14.12.2026; шар в подарок отменён):
+   • к КАЖДОМУ букету (от 51 розы) → 🏺 тара + 💎 гранулы + 💌 открытка с текстом клиента (по желанию)
+   • корзины (слаг с «korzin») → тары нет: 💎 гранулы + 💌 открытка
+   • сумма заказа от 3 000 000 ₫ (любые товары, КРОМЕ доп-товаров addon) → + 🧸 мягкая игрушка на выбор (выбор обязателен)
    Мягкие игрушки: TOYS ниже (по 300 000 ₫, можно купить отдельно). */
 (function () {
-  var MID = 1500000, BIG = 3000000;
+  var BIG = 3000000;
   var TOYS = [
     { id: "dop-myagkaya-igrushka-7", price: 300000, img: "/img/products/dop-myagkaya-igrushka-7/1.webp", name: { ru: "Белый мишка с красным бантом", en: "White teddy bear with a red bow", ko: "빨간 리본 흰 곰 인형" } },
     { id: "dop-myagkaya-igrushka-8", price: 300000, img: "/img/products/dop-myagkaya-igrushka-8/1.webp", name: { ru: "Бежевый мишка с коричневым бантом", en: "Beige teddy bear with a brown bow", ko: "갈색 리본 베이지 곰 인형" } },
     { id: "dop-myagkaya-igrushka-5", price: 300000, img: "/img/products/dop-myagkaya-igrushka-5/1.webp", name: { ru: "Мишка в колпачке с малышом", en: "Teddy bear in a nightcap with a baby bear", ko: "나이트캡을 쓴 곰 인형과 아기 곰" } },
     { id: "dop-myagkaya-igrushka-6", price: 300000, img: "/img/products/dop-myagkaya-igrushka-6/1.webp", name: { ru: "Белая зайка в жёлтом платье", en: "White bunny in a yellow dress", ko: "노란 원피스를 입은 흰 토끼 인형" } }
   ];
-  var BALLOONS = [
-    ["dop-folgirovannyy-shar-zvezda-happy-birthday", "Звезда «Happy Birthday»", "Star “Happy Birthday”", "별 “Happy Birthday”"],
-    ["dop-folgirovannyy-shar-krug-happy-birthday-belyy", "Круг «Happy Birthday» белый", "Round “Happy Birthday”, white", "원형 “Happy Birthday” 화이트"],
-    ["dop-folgirovannyy-shar-krug-happy-birthday-raduzhnyy", "Круг «Happy Birthday» радужный", "Round “Happy Birthday”, rainbow", "원형 “Happy Birthday” 무지개"],
-    ["dop-folgirovannyy-shar-krug-happy-birthday-chernyy", "Круг «Happy Birthday» чёрный", "Round “Happy Birthday”, black", "원형 “Happy Birthday” 블랙"],
-    ["dop-folgirovannyy-shar-serdce-i-love-you", "Сердце «I love you»", "Heart “I love you”", "하트 “I love you”"],
-    ["dop-folgirovannyy-shar-serdce-krasnoe", "Сердце красное", "Red heart", "빨간 하트"],
-    ["dop-folgirovannyy-shar-serdce-ayvori", "Сердце айвори", "Ivory heart", "아이보리 하트"],
-    ["dop-folgirovannyy-shar-serdce-bezhevyy", "Сердце бежевое", "Beige heart", "베이지 하트"],
-    ["dop-folgirovannyy-shar-serdce-serebristyy", "Сердце серебристое", "Silver heart", "실버 하트"],
-    ["dop-folgirovannyy-shar-serdce-zolotoe", "Сердце золотое", "Gold heart", "골드 하트"],
-    ["dop-folgirovannyy-shar-zvezda-serebristaya", "Звезда серебристая", "Silver star", "실버 별"],
-    ["dop-folgirovannyy-shar-zvezda-zolotaya", "Звезда золотая", "Gold star", "골드 별"]
-  ].map(function (b) { return { id: b[0], img: "/img/products/" + b[0] + "/1.webp", name: { ru: b[1], en: b[2], ko: b[3] } }; });
 
   var T = {
-    ru: { head: "🎁 В этом заказе в подарок:", card: "💌 Открытка с вашим текстом", cry: "💎 Гранулы-кристаллы для свежести цветов",
-      bal: "🎈 Фольгированный гелиевый шар на выбор (летает 7–10 дней)", tara: "🏺 Тара для букета — вместо шара",
-      bt: "🎈 Шар или 🏺 тара для букета на выбор", toy: "🧸 Мягкая игрушка на выбор",
-      pickBal: "Выберите шар в подарок:", auto: "Подберём сами", pickBT: "Что положить в подарок?", optBal: "🎈 Шар", optTara: "🏺 Тару для букета",
-      pickToy: "Выберите мягкую игрушку:", req: "обязательно",
-      hToy: "Добавьте ещё {x} — и мягкая игрушка в подарок 🧸", hBal: "Добавьте ещё {x} — и фольгированный шар в подарок 🎈", top: "👑 Максимум подарков в этом заказе",
-      errToy: "🧸 Выберите мягкую игрушку в подарок (блок «Подарки» в корзине).", errBT: "🎁 Выберите подарок: шар или тара для букета (блок «Подарки» в корзине).",
+    ru: { head: "🎁 В этом заказе в подарок:", tara: "🏺 Тара для каждого букета", cry: "💎 Гранулы для свежести цветов", card: "💌 Открытка с вашим текстом (по желанию)",
+      toy: "🧸 Мягкая игрушка на выбор", pickToy: "Выберите мягкую игрушку:", req: "обязательно",
+      hToy: "Добавьте ещё {x} — и мягкая игрушка в подарок 🧸", top: "👑 Максимум подарков в этом заказе",
+      errToy: "🧸 Выберите мягкую игрушку в подарок (блок «Подарки» в корзине).",
       toysH: "🧸 Мягкие игрушки", toysSub: "можно купить отдельно · при заказе от 3 000 000 ₫ — одна в подарок", add: "＋ Добавить", inOrder: "в заказе" },
-    en: { head: "🎁 Gifts included in this order:", card: "💌 Greeting card with your text", cry: "💎 Water crystals to keep flowers fresh",
-      bal: "🎈 Foil helium balloon of your choice (floats 7–10 days)", tara: "🏺 Vase for the bouquet — instead of the balloon",
-      bt: "🎈 Balloon or 🏺 vase of your choice", toy: "🧸 Soft toy of your choice",
-      pickBal: "Choose your gift balloon:", auto: "Let us choose", pickBT: "Which gift would you like?", optBal: "🎈 Balloon", optTara: "🏺 Vase for the bouquet",
-      pickToy: "Choose a soft toy:", req: "required",
-      hToy: "Add {x} more — and get a soft toy as a gift 🧸", hBal: "Add {x} more — and get a foil balloon as a gift 🎈", top: "👑 Maximum gifts in this order",
-      errToy: "🧸 Please choose your gift soft toy (Gifts block in the cart).", errBT: "🎁 Please choose your gift: balloon or vase (Gifts block in the cart).",
+    en: { head: "🎁 Gifts included in this order:", tara: "🏺 A vase for every bouquet", cry: "💎 Water granules to keep flowers fresh", card: "💌 Greeting card with your text (optional)",
+      toy: "🧸 Soft toy of your choice", pickToy: "Choose a soft toy:", req: "required",
+      hToy: "Add {x} more — and get a soft toy as a gift 🧸", top: "👑 Maximum gifts in this order",
+      errToy: "🧸 Please choose your gift soft toy (Gifts block in the cart).",
       toysH: "🧸 Soft toys", toysSub: "sold separately · one is free with orders from 3 000 000 ₫", add: "＋ Add", inOrder: "in order" },
-    ko: { head: "🎁 이 주문에 포함된 선물:", card: "💌 원하시는 문구의 카드", cry: "💎 꽃을 싱싱하게 유지하는 워터 크리스탈",
-      bal: "🎈 원하시는 호일 헬륨 풍선 (7~10일)", tara: "🏺 풍선 대신 꽃병",
-      bt: "🎈 풍선 또는 🏺 꽃병 중 선택", toy: "🧸 원하시는 봉제 인형",
-      pickBal: "선물 풍선을 골라 주세요:", auto: "저희가 골라 드릴게요", pickBT: "어떤 선물을 원하세요?", optBal: "🎈 풍선", optTara: "🏺 꽃병",
-      pickToy: "봉제 인형을 골라 주세요:", req: "필수",
-      hToy: "{x} 더 담으시면 봉제 인형을 선물로 드려요 🧸", hBal: "{x} 더 담으시면 호일 풍선을 선물로 드려요 🎈", top: "👑 이 주문은 최대 선물 구성이에요",
-      errToy: "🧸 선물 봉제 인형을 골라 주세요 (장바구니의 선물 블록).", errBT: "🎁 선물을 골라 주세요: 풍선 또는 꽃병 (장바구니의 선물 블록).",
+    ko: { head: "🎁 이 주문에 포함된 선물:", tara: "🏺 모든 꽃다발에 꽃병", cry: "💎 꽃을 싱싱하게 유지하는 수분 젤", card: "💌 원하시는 문구의 카드 (선택)",
+      toy: "🧸 원하시는 봉제 인형", pickToy: "봉제 인형을 골라 주세요:", req: "필수",
+      hToy: "{x} 더 담으시면 봉제 인형을 선물로 드려요 🧸", top: "👑 이 주문은 최대 선물 구성이에요",
+      errToy: "🧸 선물 봉제 인형을 골라 주세요 (장바구니의 선물 블록).",
       toysH: "🧸 봉제 인형", toysSub: "따로 구매 가능 · 3 000 000동 이상 주문 시 1개 선물", add: "＋ 추가", inOrder: "담김" }
   };
   function lang(l) { l = l || window.FLW_LANG || (document.documentElement.getAttribute("lang") || "ru").slice(0, 2); return T[l] ? l : "ru"; }
   function fmt(v) { return window.fmtMoney ? window.fmtMoney(v, "VND") : (String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₫"); }
 
-  /* items: [{cats:[...]|cat:"a b", price|price_vnd, qty}] */
+  /* items: [{id, cats:[...]|cat:"a b", price|price_vnd, qty}] */
   function norm(items) {
     return (items || []).map(function (x) {
       var c = x.cats || String(x.cat || "").split(/\s+/);
-      return { cats: c.filter(Boolean), price: +(x.price_vnd != null ? x.price_vnd : x.price) || 0, qty: +x.qty || 1 };
+      return { id: String(x.slug || x.id || ""), cats: c.filter(Boolean), price: +(x.price_vnd != null ? x.price_vnd : x.price) || 0, qty: +x.qty || 1 };
     });
   }
   function has(it, c) { return it.cats.indexOf(c) >= 0; }
+  /* корзина = слаг с «korzin»; комбо «букет в упаковке + корзина» считаем букетом (тара нужна) */
+  function isBasket(id) { return /korzin/.test(id) && !/upakov|buket/.test(id); }
   function state(items) {
-    var L = norm(items), total = 0, flowers = false, set = false;
+    var L = norm(items), total = 0, flowers = false, bouquet = false;
     L.forEach(function (it) {
       if (has(it, "addon")) return;               // доп-товары в сумму подарков не входят
       total += it.price * it.qty;
-      if (has(it, "r51") || has(it, "r101") || has(it, "mixed")) flowers = true;
-      if (has(it, "balloons")) set = true;
+      if (has(it, "r51") || has(it, "r101") || has(it, "mixed")) { flowers = true; if (!isBasket(it.id)) bouquet = true; }
     });
-    var tier = "";
-    if (total >= BIG) tier = "D";
-    else if (total >= MID) tier = "B";
-    else if (flowers) tier = "A";
-    return { tier: tier, total: total, big: total >= MID, small: flowers, set: set };
+    var tier = total >= BIG ? "D" : (flowers ? "A" : "");
+    return { tier: tier, total: total, flowers: flowers, bouquet: bouquet };
   }
   function gifts(st, l) {
-    var t = T[lang(l)];
-    if (!st.tier) return [];
-    var g = [t.card, t.cry];
-    if (st.tier === "B") g.push(t.bal);
-    if (st.tier === "D") { g.push(t.bt); g.push(t.toy); }
+    var t = T[lang(l)], g = [];
+    if (st.bouquet) g.push(t.tara);
+    if (st.flowers) g.push(t.cry);
+    if (st.flowers || st.tier === "D") g.push(t.card);
+    if (st.tier === "D") g.push(t.toy);
     return g;
   }
   function hints(st, l) {
     var t = T[lang(l)], h = [];
     if (!st.total) return h;
     if (st.tier === "D") return [t.top];
-    /* 25.10.2026: у каждой подсказки — кнопка, чтобы сразу добавить нужное (на сайте; в TG-боте без ссылок) */
     var LL = lang(l), web = !/\/tg\//.test(location.pathname);
     var cat = "/catalog-" + (LL === "ko" ? "ko" : LL) + ".html#";
     var B = {
-      ru: { r101: "Выбрать 101 розу →", mixed: "Сборные букеты →", bal: "Выбрать набор шаров →", set: "Добавить подарочный набор ↓", more: "Выбрать в каталоге →" },
-      en: { r101: "Choose 101 roses →", mixed: "Mixed bouquets →", bal: "Choose a balloon set →", set: "Add a gift set ↓", more: "Open the catalog →" },
-      ko: { r101: "장미 101송이 고르기 →", mixed: "믹스 꽃다발 →", bal: "풍선 세트 고르기 →", set: "선물 세트 추가 ↓", more: "카탈로그 보기 →" }
+      ru: { set: "Добавить подарочный набор ↓", more: "Выбрать в каталоге →" },
+      en: { set: "Add a gift set ↓", more: "Open the catalog →" },
+      ko: { set: "선물 세트 추가 ↓", more: "카탈로그 보기 →" }
     }[LL];
     var btn = function (href, txt, scroll) {
       return '<a href="' + href + '"' + (scroll ? ' data-scroll="' + scroll + '"' : '') + ' style="display:inline-block;margin:7px 6px 0 0;background:#c0687a;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:9px">' + txt + '</a>';
     };
-    var add = function (txt, links) { h.push(web ? txt + '<br>' + links : txt); };
-    if (st.total < MID) add(t.hBal.replace("{x}", fmt(MID - st.total)), btn(cat + "r101", B.r101) + btn(cat + "mixed", B.mixed));
-    /* 17.11.2026: на сайте — одна подсказка, самая близкая к следующему подарку (A → шар, B → тара, дальше → игрушка) */
-    if (web && h.length) return h;
+    var txt = t.hToy.replace("{x}", fmt(BIG - st.total));
     var onCart = /\/cart\.html$/.test(location.pathname) && document.getElementById("setBox");
-    add(t.hToy.replace("{x}", fmt(BIG - st.total)), onCart ? btn("#setBox", B.set, "setBox") + btn(cat, B.more) : btn(cat, B.more));
+    var links = onCart ? btn("#setBox", B.set, "setBox") + btn(cat, B.more) : btn(cat, B.more);
+    h.push(web ? txt + '<br>' + links : txt);
     return h;
   }
   /* выбор клиента */
@@ -119,30 +90,24 @@
   function check(items, l) {
     var st = state(items), t = T[lang(l)], s = sel();
     if (st.tier !== "D") return "";
-    if (s.bt !== "balloon" && s.bt !== "tara") return t.errBT;
     if (!byId(TOYS, s.toy)) return t.errToy;
     return "";
   }
   /* текст для заявки (всегда по-русски — для оператора/Финашки/Карты заказов) */
   function orderText(items) {
-    var st = state(items), s = sel(), r = T.ru;
-    if (!st.tier) return "";
-    var bName = byId(BALLOONS, s.bal) ? byId(BALLOONS, s.bal).name.ru : "подобрать самим";
-    var p = ["💌 открытка", "💎 гранулы-кристаллы"];
-    if (st.tier === "B") p.push("🎈 фольгированный шар: " + bName);
-    if (st.tier === "D") {
-      p.push(s.bt === "tara" ? "🏺 тара для букета" : "🎈 фольгированный шар: " + bName);
-      var toy = byId(TOYS, s.toy); p.push("🧸 игрушка: " + (toy ? toy.name.ru : "—"));
-    }
-    return "🎁 ПОДАРКИ: " + p.join(" · ");
+    var st = state(items), s = sel(), p = [];
+    if (st.bouquet) p.push("🏺 тара к каждому букету");
+    if (st.flowers) p.push("💎 гранулы");
+    if (st.flowers || st.tier === "D") p.push("💌 открытка");
+    if (st.tier === "D") { var toy = byId(TOYS, s.toy); p.push("🧸 игрушка: " + (toy ? toy.name.ru : "—")); }
+    return p.length ? "🎁 ПОДАРКИ: " + p.join(" · ") : "";
   }
   /* ---- виджет в корзине ---- */
   var CSS = ".fg-box{background:#fff7f9;border:1.5px solid #f3c6d1;border-radius:16px;padding:14px 16px;margin:14px 0;font:14px/1.45 system-ui,-apple-system,sans-serif;color:#1a1a1a}" +
     ".fg-h{font-weight:800;font-size:15px;margin-bottom:6px}.fg-li{padding:2px 0}.fg-q{font-weight:700;margin:12px 0 6px;font-size:13.5px}.fg-q i{color:#c0687a;font-style:normal;font-weight:600;font-size:12px}" +
     ".fg-row{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px}.fg-ch{flex:0 0 auto;width:92px;border:1.5px solid #f0e0e5;background:#fff;border-radius:12px;padding:6px;cursor:pointer;text-align:center;font-size:11.5px;line-height:1.2;color:#1a1a1a}" +
     ".fg-ch img,.fg-ch .fg-ph{width:78px;height:78px;border-radius:9px;object-fit:cover;display:block;margin:0 auto 4px;background:#fdf2f5}.fg-ph{display:flex!important;align-items:center;justify-content:center;font-size:36px}" +
-    ".fg-ch.on{border-color:#c0687a;box-shadow:0 0 0 2px #c0687a inset;background:#fff1f4}.fg-tg{display:flex;gap:8px}.fg-tg button{flex:1;border:1.5px solid #f0e0e5;background:#fff;border-radius:12px;padding:10px;font-weight:700;cursor:pointer;font-size:14px}" +
-    ".fg-tg button.on{border-color:#c0687a;background:#c0687a;color:#fff}.fg-hint{margin-top:10px;padding:8px 11px;border-radius:10px;background:#fff;border:1px dashed #e3a5b4;color:#a8566a;font-weight:600;font-size:13px}";
+    ".fg-ch.on{border-color:#c0687a;box-shadow:0 0 0 2px #c0687a inset;background:#fff1f4}.fg-hint{margin-top:10px;padding:8px 11px;border-radius:10px;background:#fff;border:1px dashed #e3a5b4;color:#a8566a;font-weight:600;font-size:13px}";
   function css() { if (document.getElementById("fg-css")) return; var s = document.createElement("style"); s.id = "fg-css"; s.textContent = CSS; document.head.appendChild(s); }
   function chip(o, on, l, kind) {
     var im = o.img ? '<img src="' + o.img + '" alt="" loading="lazy">' : '<span class="fg-ph">' + (kind === "toy" ? "🧸" : "✨") + '</span>';
@@ -154,22 +119,14 @@
     if (!g.length && !h.length) { el.innerHTML = ""; return; }
     var html = '<div class="fg-box">';
     if (g.length) html += '<div class="fg-h">' + t.head + '</div>' + g.map(function (x) { return '<div class="fg-li">' + x + '</div>'; }).join("");
-    var autoB = { id: "", img: "", name: { ru: t.auto, en: t.auto, ko: t.auto } };
-    var balRow = function () { return '<div class="fg-q">' + t.pickBal + '</div><div class="fg-row">' + chip(autoB, !byId(BALLOONS, s.bal), l, "bal") + BALLOONS.map(function (b) { return chip(b, s.bal === b.id, l, "bal"); }).join("") + '</div>'; };
-    if (st.tier === "B") html += balRow();
     if (st.tier === "D") {
-      html += '<div class="fg-q">' + t.pickBT + ' <i>· ' + t.req + '</i></div><div class="fg-tg"><button type="button" data-bt="balloon" class="' + (s.bt === "balloon" ? "on" : "") + '">' + t.optBal + '</button><button type="button" data-bt="tara" class="' + (s.bt === "tara" ? "on" : "") + '">' + t.optTara + '</button></div>';
-      if (s.bt === "balloon") html += balRow();
       html += '<div class="fg-q">' + t.pickToy + ' <i>· ' + t.req + '</i></div><div class="fg-row">' + TOYS.map(function (o) { return chip(o, s.toy === o.id, l, "toy"); }).join("") + '</div>';
     }
     h.forEach(function (x) { html += '<div class="fg-hint">' + x + '</div>'; });
     el.innerHTML = html + '</div>';
     el.querySelectorAll('[data-scroll]').forEach(function (a) { a.onclick = function (e) { var t2 = document.getElementById(a.dataset.scroll); if (t2) { e.preventDefault(); t2.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; });
     el.querySelectorAll(".fg-ch").forEach(function (b) {
-      b.onclick = function () { setSel(b.dataset.k === "toy" ? "toy" : "bal", b.dataset.v); render(el, items, l, onChange); if (onChange) onChange(); };
-    });
-    el.querySelectorAll("[data-bt]").forEach(function (b) {
-      b.onclick = function () { setSel("bt", b.dataset.bt); render(el, items, l, onChange); if (onChange) onChange(); };
+      b.onclick = function () { setSel("toy", b.dataset.v); render(el, items, l, onChange); if (onChange) onChange(); };
     });
   }
   /* ---- ряд «Мягкие игрушки» (покупка отдельно) ---- */
@@ -198,5 +155,5 @@
   }
   document.addEventListener("cart:change", bubble);
 
-  window.FLW_GIFTS = { TOYS: TOYS, BALLOONS: BALLOONS, BIG: BIG, state: state, gifts: gifts, hints: hints, check: check, orderText: orderText, render: render, toysRow: toysRow, sel: sel, T: T };
+  window.FLW_GIFTS = { TOYS: TOYS, BALLOONS: [], BIG: BIG, state: state, gifts: gifts, hints: hints, check: check, orderText: orderText, render: render, toysRow: toysRow, sel: sel, T: T };
 })();
