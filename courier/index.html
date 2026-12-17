@@ -192,7 +192,7 @@ async function openMap(date, sync){
   LAST=res; renderMap(res); show('map');
 }
 function refreshMap(){ openMap(MAP_DATE,true); toast('Обновляю…'); }
-function mapDay(d){ openMap(addDays(MAP_DATE||vnToday(), d)); }
+function mapDay(d){ var n=addDays(MAP_DATE||vnToday(), d); if(LAST && LAST.dateMin && (n<LAST.dateMin || n>LAST.dateMax)){ toast('Дальше даты недоступны'); return; } openMap(n); }   // 📅 работник/курьеры: месяц ± 5 дней
 
 function renderMap(res){
   MAP_DATE=res.date;
