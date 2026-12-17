@@ -52,6 +52,11 @@
     <h2>🗺️ Карта заказов</h2>
     <span><span class="link" onclick="refreshMap()">🔄</span> · <span class="link" onclick="openExport()">📋 Экспорт</span></span>
   </div>
+  <!-- 🏙 17.12.2026: город карты (Нячанг / Хошимин) -->
+  <div class="row" style="margin-bottom:8px;gap:6px">
+    <button id="mcNT" class="btn" style="flex:1;margin:0;padding:9px" onclick="mapCity('nt')">📍 Нячанг</button>
+    <button id="mcHC" class="btn ghost" style="flex:1;margin:0;padding:9px" onclick="mapCity('hcmc')">🏙 Хошимин</button>
+  </div>
   <div class="row" style="margin-bottom:10px">
     <button class="btn ghost navbtn" onclick="mapDay(-1)">‹</button>
     <b id="mapDate" style="text-align:center;flex:1">—</b>
@@ -141,6 +146,11 @@ try{ if(URL_KEY) localStorage.setItem('flw_map_k',URL_KEY); else URL_KEY=localSt
 var PIN='';                       // вводится вручную для правок
 var CAN_EDIT=false;               // true после верного ПИНа
 var MAP_DATE=null, LAST=null, CUR=null;
+var MAP_CITY=(function(){ try{ return localStorage.getItem('map_city')==='hcmc'?'hcmc':'nt'; }catch(e){ return 'nt'; } })();   // 🏙 17.12.2026
+var ZONES_HC=[{k:'hcmc',t:'Хошимин'}];
+function mapCity(c){ MAP_CITY=c; try{ localStorage.setItem('map_city',c); }catch(e){} openMap(MAP_DATE); }
+function mapCityUi(){ var a=document.getElementById('mcNT'), b=document.getElementById('mcHC'); if(!a||!b) return;
+  a.className='btn'+(MAP_CITY==='nt'?'':' ghost'); b.className='btn'+(MAP_CITY==='hcmc'?'':' ghost'); }
 var ZONES=[{k:'center',t:'Центр'},{k:'north',t:'Крайний север'},{k:'west',t:'Запад'},{k:'south',t:'Ближний юг'},{k:'camranh',t:'Камрань'}];
 
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -170,7 +180,8 @@ async function api(action, extra){
 
 async function openMap(date, sync){
   MAP_DATE=date||MAP_DATE||vnToday();
-  var res=await api('mapState', sync?{date:MAP_DATE,sync:1}:{date:MAP_DATE});
+  var res=await api('mapState', sync?{date:MAP_DATE,sync:1,city:MAP_CITY}:{date:MAP_DATE,city:MAP_CITY});
+  mapCityUi();
   if(!res.ok){ document.getElementById('authErr').textContent=res.error||'Нет доступа'; document.getElementById('authErr').classList.remove('hidden'); return; }
   document.getElementById('authErr').classList.add('hidden');
   LAST=res; renderMap(res); show('map');
@@ -275,7 +286,7 @@ async function quickDeliver(b){
   if(res.ok){ toast('Отвезён ✅'); openMap(); } else toast(res.error||'Ошибка');
 }
 
-function fillZone(sel,val){ sel.innerHTML=''; ZONES.forEach(function(z){ var o=document.createElement('option'); o.value=z.k; o.textContent=z.t; if(z.k===val)o.selected=true; sel.appendChild(o); }); }
+function fillZone(sel,val){ sel.innerHTML=''; (MAP_CITY==='hcmc'?ZONES_HC:ZONES).forEach(function(z){ var o=document.createElement('option'); o.value=z.k; o.textContent=z.t; if(z.k===val)o.selected=true; sel.appendChild(o); }); }
 
 function openCard(b){
   CUR=b;
@@ -288,7 +299,7 @@ function openCard(b){
     document.getElementById('rw').classList.remove('hidden');
     document.getElementById('rwActions').classList.remove('hidden');
     document.getElementById('e_items').value=b.items||'';
-    fillZone(document.getElementById('e_zone'), b.zone||'center');
+    fillZone(document.getElementById('e_zone'), b.zone||(MAP_CITY==='hcmc'?'hcmc':'center'));
     document.getElementById('e_date').value=b.ddate||MAP_DATE||vnToday();
     document.getElementById('e_addr').value=b.addr||'';
     document.getElementById('e_recipient').value=b.recipient||'';
@@ -394,7 +405,7 @@ async function unlockEdit(){
 async function openExport(){
   document.getElementById('expDate').textContent=humanDate(MAP_DATE||vnToday());
   show('export');
-  var res=await api('mapState',{date:MAP_DATE||vnToday()});
+  var res=await api('mapState',{date:MAP_DATE||vnToday(), city:MAP_CITY});
   var day=(res&&res.ok&&res.day)?res.day.slice():[];
   day.sort(function(a,b){ return hh2m(a.arrive)-hh2m(b.arrive); });
   var out='🚚 Доставки на '+humanDate((res&&res.date)||MAP_DATE)+'\n\n';

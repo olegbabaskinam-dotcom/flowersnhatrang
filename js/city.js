@@ -1,4 +1,4 @@
-/* city.js — выбор города Нячанг / Хошимин (17.12.2026). Генерируется seo/build_hcmc.py — не править руками.
+/* city.js — выбор города Нячанг / Хошимин (17.12.2026). Обычный файл, правится вручную.
    1) полоска «📍 Нячанг | Хошимин» в шапке на всех страницах — ведёт на ту же страницу в другом городе;
    2) первый визит: в Нячанге или Хошимине — сразу нужный город (геолокация по IP через buhproxy),
       в любом другом месте — окно «Выберите город»; выбор запоминается (localStorage flw_city);
@@ -45,7 +45,15 @@
     if (m) r = REV[m[1]] ? '/blog/' + REV[m[1]] + '-' + m[2] + '.html' : '/' + BLOGI[l];
     return r + q;
   }
-  function go(city) { save(city); var u = urlFor(city); if (u !== location.pathname + location.search) location.href = u; }
+  // сайты городов независимые: если такой страницы в другом городе нет — открываем его главную
+  function nav(u, city, replace) {
+    var home = (city === 'hc' ? '/hcmc/' : '/') + HOME[lang()];
+    function to(x) { if (replace) location.replace(x); else location.href = x; }
+    try {
+      fetch(u.split('?')[0], { method: 'HEAD', cache: 'no-store' }).then(function (r) { to(r.ok ? u : home); }).catch(function () { to(u); });
+    } catch (e) { to(u); }
+  }
+  function go(city) { save(city); var u = urlFor(city); if (u !== location.pathname + location.search) nav(u, city, false); }
 
   // ---------- полоска в шапке
   function bar() {
@@ -115,11 +123,11 @@
     var qc = location.search.match(/[?&]city=(nt|hc)\b/); if (qc) { save(qc[1]); return; }
     var c = get();
     if (c === 'nt' || c === 'hc') {
-      if ((c === 'hc') !== HC) location.replace(urlFor(c));
+      if ((c === 'hc') !== HC) nav(urlFor(c), c, true);
       return;
     }
     detect(function (city) {
-      if (city) { save(city); if ((city === 'hc') !== HC) location.replace(urlFor(city)); }
+      if (city) { save(city); if ((city === 'hc') !== HC) nav(urlFor(city), city, true); }
       else picker();
     });
   }

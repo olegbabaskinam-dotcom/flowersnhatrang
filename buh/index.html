@@ -337,6 +337,8 @@
 <!-- КАРТА ЗАКАЗОВ -->
 <div id="v-map" class="hidden">
   <button class="back" onclick="go('main')">‹ Назад</button>
+  <!-- 🏙 17.12.2026: город карты (Нячанг / Хошимин) -->
+  <div class="seg" id="mapCityTabs" style="margin-bottom:8px"><button id="mcNT" class="on" onclick="mapCity('nt')">📍 Нячанг</button><button id="mcHC" onclick="mapCity('hcmc')">🏙 Хошимин</button></div>
   <div class="seg" id="mapTabs" style="margin-bottom:12px"><button data-t="flowers" class="on" onclick="mapTab('flowers')">🌸 Цветы</button><button data-t="rent" onclick="mapTab('rent')">👶 Коляски</button></div>
   <div id="mapFlowers">
   <div class="row" style="margin-bottom:8px"><h2 style="margin:0">🗺️ Карта заказов</h2><span><small class="link" onclick="refreshMap()">🔄 Обновить</small> · <small class="link" onclick="openMapExport()">📋 Экспорт</small></span></div>
@@ -1075,6 +1077,13 @@ async function askCost(o){
 
 // ---------- КАРТА ЗАКАЗОВ ----------
 var MAP_DATE=null, MAP_EDIT_ID=null, MAP_LAST=null;
+var MAP_CITY=(function(){ try{ return localStorage.getItem('map_city')==='hcmc'?'hcmc':'nt'; }catch(e){ return 'nt'; } })();   // 🏙 17.12.2026
+var MAP_ZONES_HC=[{k:'hcmc',t:'Хошимин'}];
+function mapCity(c){ MAP_CITY=c; try{ localStorage.setItem('map_city',c); }catch(e){} openMap(MAP_DATE); }
+function mapCityUi(){ var a=document.getElementById('mcNT'), b=document.getElementById('mcHC'); if(!a||!b) return;
+  a.className=(MAP_CITY==='nt'?'on':''); b.className=(MAP_CITY==='hcmc'?'on':'');
+  var rt=document.querySelector('#mapTabs [data-t="rent"]'); if(rt) rt.style.display=(MAP_CITY==='hcmc'?'none':'');   // колясок в Хошимине нет
+  if(MAP_CITY==='hcmc' && typeof mapTab==='function'){ var on=document.querySelector('#mapTabs .on'); if(on && on.getAttribute('data-t')==='rent') mapTab('flowers'); } }
 var MAP_ZONES=[{k:'center',t:'Центр (30 мин)'},{k:'north',t:'Крайний север (1 ч)'},{k:'west',t:'Запад (1 ч)'},{k:'south',t:'Ближний юг (1 ч)'},{k:'camranh',t:'Камрань (1,5 ч)'}];
 function mHHtoMin(s){ var m=String(s||'').match(/^(\d{1,2}):(\d{2})$/); return m?(+m[1]*60+ +m[2]):null; }
 function mMinToHH(x){ var h=Math.floor(x/60), m=x%60; return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
@@ -1084,8 +1093,9 @@ function humanDate(d){ var wd=['вс','пн','вт','ср','чт','пт','сб']
 
 async function openMap(date, doSync){
   MAP_DATE = date || MAP_DATE || vnToday();   // по умолчанию — сегодня (Олег возит сегодня же)
-  var res=await api('mapState', doSync?{date:MAP_DATE, sync:1}:{date:MAP_DATE});
+  var res=await api('mapState', doSync?{date:MAP_DATE, sync:1, city:MAP_CITY}:{date:MAP_DATE, city:MAP_CITY});
   if(!res.ok){ toast(res.error||'Ошибка'); return; }
+  mapCityUi();
   MAP_LAST=res; renderMap(res); mapTabUi('flowers'); go('map');
 }
 function refreshMap(){ openMap(MAP_DATE, true); toast('Обновляю…'); }
@@ -1167,12 +1177,12 @@ async function rentMarkDo(ev, undo){
   if(res&&res.ok){ toast(undo?'Отметка снята':(ev.kind==='deliv'?'Отвезли ✅':'Забрали ✅')); openMap(); } else toast((res&&res.error)||'Ошибка');
 }
 
-function fillZoneSel(sel,val){ sel.innerHTML=''; MAP_ZONES.forEach(function(z){ var o=document.createElement('option'); o.value=z.k; o.textContent=z.t; if(z.k===val)o.selected=true; sel.appendChild(o); }); }
+function fillZoneSel(sel,val){ sel.innerHTML=''; (MAP_CITY==='hcmc'?MAP_ZONES_HC:MAP_ZONES).forEach(function(z){ var o=document.createElement('option'); o.value=z.k; o.textContent=z.t; if(z.k===val)o.selected=true; sel.appendChild(o); }); }
 function openMapAdd(){
   MAP_EDIT_ID=null;
   document.getElementById('mapAddTitle').textContent='Новый заказ';
   document.getElementById('ma_items').value=''; document.getElementById('ma_amount').value='';
-  fillZoneSel(document.getElementById('ma_zone'),'center');
+  fillZoneSel(document.getElementById('ma_zone'),MAP_CITY==='hcmc'?'hcmc':'center');
   document.getElementById('ma_date').value=MAP_DATE||vnToday();
   document.getElementById('ma_addr').value=''; document.getElementById('ma_recipient').value='';
   document.getElementById('ma_buyer').value=''; document.getElementById('ma_pay').value='';
@@ -1186,7 +1196,7 @@ function openMapEdit(b){
   MAP_EDIT_ID=b.id;
   document.getElementById('mapAddTitle').textContent='Заказ';
   document.getElementById('ma_items').value=b.items||''; document.getElementById('ma_amount').value=b.amount||'';
-  fillZoneSel(document.getElementById('ma_zone'),b.zone||'center');
+  fillZoneSel(document.getElementById('ma_zone'),b.zone||(MAP_CITY==='hcmc'?'hcmc':'center'));
   document.getElementById('ma_date').value=b.ddate||MAP_DATE||vnToday();
   document.getElementById('ma_addr').value=b.addr||''; document.getElementById('ma_recipient').value=b.recipient||'';
   document.getElementById('ma_buyer').value=b.buyer||''; document.getElementById('ma_pay').value=b.pay||'';
@@ -1393,7 +1403,7 @@ function openMapExport(){ document.getElementById('mapExpDate').textContent=huma
 async function mapExport(kind){
   document.getElementById('expTabCourier').className = kind==='courier'?'on':'';
   document.getElementById('expTabClient').className = kind==='client'?'on':'';
-  var res=await api('mapState',{date:MAP_DATE||vnToday()});
+  var res=await api('mapState',{date:MAP_DATE||vnToday(), city:MAP_CITY});
   var day=(res&&res.ok&&res.day)?res.day.slice():[];
   day.sort(function(a,b){ return mHHtoMin(a.arrive)-mHHtoMin(b.arrive); });
   var out='';
