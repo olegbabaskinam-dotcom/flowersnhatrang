@@ -9,6 +9,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#7c3aed">
 <link rel="manifest" href="manifest.json">
+<script>/* 👷 17.12.2026: иконка «На экран Домой» открывается с ключом из ссылки (на iPhone данные иконки отдельно от Safari) */
+(function(){ try{ var k=new URLSearchParams(location.search).get('k'); if(!k) return; var b=location.origin+'/courier/';
+var m={name:'Карта заказов',short_name:'Карта заказов',start_url:b+'?k='+encodeURIComponent(k),scope:b,display:'standalone',orientation:'portrait',background_color:'#f6f4fb',theme_color:'#7c3aed',lang:'ru',icons:[{src:b+'icon-192.png',sizes:'192x192',type:'image/png'},{src:b+'icon-512.png',sizes:'512x512',type:'image/png'},{src:b+'icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+document.querySelector('link[rel=manifest]').setAttribute('href','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m))); }catch(e){} })();</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Карта заказов</title>
@@ -53,7 +57,7 @@
     <span><span class="link" onclick="refreshMap()">🔄</span> · <span class="link" onclick="openExport()">📋 Экспорт</span></span>
   </div>
   <!-- 🏙 17.12.2026: город карты (Нячанг / Хошимин) -->
-  <div class="row" style="margin-bottom:8px;gap:6px">
+  <div id="cityRow" class="row" style="margin-bottom:8px;gap:6px">
     <button id="mcNT" class="btn" style="flex:1;margin:0;padding:9px" onclick="mapCity('nt')">📍 Нячанг</button>
     <button id="mcHC" class="btn ghost" style="flex:1;margin:0;padding:9px" onclick="mapCity('hcmc')">🏙 Хошимин</button>
   </div>
@@ -184,6 +188,7 @@ async function openMap(date, sync){
   mapCityUi();
   if(!res.ok){ document.getElementById('authErr').textContent=res.error||'Нет доступа'; document.getElementById('authErr').classList.remove('hidden'); return; }
   document.getElementById('authErr').classList.add('hidden');
+  if(res.lockCity){ MAP_CITY=res.lockCity; ['cityRow','lockRow','editOn'].forEach(function(id){ var x=document.getElementById(id); if(x) x.style.display='none'; }); }   // 👷 ссылка работника: только свой город, без ПИН
   LAST=res; renderMap(res); show('map');
 }
 function refreshMap(){ openMap(MAP_DATE,true); toast('Обновляю…'); }
