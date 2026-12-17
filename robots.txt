@@ -3,3 +3,4 @@ Allow: /
 Disallow: /seo/
 
 Sitemap: https://flowers-nha-trang.online/sitemap.xml
+Sitemap: https://flowers-nha-trang.online/sitemap-hcmc.xml

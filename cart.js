@@ -10,7 +10,9 @@
      3) плавающий мини-виджет корзины + пункты меню; надписи локализованы.
    ============================================================ */
 (function () {
-  var LS = "flw_cart";
+  var HC = /^\/hcmc\//.test(location.pathname);   // 17.12.2026: Хошимин — своя корзина и свои цены
+  var LS = HC ? "flw_cart_hcmc" : "flw_cart";
+  var PJ = HC ? "/hcmc/products.json" : "/products.json";
   var ROSE = "#c0687a", ROSE_D = "#a94f63";
 
   // товары лежат в /catalog/<slug>-<lang>.html → путь до корня "../"
@@ -76,7 +78,7 @@
       var c = read(); if (!c.length) return;
       var c1 = c.filter(function (x) { return REMOVED.indexOf(baseId(x.id)) < 0; });
       if (c1.length !== c.length) write(c1);
-      fetch("/products.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+      fetch(PJ, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
         var P = {}; (d.products || []).forEach(function (p) { P[p.slug] = p; });
         var c2 = read(), ch = false;
         c2.forEach(function (x) {
@@ -329,7 +331,7 @@
     pb.insertAdjacentHTML("afterend", note(t, true).replace('class="flw-bnote"', 'class="flw-bnote flw-bnote-page"'));
   }
   function load() {
-    fetch("/products.json").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(/^\/hcmc\//.test(location.pathname) ? "/hcmc/products.json" : "/products.json").then(function (r) { return r.json(); }).then(function (d) {
       var L = Array.isArray(d) ? d : (d.products || []); cats = {};
       L.forEach(function (p) { cats[p.slug] = p.cats || []; });
     }).catch(function () { cats = {}; }).then(function () {

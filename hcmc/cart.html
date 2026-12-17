@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* анти-кликджекинг: не даём встроить страницу оплаты в чужой iframe */if(self!==top){try{top.location=self.location;}catch(e){document.addEventListener('DOMContentLoaded',function(){if(document.body)document.body.style.display='none';});}}</script>
+<title>Корзина — Surprise Service Ho Chi Minh</title>
+<meta name="robots" content="noindex,nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYC00Y4EB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NNYC00Y4EB');
+  gtag('config', 'AW-17946655007');
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css?v=20261031">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* ===== i18n корзины/заказа (RU/EN/KO) ===== */
+(function(){
+  var q=new URLSearchParams(location.search).get('lang');
+  var l=(q||localStorage.getItem('flw_lang')||'ru').toLowerCase();
+  if(l!=='en'&&l!=='ko') l='ru';
+  try{localStorage.setItem('flw_lang',l);}catch(e){}
+  window.FLW_LANG=l; document.documentElement.lang=l;
+})();
+/* безопасное экранирование любых внешних/пользовательских данных перед innerHTML */
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var I18N_RAW={
+ zone_tap:{ru:"Нажмите на карту, чтобы увеличить",en:"Tap the map to enlarge",ko:"지도를 누르면 크게 볼 수 있습니다"},
+ page_title:{ru:"Корзина — Surprise Service Ho Chi Minh",en:"Cart — Flower delivery in Ho Chi Minh City",ko:"장바구니 — 호치민 꽃 배달"},
+ strip:{ru:"Качество · Ответственность · Пунктуальность",en:"Quality · Responsibility · Punctuality",ko:"품질 · 책임감 · 시간 엄수"},
+ brand:{ru:'<b style="font-weight:700;color:#a8566a">Surprise Service Ho Chi Minh</b><br>Сюрпризы для близких в Хошимине',en:'<b style="font-weight:700;color:#a8566a">Surprise Service Ho Chi Minh</b><br>Surprises for your loved ones in Ho Chi Minh City',ko:'<b style="font-weight:700;color:#a8566a">Surprise Service Ho Chi Minh</b><br>호치민에서 소중한 사람을 위한 서프라이즈'},
+ nav_home:{ru:"🏠 Главная",en:"🏠 Home",ko:"🏠 홈"},
+ nav_catalog:{ru:"🌸 Каталог",en:"🌸 Catalog",ko:"🌸 카탈로그"},
+ nav_flowers:{ru:"💐 Цветы",en:"💐 Flowers",ko:"💐 꽃"},
+ nav_gifts:{ru:"🎁 Подарки",en:"🎁 Gifts",ko:"🎁 선물"},
+ nav_decor:{ru:"🎉 Оформление",en:"🎉 Party decor",ko:"🎉 파티 데코"},
+ nav_articles:{ru:"📖 Статьи",en:"📖 Articles",ko:"📖 블로그"},
+ nav_balloons:{ru:"🎈 Шары",en:"🎈 Balloons",ko:"🎈 풍선"},
+ nav_cakes:{ru:"🎂 Торты",en:"🎂 Cakes",ko:"🎂 케이크"},
+ nav_nabory:{ru:"🎁 Наборы",en:"🎁 Gift sets",ko:"🎁 선물 세트"},
+ href_home:{ru:"index.html",en:"index-en.html",ko:"index-kr.html"},
+ href_catalog:{ru:"catalog-ru.html",en:"catalog-en.html",ko:"catalog-ko.html"},
+ href_articles:{ru:"blog-ru.html",en:"blog-en.html",ko:"blog-ko.html"},
+ href_balloons:{ru:"balloons.html",en:"balloons-en.html",ko:"balloons-kr.html"},
+ href_flowers:{ru:"cvety.html",en:"cvety-en.html",ko:"cvety-kr.html"},
+ href_gifts:{ru:"podarki.html",en:"podarki-en.html",ko:"podarki-kr.html"},
+ href_decor:{ru:"prazdnik.html",en:"prazdnik-en.html",ko:"prazdnik-kr.html"},
+ href_cakes:{ru:"torty.html",en:"torty-en.html",ko:"torty-kr.html"},
+ href_nabory:{ru:"nabory.html",en:"nabory-en.html",ko:"nabory-kr.html"},
+ cart_kicker:{ru:"ваш заказ",en:"your order",ko:"주문 내역"},
+ cart_title:{ru:"Корзина",en:"Cart",ko:"장바구니"},
+ empty:{ru:"Корзина пуста.",en:"Your cart is empty.",ko:"장바구니가 비어 있습니다."},
+ goCatalog:{ru:"Перейти в каталог",en:"Go to catalog",ko:"카탈로그로 이동"},
+ del:{ru:"Удалить",en:"Remove",ko:"삭제"},
+ itemsCount:{ru:"Товаров",en:"Items",ko:"상품"},
+ pcs:{ru:"шт.",en:"pcs",ko:"개"},
+ deliveryWord:{ru:"Доставка",en:"Delivery",ko:"배달"},
+ total:{ru:"Итого",en:"Total",ko:"합계"},
+ inVnd:{ru:"В донгах",en:"In dong",ko:"동 기준"},
+ cakeBlockedNote:{ru:"Оформление станет доступно, когда в корзине будет букет, шары или набор.",en:"Checkout will be available once your cart has a bouquet, balloons or a gift set.",ko:"장바구니에 부케·풍선·선물 세트가 있어야 주문할 수 있습니다."},
+ checkoutBtn:{ru:"Оформить заказ ▾",en:"Checkout ▾",ko:"주문하기 ▾"},
+ addMore:{ru:"Добавить ещё товары",en:"Add more items",ko:"상품 더 담기"},
+ cakeInfoT:{ru:"Внимание! Особенности оформления тортов",en:"Please note: how cakes are decorated",ko:"안내: 케이크 장식에 대하여"},
+ cakeInfoA:{ru:"В кондитерских Вьетнама каждый торт украшается индивидуально, поэтому двух абсолютно одинаковых тортов не бывает.",en:"In Vietnamese bakeries every cake is decorated individually, so no two cakes are exactly alike.",ko:"베트남 제과점에서는 케이크를 하나하나 따로 장식하기 때문에 완전히 똑같은 케이크는 없습니다."},
+ cakeInfoB:{ru:"Вы выбираете торт по фотографии из нашего каталога. Мы доставим вам торт из той же категории, но его декоративное оформление может отличаться от представленного на фото.",en:"You choose a cake by its photo in our catalogue. We will deliver a cake from the same category, but its decoration may differ from the one shown in the photo.",ko:"카탈로그 사진을 보고 케이크를 선택하시면 같은 종류의 케이크를 배달해 드립니다. 다만 장식은 사진과 다를 수 있습니다."},
+ taraFlag:{ru:"🎁 К каждому букету в подарок — тара, гранулы и открытка с вашим текстом (по желанию)",en:"🎁 Every bouquet comes with a free vase, water granules and a greeting card with your text (optional)",ko:"🎁 모든 꽃다발에 꽃병, 수분 젤, 원하시는 문구의 카드(선택)를 선물로 드려요"},
+ cakeWarn:{ru:"🎂 Торт можно заказать только вместе с букетом, шарами или набором. Добавьте к заказу что-то ещё.",en:"🎂 A cake can only be ordered together with a bouquet, balloons or a gift set. Add something else to your order.",ko:"🎂 케이크는 부케·풍선·선물 세트와 함께만 주문할 수 있습니다. 다른 상품을 추가해 주세요."},
+ resume_pre:{ru:"У вас есть незавершённый заказ ",en:"You have an unfinished order ",ko:"미완료 주문이 있습니다 "},
+ resume_post:{ru:". Догрузить чек оплаты?",en:". Upload the payment receipt?",ko:". 결제 영수증을 올리시겠어요?"},
+ resume_btn:{ru:"Продолжить",en:"Continue",ko:"계속"},
+ step_data:{ru:"1 · Данные",en:"1 · Details",ko:"1 · 정보"},
+ step_pay:{ru:"2 · Оплата",en:"2 · Payment",ko:"2 · 결제"},
+ step_data_done:{ru:"1 · Данные ✎",en:"1 · Details ✎",ko:"1 · 정보 ✎"},
+ collapse:{ru:"Свернуть ▴",en:"Collapse ▴",ko:"접기 ▴"},
+ co_title:{ru:"Оформление заказа",en:"Checkout",ko:"주문하기"},
+ co_sub:{ru:"Заполните данные — мы подтвердим заказ в чате.",en:"Fill in the details — we'll confirm the order in chat.",ko:"정보를 입력해 주세요 — 채팅으로 주문을 확정해 드립니다."},
+ note:{ru:"🕒 Подтверждаем заказы ежедневно с 07:00 до 21:00, обычно в течение 10 минут. Заказы, сделанные ночью, подтверждаем утром.",en:"🕒 We confirm orders daily from 07:00 to 21:00, usually within 10 minutes. Night orders are confirmed in the morning.",ko:"🕒 매일 07:00~21:00에 주문을 확인하며 보통 10분 이내입니다. 야간 주문은 아침에 확인해 드립니다."},
+ special_schedule:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
+ special_closed:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
+ special_closed_btn:{ru:"Онлайн-заказы закрыты до 21 октября",en:"Online ordering closed until October 21",ko:"10월 21일까지 온라인 주문 마감"},
+ special_delivery_closed:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
+ special_dec:{ru:"🌸 Здравствуйте! 1 декабря до 15:00 и весь день 2 декабря онлайн-оформление заказов закрыто. С 3 декабря работаем в обычном режиме, с 07:00 до 21:00. Спасибо за понимание!",en:"🌸 Hello! Online ordering is closed on December 1 until 15:00 and all day on December 2. From December 3 we work as usual, 07:00–21:00. Thank you for understanding!",ko:"🌸 안녕하세요! 12월 1일 15:00까지, 12월 2일은 하루 종일 온라인 주문이 마감됩니다. 12월 3일부터 평소대로 07:00~21:00 운영합니다. 양해해 주셔서 감사합니다!"},
+ special_date_sep3:{ru:"Здравствуйте! 3 сентября заказы принимаем только до 14:00. 4 сентября мы не работаем. Спасибо за понимание 🌸",en:"Hello! On September 3, we accept orders only until 14:00. We are closed on September 4. Thank you for understanding 🌸",ko:"안녕하세요! 9월 3일 주문은 14:00까지만 접수합니다. 9월 4일은 휴무입니다. 양해해 주셔서 감사합니다 🌸"},
+ special_date_sep4:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
+ help:{ru:"💬 Есть вопросы или нужна помощь с выбором и оформлением? Напишите нам лично — ответим быстро:",en:"💬 Questions or need help choosing and ordering? Message us directly — we reply fast:",ko:"💬 궁금한 점이 있거나 선택·주문에 도움이 필요하신가요? 바로 메시지 주세요 — 빠르게 답변드립니다:"},
+ lbl_items:{ru:"Что заказываете",en:"What are you ordering",ko:"주문 상품"},
+ ph_items:{ru:"Например: 51 красная роза · 101 роза в корзине · набор шаров",en:"e.g. 51 red roses · 101 roses in a basket · balloon set",ko:"예: 빨간 장미 51송이 · 바구니 장미 101송이 · 풍선 세트"},
+ hint_items:{ru:"Название букета/набора с сайта. Не уверены — напишите как есть, уточним при подтверждении.",en:"The bouquet/set name from the site. Not sure — just write it as is, we'll clarify on confirmation.",ko:"사이트의 부케/세트 이름을 적어주세요. 확실하지 않으면 그대로 적어주시면 확인 시 조정해 드립니다."},
+ lbl_amount:{ru:"Сумма заказа",en:"Order amount",ko:"주문 금액"},
+ ph_amount:{ru:"Например: 500 000 ₫",en:"e.g. 500,000 ₫",ko:"예: 500,000 ₫"},
+ hint_amount:{ru:"Цена указана на карточке товара. Скоро появится корзина — пока впишите вручную.",en:"The price is shown on the product card. Enter it manually for now.",ko:"가격은 상품 카드에 표시되어 있습니다. 지금은 직접 입력해 주세요."},
+ fromCart:{ru:"Из вашей корзины.",en:"From your cart.",ko:"장바구니에서 가져왔습니다."},
+ lbl_rcpt:{ru:"Имя получателя",en:"Recipient's name",ko:"수령인 이름"},
+ ph_rcpt:{ru:"Кому вручить букет",en:"Who to hand the bouquet to",ko:"부케를 받을 분"},
+ lbl_recip_who:{ru:"Получатель",en:"Recipient",ko:"수취인"},
+ opt_recip_self:{ru:"Я (получаю сам)",en:"Me (I receive it)",ko:"본인 (직접 수령)"},
+ opt_recip_other:{ru:"Другой человек",en:"Someone else",ko:"다른 사람"},
+ lbl_recip_chan:{ru:"Как связаться с получателем",en:"How to reach the recipient",ko:"수령인 연락 방법"},
+ ph_recip_contact:{ru:"+7… / @username получателя",en:"recipient's +… / @username",ko:"수령인 +… / @아이디"},
+ err_recip:{ru:"Укажите контакт получателя",en:"Enter the recipient's contact",ko:"수령인 연락처를 입력하세요"},
+ lbl_addr:{ru:"Адрес доставки",en:"Delivery address",ko:"배달 주소"},
+ map_lead:{ru:"В идеале — поставьте точку прямо на карте: нажмите нужное место или перетащите булавку. Так курьер приедет точно.",en:"Best of all — drop a pin right on the map: tap the spot or drag the pin. That way the courier arrives exactly.",ko:"가장 좋은 방법 — 지도에 바로 핀을 찍으세요: 원하는 곳을 탭하거나 핀을 드래그하세요. 그래야 정확히 배달됩니다."},
+ lbl_addr_search:{ru:"Или найдите по названию (если не хотите ставить точку)",en:"Or search by name (if you'd rather not drop a pin)",ko:"또는 이름으로 검색 (핀을 찍지 않으려면)"},
+ ph_addrSearch:{ru:"Отель, улица или место — например: Vesna Hotel",en:"Hotel, street or place — e.g. Vesna Hotel",ko:"호텔, 거리 또는 장소 — 예: Vesna Hotel"},
+ geoBtn:{ru:"📍 Моё местоположение",en:"📍 My location",ko:"📍 내 위치"},
+ maprowHint:{ru:"Не то место? Подвиньте булавку на карте.",en:"Wrong spot? Drag the pin on the map.",ko:"위치가 틀렸나요? 지도에서 핀을 옮기세요."},
+ hint_addr:{ru:"Начните вводить название — выберите из списка. Не нашли? Вставьте ссылку на Google Карту ниже. ✈️ В аэропорт и южнее аэропорта не возим.",en:"Start typing a name and pick from the list. Not found? Paste a Google Maps link below. ✈️ No delivery to the airport or south of it.",ko:"이름을 입력하고 목록에서 선택하세요. 못 찾으셨나요? 아래에 구글 지도 링크를 붙여넣으세요. ✈️ 공항 및 남쪽 배달 불가."},
+ lbl_gmap:{ru:"…или вставьте ссылку на Google Карту",en:"…or paste a Google Maps link",ko:"…또는 구글 지도 링크 붙여넣기"},
+ ph_gmap:{ru:"Скопируйте из приложения Google Карты и вставьте сюда",en:"Copy from the Google Maps app and paste here",ko:"구글 지도 앱에서 복사해 여기에 붙여넣으세요"},
+ gmapBtn:{ru:"Найти",en:"Find",ko:"찾기"},
+ hint_gmap:{ru:"Если точное место не находится в поиске — откройте Google Карты, <b>зажмите палец</b> на нужной точке (появится красная булавка «Отмеченное место»), нажмите <b>«Поделиться»</b> и скопируйте ссылку сюда. В такой ссылке точные координаты — мы определим место точно.",en:"If the exact spot isn't found in search — open Google Maps, <b>press and hold</b> on the spot (a red 'Dropped pin' appears), tap <b>'Share'</b> and paste the link here. Such a link has exact coordinates — we'll pinpoint the location.",ko:"검색으로 정확한 위치를 못 찾으면 — 구글 지도를 열고 원하는 지점을 <b>길게 누르세요</b>(빨간 '핀'이 표시됩니다). <b>'공유'</b>를 눌러 링크를 여기에 붙여넣으세요. 이런 링크에는 정확한 좌표가 있어 위치를 정확히 찾을 수 있습니다."},
+ lbl_addrText:{ru:"Детали для курьера",en:"Details for the courier",ko:"기사님을 위한 세부사항"},
+ ph_addrText:{ru:"Этаж, номер квартиры/комнаты, ресепшн",en:"Floor, apartment/room number, reception",ko:"층, 호실 번호, 리셉션"},
+ lbl_place_type:{ru:"Это отель или частный дом?",en:"Is it a hotel or a private home?",ko:"호텔인가요, 개인 주택인가요?"},
+ opt_hotel:{ru:"Отель",en:"Hotel",ko:"호텔"},
+ opt_house:{ru:"Частный дом",en:"Private home",ko:"개인 주택"},
+ lbl_hotel_name:{ru:"Название отеля",en:"Hotel name",ko:"호텔 이름"},
+ ph_hotel_name:{ru:"Впишите название отеля",en:"Enter the hotel name",ko:"호텔 이름을 입력하세요"},
+ err_hotel:{ru:"Впишите название отеля",en:"Enter the hotel name",ko:"호텔 이름을 입력하세요"},
+ lbl_date:{ru:"Дата доставки",en:"Delivery date",ko:"배달 날짜"},
+ lbl_time:{ru:"Время доставки",en:"Delivery time",ko:"배달 시간"},
+ time_need_addr:{ru:"Сначала укажите адрес на карте",en:"First set the address on the map",ko:"먼저 지도에서 주소를 지정하세요"},
+ time_loading:{ru:"Загружаем свободное время…",en:"Loading available times…",ko:"이용 가능 시간 불러오는 중…"},
+ time_full:{ru:"На этот день всё занято — выберите другой день",en:"This day is fully booked — choose another day",ko:"이 날은 예약이 꽉 찼습니다 — 다른 날을 선택하세요"},
+ time_pick_hint:{ru:"Выберите удобное время прибытия — доставим в этот интервал ±10–15 мин",en:"Choose a convenient arrival time — we'll deliver within ±10–15 min",ko:"편한 도착 시간을 선택하세요 — ±10~15분 내 배달합니다"},
+ err_time:{ru:"Выберите время доставки",en:"Choose a delivery time",ko:"배달 시간을 선택하세요"},
+ lbl_comment:{ru:"Комментарий (по желанию)",en:"Comment (optional)",ko:"메모 (선택)"},
+ ph_comment:{ru:"Открытка, пожелания, сюрприз…",en:"Card, wishes, surprise…",ko:"카드, 요청, 서프라이즈…"},
+ lbl_chan:{ru:"Куда вам написать подтверждение?",en:"Where should we send confirmation?",ko:"확인을 어디로 보낼까요?"},
+ lbl_contact:{ru:"Ваш номер / ник для связи",en:"Your number / handle for contact",ko:"연락용 번호 / 아이디"},
+ ph_contact:{ru:"+7… / @username",en:"+1… / @username",ko:"+82… / @username"},
+ lbl_email:{ru:"Ваша почта",en:"Your email",ko:"이메일"},
+ hint_email:{ru:"На почту придёт подтверждение заказа, статус оплаты и вся отчётность. Подтверждать будем и в мессенджере, но почта нужна для фиксации — укажите, пожалуйста.",en:"You'll receive the order confirmation, payment status and all records by email. We'll also confirm in the messenger, but email is needed for the record — please provide it.",ko:"이메일로 주문 확인, 결제 상태 및 모든 내역을 보내드립니다. 메신저로도 확인해 드리지만 기록을 위해 이메일이 필요합니다 — 꼭 입력해 주세요."},
+ submitBtn:{ru:"Оформить заказ → перейти к оплате",en:"Place order → go to payment",ko:"주문하기 → 결제로 이동"},
+ saveBtn:{ru:"Сохранить изменения → к оплате",en:"Save changes → to payment",ko:"변경 저장 → 결제로"},
+ timeHint_morning:{ru:"На ближайшее утро — с 09:00 до 21:00.",en:"For the nearest morning — from 09:00 to 21:00.",ko:"가장 가까운 아침 — 09:00부터 21:00까지."},
+ timeHint_day:{ru:"Доставка с {h}:00 до 21:00.",en:"Delivery from {h}:00 to 21:00.",ko:"배달 {h}:00부터 21:00까지."},
+ backbtn:{ru:"← Вернуться и изменить данные",en:"← Go back and edit details",ko:"← 돌아가서 정보 수정"},
+ pay_title:{ru:"Оплата заказа",en:"Order payment",ko:"주문 결제"},
+ pay_sub:{ru:"Заявка принята. Выберите способ оплаты, оплатите и загрузите скрин чека.",en:"Order received. Choose a payment method, pay and upload a screenshot of the receipt.",ko:"주문이 접수되었습니다. 결제 방법을 선택하고 결제 후 영수증 스크린샷을 올려주세요."},
+ lbl_payMethod:{ru:"Способ оплаты",en:"Payment method",ko:"결제 방법"},
+ pay_opt_cash:{ru:"Наличными при получении",en:"Cash on delivery",ko:"수령 시 현금"},
+ pay_opt_rub:{ru:"Рубли (СБП)",en:"Rubles (SBP)",ko:"루블 (SBP)"},
+ pay_opt_vnd:{ru:"Донги (VND)",en:"Dong (VND)",ko:"동 (VND)"},
+ pay_opt_cis:{ru:"Карта банка СНГ",en:"CIS bank card",ko:"CIS 은행 카드"},
+ cisWarn:{ru:"🌍 <b>Оплата с карты банка страны СНГ</b> (Казахстан, Кыргызстан).<br>Доступна для заказов <b>от 1 000 000 ₫</b>. Оплата проходит <b>только через оператора</b>: подтвердите заказ — оператор напишет вам в указанный мессенджер (Telegram или WhatsApp), подтвердит заказ и пришлёт реквизиты. Оплатите и отправьте чек оператору в этот же чат.",en:"🌍 <b>Payment from a CIS bank card</b> (Kazakhstan, Kyrgyzstan).<br>Available for orders <b>from 1,000,000 ₫</b>. Payment goes <b>only through our operator</b>: confirm the order — the operator will message you in the messenger you provided (Telegram or WhatsApp), confirm the order and send the payment details. Pay and send the receipt to the operator in the same chat.",ko:"🌍 <b>CIS 국가 은행 카드로 결제</b> (카자흐스탄, 키르기스스탄).<br><b>1,000,000 ₫ 이상</b> 주문에 가능합니다. 결제는 <b>운영자를 통해서만</b> 진행됩니다: 주문을 확정하시면 운영자가 입력하신 메신저로 연락해 주문을 확인하고 결제 정보를 보내드립니다. 결제 후 같은 채팅으로 영수증을 보내주세요."},
+ cisBtn:{ru:"Подтвердить заказ (оплата с карты СНГ)",en:"Confirm order (pay from a CIS bank card)",ko:"주문 확정 (CIS 은행 카드로 결제)"},
+ cisMin:{ru:"⚠️ Оплата с карты банка СНГ доступна для заказов от 1 000 000 ₫. Сумма этого заказа меньше — выберите другой способ оплаты.",en:"⚠️ Paying from a CIS bank card is available for orders from 1,000,000 ₫. This order is below that — please choose another payment method.",ko:"⚠️ CIS 은행 카드로 결제는 1,000,000 ₫ 이상 주문에만 가능합니다. 다른 결제 방법을 선택해 주세요."},
+ done_cis:{ru:"Заявка <span class='oid'>{id}</span> принята. Оплата — с карты банка страны СНГ.<br><br>⏳ Оператор напишет вам в указанный мессенджер, подтвердит заказ и пришлёт реквизиты для оплаты. После оплаты отправьте чек оператору в этот же чат 🌸",en:"Order <span class='oid'>{id}</span> received. Payment — from a CIS bank card.<br><br>⏳ Our operator will message you in the messenger you provided, confirm the order and send the payment details. After paying, send the receipt to the operator in the same chat 🌸",ko:"주문 <span class='oid'>{id}</span>이(가) 접수되었습니다. 결제 — CIS 은행 카드로.<br><br>⏳ 운영자가 입력하신 메신저로 연락해 주문을 확인하고 결제 정보를 보내드립니다. 결제 후 같은 채팅으로 영수증을 보내주세요 🌸"},
+ pay_opt_usdt:{ru:"USDT TRC-20",en:"USDT TRC-20",ko:"USDT TRC-20"},
+ lbl_receipt:{ru:"Скрин оплаты (чек)",en:"Payment screenshot (receipt)",ko:"결제 스크린샷 (영수증)"},
+ fileWrap:{ru:"📎 Нажмите, чтобы прикрепить скрин чека",en:"📎 Tap to attach a receipt screenshot",ko:"📎 눌러서 영수증 스크린샷 첨부"},
+ fileOk:{ru:"✓ Чек прикреплён — можно отправлять",en:"✓ Receipt attached — ready to send",ko:"✓ 영수증 첨부됨 — 전송 가능"},
+ sendReceipt:{ru:"Я оплатил — отправить чек",en:"I've paid — send receipt",ko:"결제했어요 — 영수증 보내기"},
+ sendingReceipt:{ru:"Отправляем чек…",en:"Sending receipt…",ko:"영수증 전송 중…"},
+ cashWarn:{ru:"⚠️ <b>Оплата наличными при получении.</b><br>Получатель — это вы (или тот, кто подтвердит заказ). Заказ будет собран и доставлен <b>только после того, как менеджер свяжется с вами</b> по указанным контактам и вы <b>лично подтвердите заказ</b>. Если вы не ответите и не подтвердите заказ менеджеру — заказ, к сожалению, <b>не собирается и не доставляется</b>.",en:"⚠️ <b>Cash on delivery.</b><br>The recipient is you (or whoever confirms the order). The order will be prepared and delivered <b>only after our manager contacts you</b> via the details you provided and you <b>personally confirm the order</b>. If you don't reply and confirm to the manager, the order unfortunately <b>will not be prepared or delivered</b>.",ko:"⚠️ <b>수령 시 현금 결제.</b><br>수령인은 본인(또는 주문을 확인하는 분)입니다. 매니저가 입력하신 연락처로 <b>연락드린 후 본인이 직접 주문을 확인</b>해야 주문이 준비·배달됩니다. 매니저에게 응답·확인하지 않으시면 유감스럽게도 주문은 <b>준비·배달되지 않습니다</b>."},
+ cashBtn:{ru:"Подтвердить заказ (оплата наличными)",en:"Confirm order (cash payment)",ko:"주문 확정 (현금 결제)"},
+ sending:{ru:"Отправляем…",en:"Sending…",ko:"전송 중…"},
+ pay_rub_title:{ru:"Рубли · СБП",en:"Rubles · SBP",ko:"루블 · SBP"},
+ pay_vnd_title:{ru:"Донги · BIDV",en:"Dong · BIDV",ko:"동 · BIDV"},
+ pay_usdt_title:{ru:"USDT · TRON (TRC-20)",en:"USDT · TRON (TRC-20)",ko:"USDT · TRON (TRC-20)"},
+ pl_phone:{ru:"Номер телефона",en:"Phone number",ko:"전화번호"},
+ pl_recipient:{ru:"Получатель",en:"Recipient",ko:"수취인"},
+ pl_bank:{ru:"Банк",en:"Bank",ko:"은행"},
+ pl_account:{ru:"Номер счёта",en:"Account number",ko:"계좌번호"},
+ pl_network:{ru:"Сеть",en:"Network",ko:"네트워크"},
+ pl_wallet:{ru:"Адрес кошелька",en:"Wallet address",ko:"지갑 주소"},
+ pl_card:{ru:"Номер карты",en:"Card number",ko:"카드 번호"},
+ pl_holder:{ru:"Держатель",en:"Cardholder",ko:"소유자"},
+ pay_rub_warn:{ru:"⚠️ Переводите только в Сбербанк или Тинькофф. На другие банки — не переводить!",en:"⚠️ Transfer only to Sberbank or Tinkoff. Do not transfer to other banks!",ko:"⚠️ Sberbank 또는 Tinkoff로만 송금하세요. 다른 은행으로 송금하지 마세요!"},
+ pay_usdt_warn:{ru:"⚠️ Только сеть TRON (TRC-20). Другая сеть = потеря средств. 💡 Если переводите из Trust Wallet, иногда бывает ошибка (причина нам неизвестна) — попробуйте оплатить с другого кошелька или приложения, обычно всё проходит. Извините за неудобство 🙏",en:"⚠️ TRON (TRC-20) network only. Another network = loss of funds. 💡 If you pay from Trust Wallet, an error sometimes occurs (cause unknown to us) — please try another wallet or app, it usually goes through fine. Sorry for the inconvenience 🙏",ko:"⚠️ TRON (TRC-20) 네트워크만 사용하세요. 다른 네트워크 = 자금 손실. 💡 Trust Wallet에서 결제하면 가끔 오류가 발생합니다(원인 불명) — 다른 지갑이나 앱으로 시도해 주세요, 보통 정상 처리됩니다. 불편을 드려 죄송합니다 🙏"},
+ copy:{ru:"копировать",en:"copy",ko:"복사"},
+ copied:{ru:"скопировано ✓",en:"copied ✓",ko:"복사됨 ✓"},
+ done_title:{ru:"Заявка принята!",en:"Order received!",ko:"주문이 접수되었습니다!"},
+ backHome:{ru:"Вернуться на сайт",en:"Back to the site",ko:"사이트로 돌아가기"},
+ done_paid:{ru:"Мы получили оплату по заказу <span class='oid'>{id}</span> и подтвердим его в течение ~10 минут (с 07:00 до 21:00). Спасибо! 🌸",en:"We've received payment for order <span class='oid'>{id}</span> and will confirm it within ~10 minutes (07:00–21:00). Thank you! 🌸",ko:"주문 <span class='oid'>{id}</span>의 결제를 확인했으며 ~10분 이내(07:00~21:00)에 확정해 드립니다. 감사합니다! 🌸"},
+ done_cash:{ru:"Заявка <span class='oid'>{id}</span> принята. Оплата — наличными при получении.<br><br>⏳ Наш менеджер свяжется с вами по указанным контактам. Заказ будет собран и доставлен <b>только после того, как вы лично подтвердите его менеджеру</b>. Пожалуйста, будьте на связи 🌸",en:"Order <span class='oid'>{id}</span> received. Payment — cash on delivery.<br><br>⏳ Our manager will contact you via the details you provided. The order will be prepared and delivered <b>only after you personally confirm it to the manager</b>. Please stay reachable 🌸",ko:"주문 <span class='oid'>{id}</span>이(가) 접수되었습니다. 결제 — 수령 시 현금.<br><br>⏳ 매니저가 입력하신 연락처로 연락드립니다. 본인이 <b>매니저에게 직접 확인</b>해야 주문이 준비·배달됩니다. 연락이 닿게 해주세요 🌸"},
+ zone_nt:{ru:"Хошимин",en:"Ho Chi Minh City",ko:"호치민"},
+ zone_near:{ru:"рядом с Хошимином (юг)",en:"near Ho Chi Minh City (south)",ko:"호치민 인근(남쪽)"},
+ zone_camranh:{ru:"Камрань",en:"Cam Ranh",ko:"깜라인"},
+ pointOnMap:{ru:"Точка на карте",en:"Point on the map",ko:"지도의 위치"},
+ airport_msg:{ru:"✈️❌ Доставка в аэропорт и всё, что южнее аэропорта (за ним), не осуществляется. Мы возим только севернее аэропорта — по Хошимину и северной части Камрани (Bãi Dài). Укажите адрес в зоне доставки.",en:"✈️❌ We don't deliver to the airport or anywhere south of it (beyond the airport). We only deliver north of the airport — Ho Chi Minh City (Bãi Dài). Please enter an address within the delivery zone.",ko:"✈️❌ 공항과 공항 남쪽(공항 너머) 지역은 배달 불가합니다. 공항 북쪽 — 호치민과 깜라인(바이자이)만 배달합니다. 배달 가능 지역 주소를 입력해 주세요."},
+ outside_msg:{ru:"❌ Адрес вне зоны доставки — оформить нельзя. Возим по Хошимину, южным пригородам и Камрани.",en:"❌ Address is outside the delivery area — can't order. We deliver in Ho Chi Minh City, the southern suburbs and Cam Ranh.",ko:"❌ 배달 지역을 벗어난 주소입니다 — 주문할 수 없습니다. 호치민, 남부 근교, 깜라인까지 배달합니다."},
+  island_msg:{ru:"🏝️ Это остров (Винперл / Хон Че). <b>На остров мы не доставляем — даже за доплату.</b> Но букет можно забрать <b>бесплатно в порту на материке</b>: вы приезжаете на пароме или по канатной дороге, забираете букет и возвращаетесь к себе. Если так удобно — оформляйте заказ, привезём в порт бесплатно. Доставки <b>на сам остров нет</b>.<br><a href='https://maps.app.goo.gl/c5muBjFmnKhqNNGi8' target='_blank' style='color:#8a6d3b;font-weight:700;text-decoration:underline' rel='noopener noreferrer'>📍 Порт на карте →</a>",en:"🏝️ This is the island (Vinpearl / Hòn Tre). <b>We don't deliver to the island — not even for a surcharge.</b> But you can pick up the bouquet <b>for free at the mainland port</b>: come by ferry or cable car, take the bouquet and go back. If that works for you — place the order, we'll bring it to the port for free. There is <b>no delivery onto the island itself</b>.<br><a href='https://maps.app.goo.gl/c5muBjFmnKhqNNGi8' target='_blank' style='color:#8a6d3b;font-weight:700;text-decoration:underline' rel='noopener noreferrer'>📍 Show the port on the map →</a>",ko:"🏝️ 여기는 섬(빈펄 / 혼째)입니다. <b>섬으로는 배달하지 않습니다 — 추가 요금을 내셔도 불가합니다.</b> 대신 <b>본토 항구에서 무료로</b> 부케를 받으실 수 있습니다: 페리나 케이블카로 오셔서 부케를 받고 돌아가시면 됩니다. 괜찮으시면 주문하세요, 항구까지 무료로 가져다드립니다. <b>섬 안으로의 배달은 없습니다.</b><br><a href='https://maps.app.goo.gl/c5muBjFmnKhqNNGi8' target='_blank' style='color:#8a6d3b;font-weight:700;text-decoration:underline' rel='noopener noreferrer'>📍 지도에서 항구 보기 →</a>"},
+ island_zone:{ru:"порт (на остров не возим)",en:"port (no island delivery)",ko:"항구 (섬 배달 불가)"},
+ island_addr_note:{ru:" 🏝️ ОСТРОВ — передача в порту (на остров не возим)",en:" 🏝️ ISLAND — handover at the port (no island delivery)",ko:" 🏝️ 섬 — 항구에서 전달 (섬 배달 불가)"},
+ z_goods:{ru:"Товары",en:"Items",ko:"상품"},
+ z_delivery:{ru:"Доставка",en:"Delivery",ko:"배달"},
+ z_free:{ru:"бесплатно",en:"free",ko:"무료"},
+ z_total:{ru:"Итого к оплате",en:"Total to pay",ko:"결제 총액"},
+ zone_prefix:{ru:"🚚 Зона доставки: ",en:"🚚 Delivery zone: ",ko:"🚚 배달 지역: "},
+ surcharge_pre:{ru:"доплата +",en:"surcharge +",ko:"추가 요금 +"},
+ zone_min:{ru:"В эту зону доставка возможна от 1 000 000 ₫.",en:"Delivery to this zone is available from 1,000,000 ₫.",ko:"이 지역 배달은 1,000,000 ₫부터 가능합니다."},
+ amt_delivery:{ru:"доставка",en:"delivery",ko:"배달"},
+ amt_free_full:{ru:"доставка бесплатно",en:"free delivery",ko:"무료 배달"},
+ search_unavail:{ru:"Поиск недоступен — включите карту кнопкой «Моё местоположение» или введите детали ниже",en:"Search unavailable — enable the map via 'My location' or enter the details below",ko:"검색을 사용할 수 없습니다 — '내 위치' 버튼으로 지도를 켜거나 아래에 세부 정보를 입력하세요"},
+ nothing_found:{ru:"Ничего не найдено. Попробуйте иначе или нажмите «Моё местоположение».",en:"Nothing found. Try differently or tap 'My location'.",ko:"검색 결과가 없습니다. 다르게 입력하거나 '내 위치'를 눌러보세요."},
+ point:{ru:"Точка",en:"Point",ko:"위치"},
+ myGeo:{ru:"Моя геолокация",en:"My location",ko:"내 위치"},
+ determining:{ru:"Определяем точку…",en:"Locating…",ko:"위치 확인 중…"},
+ gmap_fail:{ru:"Не удалось точно определить место по ссылке. Найдите его в поиске выше (уже ищет и Камрань) или подвиньте булавку на карте.",en:"Couldn't pinpoint the place from the link. Find it in the search above or drag the pin on the map.",ko:"링크로 위치를 정확히 찾지 못했습니다. 위 검색에서 찾거나 지도에서 핀을 옮겨주세요."},
+ gmap_fail2:{ru:"Не удалось определить. Попробуйте поиск выше.",en:"Couldn't determine it. Try the search above.",ko:"확인하지 못했습니다. 위 검색을 이용해 주세요."},
+ pointFromMap:{ru:"Точка с карты",en:"Point from map",ko:"지도에서 선택한 위치"},
+ err_cake:{ru:"🎂 Торт можно заказать только вместе с букетом, шарами или набором.",en:"🎂 A cake can only be ordered together with a bouquet, balloons or a gift set.",ko:"🎂 케이크는 부케·풍선·선물 세트와 함께만 주문할 수 있습니다."},
+ err_addr:{ru:"Укажите адрес доставки — найдите в поиске или нажмите «Моё местоположение».",en:"Enter the delivery address — search or tap 'My location'.",ko:"배달 주소를 입력하세요 — 검색하거나 '내 위치'를 누르세요."},
+ err_airport:{ru:"✈️ Доставка в аэропорт и южнее аэропорта не осуществляется. Укажите адрес севернее аэропорта.",en:"✈️ We don't deliver to the airport or south of it. Please enter an address north of the airport.",ko:"✈️ 공항 및 공항 남쪽은 배달 불가합니다. 공항 북쪽 주소를 입력해 주세요."},
+ err_outside:{ru:"Этот адрес вне зоны доставки. Мы возим по Хошимину, южным пригородам и Камрани.",en:"This address is outside the delivery area. We deliver in Ho Chi Minh City, the southern suburbs and Cam Ranh.",ko:"이 주소는 배달 지역을 벗어났습니다. 호치민, 남부 근교, 깜라인까지 배달합니다."},
+ err_min:{ru:"В зону «{label}» доставка от 1 000 000 ₫ (у вас {x}). Добавьте товаров.",en:"Delivery to '{label}' starts from 1,000,000 ₫ (you have {x}). Add more items.",ko:"'{label}' 지역 배달은 1,000,000 ₫부터입니다(현재 {x}). 상품을 추가해 주세요."},
+ err_send:{ru:"Не удалось отправить. Проверьте интернет и попробуйте ещё раз.",en:"Couldn't send. Check your connection and try again.",ko:"전송하지 못했습니다. 인터넷을 확인하고 다시 시도해 주세요."},
+ err_receipt:{ru:"Не удалось отправить чек. Попробуйте ещё раз.",en:"Couldn't send the receipt. Please try again.",ko:"영수증을 전송하지 못했습니다. 다시 시도해 주세요."}
+};
+
+function openZoneImg(src){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(20,10,14,.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out';o.innerHTML='<img src="/'+src+'" alt="" style="max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4)">';o.onclick=function(){o.remove();};document.body.appendChild(o);}
+function tr(k){var o=I18N_RAW[k];if(!o)return k;return o[window.FLW_LANG]||o.ru;}
+window.tr=tr;
+function applyI18n(root){
+  root=root||document;
+  root.querySelectorAll('[data-i18n]').forEach(function(el){var v=tr(el.getAttribute('data-i18n'));if(v!=null)el.textContent=v;});
+  root.querySelectorAll('[data-i18n-html]').forEach(function(el){var v=tr(el.getAttribute('data-i18n-html'));if(v!=null)el.innerHTML=v;});
+  root.querySelectorAll('[data-i18n-ph]').forEach(function(el){var v=tr(el.getAttribute('data-i18n-ph'));if(v!=null)el.setAttribute('placeholder',v);});
+  root.querySelectorAll('[data-i18n-href]').forEach(function(el){var v=tr(el.getAttribute('data-i18n-href'));if(v!=null)el.setAttribute('href',v);});
+  try{document.title=tr('page_title');}catch(e){}
+  applyMarketRules();
+}
+function applyMarketRules(){
+  if(window.FLW_LANG!=='ko') return;
+  var contacts=[
+    ['a[href*="wa.me"]','https://open.kakao.com/o/seD8jkIi','KakaoTalk'],
+    ['a[href*="t.me"]','https://pf.kakao.com/_zbwKX','KakaoTalk Channel'],
+    ['a[href*="flowers_vietnam_inst"]','https://instagram.com/nhatrang.kkot','Instagram']
+  ];
+  contacts.forEach(function(rule){
+    document.querySelectorAll(rule[0]).forEach(function(a){
+      a.href=rule[1]; a.setAttribute('aria-label',rule[2]); a.setAttribute('rel','noopener noreferrer');
+    });
+  });
+  document.querySelectorAll('.pay').forEach(function(p){
+    p.style.display=(p.dataset.m==='cash'||p.dataset.m==='usdt')?'':'none';
+  });
+  document.querySelectorAll('a[aria-label="Корзина"]').forEach(function(a){
+    a.setAttribute('aria-label','장바구니'); a.setAttribute('title','장바구니');
+  });
+  document.querySelectorAll('input[name="recip_chan"]').forEach(function(input){
+    var label=input.closest('label');
+    if(input.value==='WhatsApp'){
+      input.value='KakaoTalk';
+      if(label) label.lastChild.textContent='KakaoTalk';
+    } else if(input.value==='Telegram' && label){
+      label.style.display='none';
+    }
+  });
+  document.querySelectorAll('input[name="chan"]').forEach(function(input){
+    var label=input.closest('label');
+    if(input.value==='WhatsApp'){
+      input.value='KakaoTalk'; input.checked=true;
+      if(label) label.lastChild.textContent='KakaoTalk';
+    } else if(input.value==='Telegram' && label){
+      label.style.display='none';
+    }
+  });
+}
+window.applyI18n=applyI18n;
+document.addEventListener('DOMContentLoaded',function(){applyI18n();});
+</script>
+<style>
+        :root {
+            --rose: #c0687a;
+            --rose-light: #fce8ee;
+            --rose-hover: #a8566a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+        }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Появление при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover на фото карточек */
+        .card-img-wrap { overflow: hidden; }
+        .card-img-wrap img {
+            transition: transform 0.45s ease;
+        }
+        .card-img-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Карточки */
+        .product-card {
+            border: 1px solid #f0e0e5;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .product-card:hover {
+            border-color: var(--rose);
+            box-shadow: 0 4px 24px rgba(192, 104, 122, 0.1);
+        }
+
+        /* Кнопки outline-rose */
+        .btn-rose {
+            border: 1.5px solid var(--rose);
+            color: var(--rose);
+            background: transparent;
+            transition: background 0.22s ease, color 0.22s ease, transform 0.15s ease;
+        }
+        .btn-rose:hover {
+            background: var(--rose);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        .btn-rose:active { transform: scale(0.97); }
+
+        /* Hero анимация */
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .hero-animate  { animation: heroFadeUp 0.75s ease forwards; }
+        .hero-animate-delay  { opacity:0; animation: heroFadeUp 0.75s ease 0.2s forwards; }
+        .hero-animate-delay2 { opacity:0; animation: heroFadeUp 0.75s ease 0.4s forwards; }
+        .btn-rose-filled { background: var(--rose); color:#fff; border:1.5px solid var(--rose); transition: background .22s ease, transform .15s ease; }
+        .btn-rose-filled:hover { background: var(--rose-hover); transform: translateY(-1px); }
+
+
+
+
+        /*MARK-CARD-CSS*/
+        .pcard-slider{position:relative;overflow:hidden;height:16rem;background:#fdf4f7;}
+        .pcard-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;}
+        .pcard-slide.active{opacity:1;}
+        .gallery-slider{height:24rem;}
+        @media(min-width:768px){.gallery-slider{height:30rem;}}
+        .gallery-slider .pcard-slide{object-fit:contain;padding:.75rem;}
+        .pcard-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.96);border:none;width:2.5rem;height:2.5rem;border-radius:999px;font-size:1.6rem;line-height:1;color:#a8566a;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .2s,background .2s,transform .15s;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.22);}
+        .pcard-arrow:hover{opacity:1;background:#fff;}
+        .pcard-prev{left:.5rem;} .pcard-next{right:.5rem;}
+        .pcard-dots{position:absolute;bottom:.55rem;left:0;right:0;display:flex;gap:.3rem;justify-content:center;z-index:3;}
+        .pcard-dot{width:.45rem;height:.45rem;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.3);transition:background .2s;}
+        .pcard-dot.active{background:#fff;}
+        .cat-filters{display:flex;flex-direction:column;gap:.75rem;align-items:center;margin-bottom:2rem;}
+        .filt-group{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;}
+        .filt-group.color-hidden{display:none;}
+        .filt{background:#fff;border:1px solid #f0e0e5;color:#6b6b6b;font-size:.8rem;font-weight:500;padding:.45rem .9rem;border-radius:999px;cursor:pointer;transition:all .2s;}
+        .filt:hover{border-color:var(--rose);color:var(--rose);}
+        .filt.active{background:var(--rose);color:#fff;border-color:var(--rose);}
+        /*END-CARD-CSS*/
+    </style>
+<style>
+  .reveal{opacity:1 !important;transform:none !important;}
+  .flw-wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+  .flw-btn{display:inline-block;text-align:center;padding:15px 26px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px;transition:.15s;}
+  .flw-btn-primary{background:#c0687a;color:#fff;} .flw-btn-primary:hover{background:#a94f63;}
+  .flw-btn-outline{background:#fff;color:#a94f63;border:1px solid #c0687a;} .flw-btn-outline:hover{background:#fdf2f5;}
+  .cur button{border:1px solid #e7e5e4;background:#fff;border-radius:.7rem;padding:.5rem .9rem;font-size:.9rem;font-weight:600;cursor:pointer;color:#78716c;}
+  .cur button.on{border-color:#c0687a;background:#fdf2f5;color:#a94f63;}
+  .ci{background:#fff;border:1px solid #f0e0e5;border-radius:1rem;padding:.85rem;margin-bottom:.75rem;display:flex;gap:.9rem;align-items:center;}
+  .ci img{width:66px;height:66px;border-radius:.7rem;object-fit:cover;flex-shrink:0;background:#fdf4f7;}
+  .qbtn{width:30px;height:30px;border:1px solid #e7e5e4;background:#fff;border-radius:.5rem;font-size:16px;cursor:pointer;line-height:1;}
+  .del{margin-left:auto;background:none;border:none;color:#b91c1c;font-size:.8rem;cursor:pointer;align-self:flex-start;}
+
+  :root{
+    --pink:#c0687a; --pink-d:#a94f63; --ink:#292524; --muted:#78716c;
+    --line:#e7e5e4; --bg:#faf8f6; --card:#fff; --ok:#1f9d55;
+  }
+  *{box-sizing:border-box}
+  .serif{font-family:ui-serif,Georgia,"Times New Roman",serif;}
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 60px;}
+  h1{font-size:24px;margin:8px 0 4px;font-weight:700;}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 18px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;}
+  label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;}
+  .req::after{content:" *";color:var(--pink)}
+  input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    font-size:16px;font-family:inherit;background:#fff;color:var(--ink);outline:none;}
+  input:focus,textarea:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(192,104,122,.14);}
+  textarea{min-height:72px;resize:vertical}
+  .field{margin-bottom:14px}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  .hint{font-size:12px;color:var(--muted);margin-top:5px}
+  .chan{display:flex;gap:8px;flex-wrap:wrap}
+  .chan label{flex:1;min-width:90px;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;
+    font-size:14px;cursor:pointer;margin:0;user-select:none;transition:.15s}
+  .chan input{display:none}
+  .chan label:has(input:checked){border-color:var(--pink);background:#fdf2f5;color:var(--pink-d);font-weight:700}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;
+    background:var(--pink);color:#fff;cursor:pointer;transition:.15s;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--pink-d)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn.ghost{background:#fff;color:var(--pink-d);border:1px solid var(--pink)}
+  .btn.small{padding:10px;font-size:14px;width:auto}
+  .note{background:#fdf6ec;border:1px solid #f3e2c7;color:#8a6d3b;border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:16px}
+  .banner{background:#eef7f0;border:1px solid #cfe9d6;color:#256b3c;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  .banner button{border:1px solid #256b3c;background:#fff;color:#256b3c;border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer;font-size:13px}
+  .wrap .hidden{display:none!important}
+  .stepbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 16px;font-size:13px;font-weight:600}
+  .stepbar .st{padding:6px 13px;border-radius:999px;background:#f5f0f0;color:#a8a29e}
+  .stepbar .st.on{background:#c0687a;color:#fff}
+  .stepbar .st.done{background:#fce8ee;color:#a94f63}
+  .stepbar .stsep{color:#d6bcc3}
+  .backbtn{display:inline-block;border:1px solid #e7e5e4;background:#fff;color:#57534e;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:14px}
+  .backbtn:hover{border-color:#c0687a;color:#a94f63}
+  @keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #step1,#step2,#stepDone{animation:stepIn .28s ease}
+  .helpbox{background:#fdf2f5;border:1px solid #f0d0d8;color:#a94f63;border-radius:14px;padding:13px 15px;font-size:14px;margin-bottom:16px}
+  .hcontact{color:#c0a0a8;text-decoration:none;transition:color .15s;font-size:22px;line-height:1}
+  .hcontact:hover{color:#c0687a}
+  .oid{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:1px;color:var(--pink-d)}
+  /* address search */
+  .searchbox{position:relative}
+  .results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);
+    border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.10);z-index:20;overflow:hidden;max-height:280px;overflow-y:auto}
+  .results div{padding:11px 14px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--line);line-height:1.35}
+  .results div:last-child{border-bottom:none}
+  .results div:hover{background:#fdf2f5}
+  .results .rtitle{font-weight:600}
+  .results .rsub{color:var(--muted);font-size:12px}
+  .results .empty{color:var(--muted);cursor:default}
+  .found{margin-top:8px;background:#f2fbf5;border:1px solid #cfe9d6;border-radius:12px;padding:10px 13px;font-size:14px;color:#256b3c}
+  .found a{color:var(--pink-d);font-size:12px;word-break:break-all}
+  /* map */
+  #map{height:360px;border-radius:12px;border:1px solid var(--line);margin-top:8px;z-index:1}
+  .maprow{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  /* payment */
+  .pays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+  .pay{border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;font-weight:600;font-size:14px;background:#fff;transition:.15s}
+  .pay:hover{border-color:var(--pink)}
+  .pay.on{border-color:var(--pink);background:#fdf2f5;color:var(--pink-d)}
+  .pay .em{font-size:22px;display:block;margin-bottom:4px}
+  .details{margin-top:14px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .kv:last-child{border-bottom:none}
+  .kv b{font-weight:700;text-align:right;word-break:break-all}
+  .copy{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 9px;font-size:12px;cursor:pointer;color:var(--pink-d);font-weight:700;white-space:nowrap}
+  .qr{display:flex;justify-content:center;margin:14px 0}
+  .qr img,.qr canvas,.qr>div{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+  .warnbox{background:#fff4f4;border:1px solid #f3cccc;color:#9b2c2c;border-radius:12px;padding:10px 13px;font-size:13px;margin-top:12px}
+  .filewrap{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-size:14px}
+  .filewrap.ok{border-color:var(--ok);color:var(--ok);background:#f2fbf5}
+  .prev{max-height:180px;margin:12px auto 0;border-radius:12px;display:none}
+  .done{text-align:center;padding:20px 6px}
+  .done .big{font-size:52px}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .err{color:#9b2c2c;font-size:14px;margin-top:10px;text-align:center;min-height:18px}
+
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z6dyodb1l2");</script><script src="/js/t.js" defer></script>
+<script src="/js/city.js?v=20261217a" defer></script>
+</head>
+<body class="antialiased" style="background:#fff;color:#292524;display:flex;flex-direction:column;min-height:100vh;">
+<div style="background:#fce8ee; color:#a8566a;" class="text-xs py-2 text-center tracking-widest font-medium uppercase">
+        <span data-i18n="strip">Качество · Ответственность · Пунктуальность</span>
+    </div>
+
+    <!-- Шапка -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-100">
+        <div class="max-w-5xl mx-auto px-4 py-3 hidden justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="/img/site/logo-hcmc.webp" alt="Surprise Service Ho Chi Minh" class="h-12 w-12 rounded-xl object-cover" width="800" height="800" decoding="async">
+                <span class="font-medium text-xs leading-tight text-stone-600 tracking-wide" data-i18n-html="brand"><b style="font-weight:700;color:#a8566a">Surprise Service Ho Chi Minh</b><br>Сюрпризы для близких в Хошимине</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-1 text-xs font-medium"><!--MARK-NAV-->
+                <a href="catalog-ru.html" data-i18n-href="href_catalog" data-i18n="nav_catalog" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🌸 Каталог</a>
+                <a href="cvety.html" data-i18n-href="href_flowers" data-i18n="nav_flowers" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">💐 Цветы</a>
+                <a href="balloons.html" data-i18n-href="href_balloons" data-i18n="nav_balloons" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🎈 Шары</a>
+                <a href="podarki.html" data-i18n-href="href_gifts" data-i18n="nav_gifts" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🎁 Подарки</a>
+                <a href="prazdnik.html" data-i18n-href="href_decor" data-i18n="nav_decor" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🎉 Оформление</a>
+                <a href="blog-ru.html" data-i18n-href="href_articles" data-i18n="nav_articles" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">📖 Статьи</a>
+                <span class="w-px h-4 bg-stone-200 mx-1"></span>
+                <span class="px-3 py-1.5 rounded-lg text-white text-xs font-medium" style="background:#c0687a;">🇷🇺 RU</span>
+                <a href="index-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🇬🇧 EN</a>
+                <a href="index-kr.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🇰🇷 KR</a>
+            </nav>
+            <div class="flex gap-4 text-xl">
+                <a href="https://wa.me/37443529162" target="_blank" class="text-stone-400 hover:text-[#c0687a] transition" aria-label="WhatsApp" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                <a href="https://t.me/babaskin_o" target="_blank" class="text-stone-400 hover:text-[#c0687a] transition" aria-label="Telegram" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+
+                <a href="https://instagram.com/flowers_vietnam_inst" target="_blank" class="text-stone-400 hover:text-[#c0687a] transition" aria-label="Instagram" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+            </div>
+        </div>
+        <!-- Мобильная навигация -->
+        <div style="border-top:1px solid #f5f5f4;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:64rem;margin:0 auto"><a href="index.html" style="display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none"><img src="/img/site/logo-hcmc.webp" alt="logo" style="width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0" width="800" height="800" loading="lazy" decoding="async"><span style="font-weight:500;font-size:11px;line-height:1.2;color:#57534e" data-i18n-html="brand"><b style="font-weight:700;color:#a8566a">Surprise Service Ho Chi Minh</b><br>Сюрпризы для близких в Хошимине</span></a><div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><div class="hidden md:flex items-center" style="gap:8px"><a href="cart.html" aria-label="Корзина" title="Корзина" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px;color:#a94f63;border-color:#e7c3cd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 328c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg></a><a href="https://wa.me/37443529162" target="_blank" aria-label="WhatsApp" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://t.me/babaskin_o" target="_blank" aria-label="Telegram" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://instagram.com/flowers_vietnam_inst" target="_blank" aria-label="Instagram" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div><div id="langbar" style="display:flex;align-items:center;gap:4px;flex-shrink:0"><span style="padding:3px 8px;border-radius:8px;color:#fff;font-size:11px;background:#c0687a">🇷🇺 RU</span><a href="index-en.html" style="padding:3px 8px;border-radius:8px;color:#78716c;font-size:11px;text-decoration:none">🇬🇧 EN</a><a href="index-kr.html" style="padding:3px 8px;border-radius:8px;color:#78716c;font-size:11px;text-decoration:none">🇰🇷 KR</a></div><button type="button" aria-label="Меню" onclick="document.getElementById('mnav').classList.toggle('hidden')" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;border-radius:10px;color:#57534e;background:#fff;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button></div></div><div id="mnav" class="hidden" style="border-top:1px solid #f5f5f4;padding:8px;background:#fff;font-size:14px;font-weight:500;max-width:64rem;margin:0 auto"><a href="index.html" data-i18n-href="href_home" data-i18n="nav_home" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🏠 Главная</a><a href="catalog-ru.html" data-i18n-href="href_catalog" data-i18n="nav_catalog" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🌸 Каталог</a><a href="cvety.html" data-i18n-href="href_flowers" data-i18n="nav_flowers" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">💐 Цветы</a><a href="balloons.html" data-i18n-href="href_balloons" data-i18n="nav_balloons" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🎈 Шары</a><a href="podarki.html" data-i18n-href="href_gifts" data-i18n="nav_gifts" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🎁 Подарки</a><a href="prazdnik.html" data-i18n-href="href_decor" data-i18n="nav_decor" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🎉 Оформление</a><a href="blog-ru.html" data-i18n-href="href_articles" data-i18n="nav_articles" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">📖 Статьи</a></div></header>
+<main style="flex:1 0 auto;">
+<section style="padding:30px 16px 6px;max-width:1024px;margin:0 auto;width:100%;"><div style="position:relative;border-radius:24px;overflow:hidden;height:clamp(220px,34vw,320px);background:#3a3a3a;"><img src="/img/site/cart-banner.webp" alt="Корзина" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;" width="1600" height="1067" loading="lazy" decoding="async"><div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.62),rgba(0,0,0,.12));"></div><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,6vw,56px);"><p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fce8ee;opacity:.9;margin:0 0 12px;" data-i18n="cart_kicker">ваш заказ</p><h1 class="font-serif" style="font-size:clamp(30px,5.4vw,52px);font-style:italic;color:#fff;line-height:1.08;margin:0;" data-i18n="cart_title">Корзина</h1></div></div></section><section id="cartView" style="padding:28px 0 6px;"><div class="flw-wrap"><div class="cur" id="curBox" style="display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;"></div><div id="taraFlag" data-i18n="taraFlag" style="display:inline-block;background:#fff1f4;border:1.5px solid #e3a5b4;color:#a8566a;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;line-height:1.4;margin:0 0 16px;">🎁 К каждому букету в подарок — тара, гранулы и открытка с вашим текстом (по желанию)</div><div id="list"></div><div id="sumBox"></div><div id="cakeWarn" style="display:none;background:#fff4f4;border:1px solid #f3cccc;color:#9b2c2c;border-radius:14px;padding:12px 15px;font-size:15px;margin-top:12px;" data-i18n="cakeWarn">🎂 Торт можно заказать только вместе с букетом, шарами или набором. Добавьте к заказу что-то ещё.</div><div id="cakeInfo" style="display:none;background:#fdf6ec;border:1.5px solid #ecd3a8;color:#5f4514;border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.45;margin:4px 0 14px;"></div><div id="giftBox"></div><div id="setBox"></div><div id="addonBox"></div></div></section><!--HCMC-KEEP-->
+<!--HCMC-ORDER-->
+<style>#coform,#resume{display:none!important}#hcOrder{max-width:1024px;margin:14px auto 0;padding:0 16px}
+#hcOrder .hcbox{background:linear-gradient(180deg,#fdf3f5 0%,#fff 70%);border:1px solid #f0d0d8;border-radius:20px;padding:20px 18px;text-align:center}
+#hcOrder h2{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:700;color:#1a1a1a;margin:0 0 8px}
+#hcOrder p{color:#57534e;font-size:14px;line-height:1.5;margin:0 auto 14px;max-width:560px}
+#hcOrder .hcb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:8px auto 0;padding:13px 16px;border-radius:14px;font:600 15px system-ui,-apple-system,sans-serif;text-decoration:none;cursor:pointer;border:0}
+#hcOrder .wa{background:#25d366;color:#fff}#hcOrder .tg{background:#2aa1da;color:#fff}#hcOrder .ig{background:#fff;color:#a94f63;border:1.5px solid #e3c4cd}
+#hcOrder .hcnote{font-size:12px;color:#8a807b;margin-top:10px}</style>
+<div id="hcOrder"><div class="hcbox"><h2 id="hcH"></h2><p id="hcP"></p>
+<a class="hcb wa" id="hcWa" href="https://wa.me/37443529162" target="_blank" rel="noopener noreferrer"></a>
+<a class="hcb tg" id="hcTg" href="https://t.me/babaskin_o" target="_blank" rel="noopener noreferrer"></a>
+<a class="hcb ig" id="hcIg" href="https://instagram.com/flowers_vietnam_inst" target="_blank" rel="noopener noreferrer"></a>
+<div class="hcnote" id="hcNote"></div></div></div>
+<script>
+(function(){
+  var T={"ru": {"h": "Как оформить заказ в Хошимине", "p": "Онлайн-заказ в Хошимине временно недоступен. Напишите, пожалуйста, оператору — состав заказа уже подставлен в сообщение, останется только отправить.", "wa": "Отправить заказ в WhatsApp", "tg": "Отправить заказ в Telegram", "ig": "Написать в Instagram", "copied": "Текст заказа скопирован — если он не подставился, вставьте его в чат", "msg_hi": "Здравствуйте! Хочу оформить заказ.", "msg_city": "Город: Хошимин", "msg_items": "Заказ:", "msg_del": "Доставка по Хошимину", "msg_total": "Итого", "msg_end": "Адрес, дату и время доставки напишу в чате.", "del_label": "Хошимин"}, "en": {"h": "How to order in Ho Chi Minh City", "p": "Online ordering in Ho Chi Minh City is temporarily unavailable. Please message our operator — your order is already filled into the message, just send it.", "wa": "Send order via WhatsApp", "tg": "Send order via Telegram", "ig": "Message us on Instagram", "copied": "Order text copied — if it was not filled in, paste it into the chat", "msg_hi": "Hello! I would like to place an order.", "msg_city": "City: Ho Chi Minh City", "msg_items": "Order:", "msg_del": "Delivery in Ho Chi Minh City", "msg_total": "Total", "msg_end": "I will send the address, date and time in the chat.", "del_label": "Ho Chi Minh City"}, "ko": {"h": "호치민 주문 방법", "p": "호치민 온라인 주문은 일시적으로 이용할 수 없습니다. 상담원에게 메시지를 보내 주세요 — 주문 내용이 메시지에 미리 입력되어 있습니다.", "wa": "카카오톡으로 주문 보내기", "tg": "카카오톡 채널로 문의", "ig": "인스타그램 메시지", "copied": "주문 내용이 복사되었습니다 — 채팅창에 붙여 넣어 주세요", "msg_hi": "안녕하세요! 주문하고 싶습니다.", "msg_city": "도시: 호치민", "msg_items": "주문:", "msg_del": "호치민 배달", "msg_total": "합계", "msg_end": "주소, 날짜, 시간은 채팅으로 알려 드릴게요.", "del_label": "호치민"}};
+  var DEL=150000;
+  try{Object.defineProperty(window,'__delFee',{get:function(){return DEL;},set:function(){},configurable:false});}catch(e){window.__delFee=DEL;}
+  try{Object.defineProperty(window,'__outside',{get:function(){return false;},set:function(){},configurable:false});}catch(e){}
+  function L(){var l=window.FLW_LANG||'ru';return T[l]?l:'ru';}
+  try{Object.defineProperty(window,'__delLabel',{get:function(){return T[L()].del_label;},set:function(){},configurable:false});}catch(e){}
+  function fmt(v){return Math.round(v).toLocaleString('ru-RU').replace(/,/g,' ').replace(/\u00a0/g,' ')+' ₫';}
+  function msg(){
+    var t=T[L()], items=(window.Cart?Cart.items():[]), lines=[t.msg_hi,t.msg_city,'',t.msg_items];
+    var sum=0;
+    items.forEach(function(it,i){ var s=it.price*it.qty; sum+=s; lines.push((i+1)+'. '+it.name+' × '+it.qty+' — '+fmt(s)); });
+    try{ if(window.FLW_GIFTS){ var g=FLW_GIFTS.orderText(items); if(g) lines.push(g); } }catch(e){}
+    lines.push(t.msg_del+': '+fmt(DEL));
+    lines.push(t.msg_total+': '+fmt(sum+DEL));
+    lines.push(''); lines.push(t.msg_end);
+    return lines.join('\n');
+  }
+  function paint(){
+    var t=T[L()], ko=(L()==='ko');
+    document.getElementById('hcH').textContent=t.h; document.getElementById('hcP').textContent=t.p;
+    var wa=document.getElementById('hcWa'), tg=document.getElementById('hcTg'), ig=document.getElementById('hcIg');
+    wa.textContent='💬 '+t.wa; tg.textContent='✈️ '+t.tg; ig.textContent='📷 '+t.ig;
+    var has=window.Cart&&Cart.items().length>0;
+    document.getElementById('hcOrder').style.display=has?'':'none';
+    var m=encodeURIComponent(msg());
+    if(ko){ wa.href='https://open.kakao.com/o/seD8jkIi'; tg.href='https://pf.kakao.com/_zbwKX'; ig.href='https://instagram.com/nhatrang.kkot'; }
+    else { wa.href='https://wa.me/37443529162?text='+m; tg.href='https://t.me/babaskin_o?text='+m; }
+  }
+  function copy(){ var t=msg(); try{ navigator.clipboard.writeText(t); }catch(e){} var n=document.getElementById('hcNote'); if(n){ n.textContent=T[L()].copied; } }
+  ['hcWa','hcTg','hcIg'].forEach(function(id){ var a=document.getElementById(id); a.addEventListener('click',function(){ paint(); copy(); }); });
+  document.addEventListener('cart:change',function(){ setTimeout(paint,0); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){paint();}); else paint();
+  setTimeout(paint,600);
+})();
+</script>
+<!--/HCMC-ORDER-->
+<!--/HCMC-KEEP--><div class="wrap" id="coform" style="max-width:640px;margin:0 auto;">
+
+  <div id="resume" class="banner hidden">
+    <span><span data-i18n="resume_pre">У вас есть незавершённый заказ </span><span class="oid" id="resumeId"></span><span data-i18n="resume_post">. Догрузить чек оплаты?</span></span>
+    <button id="resumeBtn" data-i18n="resume_btn">Продолжить</button>
+  </div>
+
+  <!-- ШАГ 1 -->
+  <section id="step1">
+    <div class="stepbar"><span class="st on" data-i18n="step_data">1 · Данные</span><span class="stsep">→</span><span class="st" data-i18n="step_pay">2 · Оплата</span></div>
+    <h1 class="serif" data-i18n="co_title">Оформление заказа</h1>
+    <p class="sub" data-i18n="co_sub">Заполните данные — мы подтвердим заказ в чате.</p>
+
+    <div class="note" data-i18n="note">🕒 Подтверждаем заказы ежедневно с 07:00 до 21:00, обычно в течение 10 минут. Заказы, сделанные ночью, подтверждаем утром.</div>
+    <div class="note hidden" id="specialScheduleNotice" data-i18n="special_schedule">🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.</div>
+
+    <div class="helpbox">
+      <span data-i18n="help">💬 Есть вопросы или нужна помощь с выбором и оформлением? Напишите нам лично — ответим быстро:</span>
+      <div style="display:flex;gap:16px;margin-top:9px;align-items:center">
+        <a href="https://wa.me/37443529162" target="_blank" class="hcontact" aria-label="WhatsApp" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="https://t.me/babaskin_o" target="_blank" class="hcontact" aria-label="Telegram" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+        <a href="https://instagram.com/flowers_vietnam_inst" target="_blank" class="hcontact" aria-label="Instagram" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+      </div>
+    </div>
+
+    <form id="orderForm" autocomplete="on">
+      <input type="text" name="website" id="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">
+      <div class="card">
+        <div class="field">
+          <label class="req" for="items" data-i18n="lbl_items">Что заказываете</label>
+          <textarea id="items" name="items" data-i18n-ph="ph_items" placeholder="Например: 51 красная роза · 101 роза в корзине · набор шаров" required></textarea>
+          <div class="hint" data-i18n="hint_items">Название букета/набора с сайта. Не уверены — напишите как есть, уточним при подтверждении.</div>
+        </div>
+        <div class="field">
+          <label class="req" for="amount" data-i18n="lbl_amount">Сумма заказа</label>
+          <input id="amount" name="amount" data-i18n-ph="ph_amount" placeholder="Например: 500 000 ₫" required>
+          <div class="hint" data-i18n="hint_amount">Цена указана на карточке товара. Скоро появится корзина — пока впишите вручную.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label class="req" data-i18n="lbl_recip_who">Получатель</label>
+          <div class="chan">
+            <label><input type="radio" name="recip_who" value="self" checked><span data-i18n="opt_recip_self">Я (получаю сам)</span></label>
+            <label><input type="radio" name="recip_who" value="other"><span data-i18n="opt_recip_other">Другой человек</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req" for="rcpt" data-i18n="lbl_rcpt">Имя получателя</label>
+          <input id="rcpt" name="rcpt" data-i18n-ph="ph_rcpt" placeholder="Кому вручить букет" required>
+        </div>
+        <div class="field" id="recipContactBlock" style="display:none">
+          <label class="req" data-i18n="lbl_recip_chan">Как связаться с получателем</label>
+          <div class="chan">
+            <label><input type="radio" name="recip_chan" value="WhatsApp" checked>WhatsApp</label>
+            <label><input type="radio" name="recip_chan" value="Telegram">Telegram</label>
+            <label><input type="radio" name="recip_chan" value="Instagram">Instagram</label>
+          </div>
+          <input id="recipContact" name="recip_contact" data-i18n-ph="ph_recip_contact" placeholder="+7… / @username получателя" style="margin-top:8px">
+        </div>
+        <!-- 1) КАРТА — главный способ -->
+        <div class="field">
+          <label class="req" data-i18n="lbl_addr">Адрес доставки — поставьте точку на карте</label>
+          <div class="hint" style="margin-bottom:8px" data-i18n="map_lead">В идеале — поставьте точку прямо на карте: нажмите нужное место или перетащите булавку. Так курьер приедет точно.</div>
+          <div id="map"></div>
+          <div class="maprow" id="maprow">
+            <button type="button" class="btn ghost small" id="geoBtn" data-i18n="geoBtn">📍 Моё местоположение</button>
+            <span class="hint" style="margin:0" data-i18n="maprowHint">Нажмите на карту или перетащите булавку на нужное место.</span>
+          </div>
+          <div id="foundAddr" class="found hidden"></div>
+        </div>
+        <!-- 2) ПОИСК ПО НАЗВАНИЮ -->
+        <div class="field">
+          <label for="addrSearch" data-i18n="lbl_addr_search">Или найдите по названию (если не хотите ставить точку)</label>
+          <div class="searchbox">
+            <input id="addrSearch" autocomplete="off" data-i18n-ph="ph_addrSearch" placeholder="Отель, улица или место — например: Vesna Hotel">
+            <div id="results" class="results hidden"></div>
+          </div>
+          <div class="hint" data-i18n="hint_addr">Начните вводить название — выберите из списка. Не нашли? Вставьте ссылку на Google Карту ниже. ✈️ В аэропорт и южнее аэропорта не возим.</div>
+        </div>
+        <!-- 3) ССЫЛКА GOOGLE -->
+        <div class="field">
+          <label for="gmapLink" data-i18n="lbl_gmap">…или вставьте ссылку на Google Карту</label>
+          <div style="display:flex;gap:8px">
+            <input id="gmapLink" autocomplete="off" data-i18n-ph="ph_gmap" placeholder="Скопируйте из приложения Google Карты и вставьте сюда" style="flex:1">
+            <button type="button" class="btn ghost small" id="gmapBtn" style="white-space:nowrap" data-i18n="gmapBtn">Найти</button>
+          </div>
+          <div class="hint" data-i18n-html="hint_gmap">Если точное место не находится в поиске — откройте Google Карты, <b>зажмите палец</b> на нужной точке (появится красная булавка «Отмеченное место»), нажмите <b>«Поделиться»</b> и скопируйте ссылку сюда. В такой ссылке точные координаты — мы определим место точно.</div>
+          <div class="err" id="gmapErr" style="text-align:left"></div>
+        </div>
+        <!-- 4) ОТЕЛЬ / ДОМ + НАЗВАНИЕ -->
+        <div class="field">
+          <label class="req" data-i18n="lbl_place_type">Это отель или частный дом?</label>
+          <div class="chan">
+            <label><input type="radio" name="place_type" value="hotel"><span data-i18n="opt_hotel">Отель</span></label>
+            <label><input type="radio" name="place_type" value="house"><span data-i18n="opt_house">Частный дом</span></label>
+          </div>
+        </div>
+        <div class="field" id="hotelNameBlock" style="display:none">
+          <label class="req" for="hotelName" data-i18n="lbl_hotel_name">Название отеля</label>
+          <input id="hotelName" name="hotel_name" data-i18n-ph="ph_hotel_name" placeholder="Впишите название отеля">
+        </div>
+        <div class="field">
+          <label class="req" for="addrText" data-i18n="lbl_addrText">Детали для курьера</label>
+          <input id="addrText" name="addrText" data-i18n-ph="ph_addrText" placeholder="Этаж, номер квартиры/комнаты, ресепшн" required>
+        </div>
+        <div class="field">
+          <label class="req" for="deliveryDate" data-i18n="lbl_date">Дата доставки</label>
+          <input type="date" id="deliveryDate" name="deliveryDate" required>
+          <div class="note hidden" id="dateScheduleNotice" style="margin-top:10px;margin-bottom:0"></div>
+        </div>
+        <div class="field">
+          <label class="req" for="deliveryTime" data-i18n="lbl_time">Время доставки</label>
+          <select id="deliveryTime" name="deliveryTime" required></select>
+          <div class="hint" id="timeHint"></div>
+        </div>
+        <div class="field">
+          <label for="comment" data-i18n="lbl_comment">Комментарий (по желанию)</label>
+          <input id="comment" name="comment" data-i18n-ph="ph_comment" placeholder="Открытка, пожелания, сюрприз…">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label class="req" data-i18n="lbl_chan">Куда вам написать подтверждение?</label>
+          <div class="chan">
+            <label><input type="radio" name="chan" value="WhatsApp" checked>WhatsApp</label>
+            <label><input type="radio" name="chan" value="Telegram">Telegram</label>
+            <label><input type="radio" name="chan" value="Instagram">Instagram</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req" for="contact" data-i18n="lbl_contact">Ваш номер / ник для связи</label>
+          <input id="contact" name="contact" data-i18n-ph="ph_contact" placeholder="+7… / @username" required>
+        </div>
+        <div class="field">
+          <label class="req" for="email" data-i18n="lbl_email">Ваша почта</label>
+          <input id="email" name="email" type="email" placeholder="you@mail.com" required>
+          <div class="hint" data-i18n="hint_email">На почту придёт подтверждение заказа, статус оплаты и вся отчётность. Подтверждать будем и в мессенджере, но почта нужна для фиксации — укажите, пожалуйста.</div>
+        </div>
+      </div>
+
+      <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"
+             style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+
+      <button type="submit" class="btn" id="submitBtn" data-i18n="submitBtn">Оформить заказ → перейти к оплате</button>
+      <div class="note hidden" id="closedPlaque" style="margin-top:12px;margin-bottom:0;text-align:center"></div>
+      <div class="err" id="err1"></div>
+    </form>
+  </section>
+
+  <!-- ШАГ 2 -->
+  <section id="step2" class="hidden">
+    <div class="stepbar"><span class="st done" onclick="goBackToData()" style="cursor:pointer" data-i18n="step_data_done">1 · Данные ✎</span><span class="stsep">→</span><span class="st on" data-i18n="step_pay">2 · Оплата</span></div>
+    <button type="button" onclick="goBackToData()" class="backbtn" data-i18n="backbtn">← Вернуться и изменить данные</button>
+    <h1 class="serif"><span data-i18n="pay_title">Оплата заказа</span> <span class="oid" id="orderIdShow"></span></h1>
+    <p class="sub" data-i18n="pay_sub">Заявка принята. Выберите способ оплаты, оплатите и загрузите скрин чека.</p>
+
+    <div class="card">
+      <label data-i18n="lbl_payMethod">Способ оплаты</label>
+      <div class="pays">
+        <div class="pay" data-m="cash"><span class="em">💵</span><span data-i18n="pay_opt_cash">Наличными при получении</span></div>
+        <div class="pay" data-m="rub"><span class="em">🇷🇺</span><span data-i18n="pay_opt_rub">Рубли (СБП)</span></div>
+        <div class="pay" data-m="vnd"><span class="em">🇻🇳</span><span data-i18n="pay_opt_vnd">Донги (VND)</span></div>
+        <div class="pay" data-m="usdt"><span class="em">💠</span><span data-i18n="pay_opt_usdt">USDT TRC-20</span></div>
+        <div class="pay" data-m="cis" style="grid-column:1/-1"><span class="em">🌍</span><span data-i18n="pay_opt_cis">Карта банка СНГ</span></div>
+      </div>
+      <div id="payDetails" class="details"></div>
+    </div>
+
+    <div class="card" id="receiptCard" style="display:none">
+      <label class="req" data-i18n="lbl_receipt">Скрин оплаты (чек)</label>
+      <div class="filewrap" id="fileWrap" data-i18n="fileWrap">📎 Нажмите, чтобы прикрепить скрин чека</div>
+      <input type="file" id="receipt" accept="image/*" class="hidden">
+      <img id="preview" class="prev" alt="чек">
+      <button class="btn" id="sendReceipt" style="margin-top:14px" data-i18n="sendReceipt" disabled>Я оплатил — отправить чек</button>
+      <div class="err" id="err2"></div>
+    </div>
+
+    <div class="card" id="cashCard" style="display:none">
+      <div class="warnbox" style="font-size:14px;line-height:1.55" data-i18n-html="cashWarn">
+        ⚠️ <b>Оплата наличными при получении.</b><br>
+        Получатель — это вы (или тот, кто подтвердит заказ). Заказ будет собран и доставлен <b>только после того, как менеджер свяжется с вами</b> по указанным контактам и вы <b>лично подтвердите заказ</b>. Если вы не ответите и не подтвердите заказ менеджеру — заказ, к сожалению, <b>не собирается и не доставляется</b>.
+      </div>
+      <button class="btn" id="cashBtn" style="margin-top:14px" data-i18n="cashBtn">Подтвердить заказ (оплата наличными)</button>
+      <div class="err" id="errCash"></div>
+    </div>
+
+    <div class="card" id="cisCard" style="display:none">
+      <div class="warnbox" style="font-size:14px;line-height:1.55" data-i18n-html="cisWarn">
+        🌍 <b>Оплата с карты банка страны СНГ</b> (Казахстан, Кыргызстан).<br>
+        Доступна для заказов <b>от 1 000 000 ₫</b>. Оплата проходит <b>только через оператора</b>: подтвердите заказ — оператор напишет вам в указанный мессенджер (Telegram или WhatsApp), подтвердит заказ и пришлёт реквизиты. Оплатите и отправьте чек оператору в этот же чат.
+      </div>
+      <div class="err" id="cisMin" style="display:none" data-i18n="cisMin"></div>
+      <button class="btn" id="cisBtn" style="margin-top:14px" data-i18n="cisBtn">Подтвердить заказ (оплата с карты СНГ)</button>
+      <div class="err" id="errCis"></div>
+    </div>
+  </section>
+
+  <!-- ГОТОВО -->
+  <section id="stepDone" class="hidden">
+    <div class="card done">
+      <div class="big">🌸</div>
+      <h1 class="serif" style="margin:8px 0" data-i18n="done_title">Заявка принята!</h1>
+      <p class="sub" id="doneText"></p>
+      <a href="index.html" data-i18n-href="href_home" class="btn ghost" data-i18n="backHome">Вернуться на сайт</a>
+    </div>
+  </section>
+
+</div>
+
+
+<section id="catalog" data-mark="MARK-CATALOG" class="px-4 max-w-5xl mx-auto flex-grow" style="border-top:1px solid #f0e7ea;padding-top:24px;padding-bottom:64px;">
+        <a href="catalog-ru.html" class="block text-center mb-8 group">
+            <h2 class="reveal font-serif text-lg md:text-xl font-medium group-hover:text-[#c0687a] transition" style="color:#9a938f;">наш каталог</h2>
+            <span class="inline-block text-xs font-medium" style="color:#c0a3ac;margin-top:8px;">больше товаров →</span>
+        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r51" data-color="pink">
+                <div class="pcard-slider">
+                    <img src="/img/products/51-rozovaya-roza-v-upakovke/1.webp" alt="51 розовая роза в белой упаковке Хошимин доставка" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/2.webp" alt="51 розовая роза в белой упаковке Хошимин доставка" loading="lazy" class="pcard-slide" width="600" height="800" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/3.webp" alt="51 розовая роза в белой упаковке Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/4.webp" alt="51 розовая роза в белой упаковке Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/5.webp" alt="51 розовая роза в белой упаковке Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/6.webp" alt="51 розовая роза в белой упаковке Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/7.webp" alt="51 розовая роза в белой упаковке Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/51-rozovaya-roza-v-upakovke-ru.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">51 розовая роза в белой упаковке</h3>
+
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">нежный букет из 51 пионовидной розовой розы в белой упаковке — романтичный подарок, доставка по Хошимину</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $40 · 3 600 ₽</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="mixed" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/7-vetok-liliy/1.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide active" width="800" height="926" decoding="async"><img src="/img/products/7-vetok-liliy/2.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/3.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/4.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/5.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/6.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/7-vetok-liliy/7.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/7-vetok-liliy/8.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/7-vetok-liliy-ru.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">7 веток лилий</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">свежие белые лилии в белой упаковке — нежный и ароматный букет</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">600 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $24 · 2 200 ₽</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r51" data-color="white">
+                <div class="pcard-slider">
+                    <img src="/img/products/51-belaya-roza-s-evkaliptom/1.webp" alt="51 белая роза с эвкалиптом Хошимин" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/2.webp" alt="51 белая роза с эвкалиптом Хошимин" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/3.webp" alt="51 белая роза с эвкалиптом Хошимин" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/4.webp" alt="51 белая роза с эвкалиптом Хошимин" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/5.webp" alt="51 белая роза с эвкалиптом Хошимин" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/6.webp" alt="51 белая роза с эвкалиптом Хошимин" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/7.webp" alt="51 белая роза с эвкалиптом Хошимин" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/51-belaya-roza-s-evkaliptom-ru.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">51 белая роза с эвкалиптом</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">элегантный букет белых роз с веточками эвкалипта</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $40 · 3 600 ₽</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="balloons" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/nabor-sharov-s/1.webp" alt="Набор гелиевых шаров S Хошимин" loading="lazy" class="pcard-slide active" width="839" height="1200" decoding="async"><img src="/img/products/nabor-sharov-s/2.webp" alt="Набор гелиевых шаров S Хошимин" loading="lazy" class="pcard-slide" width="691" height="1200" decoding="async"><img src="/img/products/nabor-sharov-s/3.webp" alt="Набор гелиевых шаров S Хошимин" loading="lazy" class="pcard-slide" width="449" height="800" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/nabor-sharov-s-ru.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">набор шаров S</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">2 большие цифры, или 1 цифра + 3 шара, или 7 фольгированных шаров</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $40 · 3 600 ₽</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r101" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/101-roza-v-korzine/1.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/2.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/3.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/4.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/5.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/6.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/101-roza-v-korzine/7.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/101-roza-v-korzine/8.webp" alt="101 роза в корзине Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/101-roza-v-korzine-ru.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">101 роза в корзине</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">роскошный букет из розово-коралловых роз в корзине</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">2 500 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $100 · 9 000 ₽</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r101" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/151-fioletovaya-roza/1.webp" alt="151 фиолетовая роза Хошимин доставка" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/2.webp" alt="151 фиолетовая роза Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/3.webp" alt="151 фиолетовая роза Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/4.webp" alt="151 фиолетовая роза Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/5.webp" alt="151 фиолетовая роза Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/151-fioletovaya-roza/6.webp" alt="151 фиолетовая роза Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/151-fioletovaya-roza/7.webp" alt="151 фиолетовая роза Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/151-fioletovaya-roza-ru.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">151 фиолетовая роза</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">грандиозный букет из фиолетовых роз — максимальное впечатление</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">2 000 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $80 · 7 200 ₽</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
+                </a>
+            </div>
+        </div>
+        <div class="text-center mt-10">
+            <a href="catalog-ru.html" class="btn-rose inline-block font-medium py-3 px-8 rounded-xl text-sm">больше товаров →</a>
+        </div>
+    </section>
+</main>
+<footer class="sf"><style>.sf{background:#fce8ee;padding:52px 16px 28px;margin-top:auto;text-align:center}.sf-in{max-width:40rem;margin:0 auto;display:flex;flex-direction:column;align-items:center}.sf-brand{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.2;color:#1a1a1a}.sf-tag{margin-top:10px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#a8566a}.sf-orn{width:64px;height:1px;background:#d9a3b1;margin:22px auto}.sf-soc{display:flex;justify-content:center;gap:14px}.sf-ic{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #f0d0d8;display:flex;align-items:center;justify-content:center;font-size:20px;color:#a8566a;text-decoration:none;box-shadow:0 2px 8px rgba(192,104,122,.08);transition:transform .2s,box-shadow .2s}.sf-ic:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(192,104,122,.18)}.sf-hours{margin-top:22px;font-size:12px;letter-spacing:.03em;color:#a8566a}.sf-copy{max-width:64rem;margin:34px auto 0;padding-top:20px;border-top:1px solid #f0d0d8;font-size:11px;color:#b08090;text-align:center}</style>
+        <div class="sf-in">
+            <div class="sf-brand">Surprise Service Ho Chi Minh</div>
+            <div class="sf-tag">Качество · Ответственность · Пунктуальность</div>
+            <div class="sf-orn"></div>
+            <div class="sf-soc"><a class="sf-ic" href="https://wa.me/37443529162" target="_blank" aria-label="WhatsApp" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a class="sf-ic" href="https://t.me/babaskin_o" target="_blank" aria-label="Telegram" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="sf-ic" href="https://instagram.com/flowers_vietnam_inst" target="_blank" aria-label="Instagram" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+            <div class="sf-hours"><!--MARK-HOURS-->Работаем ежедневно · Хошимин 07:00–21:00</div>
+        </div>
+        <div class="sf-copy">&copy; 2026 Surprise Service Ho Chi Minh. все права защищены.</div>
+    </footer>
+<script src="/cart.js?v=20261217a"></script><script src="/js/gifts.js?v=20261214a"></script>
+<script>/*MARK-CARD-JS*/
+(function(){
+  document.querySelectorAll('.pcard-slider').forEach(function(sl){
+    var slides=sl.querySelectorAll('.pcard-slide');
+    var dots=sl.querySelectorAll('.pcard-dot');
+    if(slides.length<2)return;
+    var i=0;
+    function go(n){slides[i].classList.remove('active');if(dots[i])dots[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');if(dots[i])dots[i].classList.add('active');}
+    var pv=sl.querySelector('.pcard-prev'),nx=sl.querySelector('.pcard-next');
+    if(pv)pv.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(i-1);});
+    if(nx)nx.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(i+1);});
+    var x0=null;
+    sl.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    sl.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(dx<0?i+1:i-1);}x0=null;});
+  });
+  var bar=document.querySelector('.cat-filters');
+  if(bar){
+    var state={cat:'',color:''};
+    var colorGroup=bar.querySelector('.filt-group[data-filter="color"]');
+    var roseCats={r25:1,r51:1,r101:1};
+    function apply(){
+      document.querySelectorAll('.product-card').forEach(function(c){
+        var ok=(state.cat===''||c.getAttribute('data-cat')===state.cat)&&(state.color===''||c.getAttribute('data-color')===state.color);
+        c.style.display=ok?'':'none';
+      });
+    }
+    function resetColorButtons(){
+      if(!colorGroup)return;
+      colorGroup.querySelectorAll('.filt').forEach(function(x){x.classList.remove('active');});
+      var all=colorGroup.querySelector('.filt[data-val=""]');
+      if(all)all.classList.add('active');
+      state.color='';
+    }
+    bar.querySelectorAll('.filt').forEach(function(b){
+      b.addEventListener('click',function(){
+        var g=b.parentNode.getAttribute('data-filter');
+        state[g]=b.getAttribute('data-val');
+        b.parentNode.querySelectorAll('.filt').forEach(function(x){x.classList.remove('active');});
+        b.classList.add('active');
+        if(g==='cat'){
+          if(roseCats[state.cat]){ if(colorGroup)colorGroup.classList.remove('color-hidden'); }
+          else { if(colorGroup)colorGroup.classList.add('color-hidden'); resetColorButtons(); }
+        }
+        apply();
+      });
+    });
+  }
+})();
+</script>
+<script>
+  /* тенге (KZT) больше не поддерживаем — у старых посетителей чистим сохранённую валюту */
+  var CUR = localStorage.getItem("flw_cur") || "VND";
+  if(!window.FLW_CFG || window.FLW_CFG.order.indexOf(CUR)<0){ CUR="VND"; try{ localStorage.setItem("flw_cur","VND"); }catch(e){} }
+  function money(v){ return window.fmtMoney(v, CUR); }
+  function renderCur(){
+    var box=document.getElementById("curBox"); box.innerHTML="";
+    (window.FLW_LANG==='ko'?['KRW']:window.FLW_CFG.order).forEach(function(c){
+      var nm=(window.FLW_CFG.namesL&&window.FLW_CFG.namesL[window.FLW_LANG])?window.FLW_CFG.namesL[window.FLW_LANG]:window.FLW_CFG.names;
+      var b=document.createElement("button"); b.textContent=window.FLW_CFG.sym[c]+" "+nm[c];
+      if(c===CUR) b.className="on";
+      b.onclick=function(){ CUR=c; localStorage.setItem("flw_cur",c); render(); };
+      box.appendChild(b);
+    });
+  }
+  function ordersOpen(){
+    try{ var s=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); return s>='2026-07-27'; }catch(e){ return false; }
+  }
+  window.ordersOpen=ordersOpen;
+  /* ==== ДОП-ТОВАРЫ (апселл на этапе оформления) ==== */
+  var ADDONS=[
+    {id:"dop-plastikovaya-tara-dlya-cvetov", kind:"extra", price:100000,
+     img:"/img/products/dop-plastikovaya-tara-dlya-cvetov/1.webp",
+     name:{ru:"Пластиковая тара для цветов",en:"Plastic vase for flowers",ko:"꽃용 플라스틱 화병"},
+     why:{ru:"Букету сразу есть куда встать — стоит дольше и красиво смотрится дома.",
+          en:"Gives the bouquet a place to stand — lasts longer and looks great at home.",
+          ko:"부케를 바로 꽂아 둘 수 있어 더 오래 가고 집에서도 예뻐요."}},
+    {id:"dop-folgirovannyy-shar-zvezda-happy-birthday", kind:"balloon", sub:"hb", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-zvezda-happy-birthday/1.webp",
+     name:{ru:"Шар-звезда «Happy Birthday»",en:"Star balloon “Happy Birthday”",ko:"별 풍선 “Happy Birthday”"},
+     why:{ru:"Яркий гелиевый акцент на день рождения.",
+          en:"A bright helium accent for a birthday.",
+          ko:"생일에 화사한 헬륨 포인트."}},
+    {id:"dop-folgirovannyy-shar-krug-happy-birthday-belyy", kind:"balloon", sub:"hb", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-krug-happy-birthday-belyy/1.webp",
+     name:{ru:"Круглый шар «Happy Birthday», белый с конфетти",en:"Round balloon “Happy Birthday”, white with confetti",ko:"원형 풍선 “Happy Birthday”, 화이트 컨페티"}},
+    {id:"dop-folgirovannyy-shar-krug-happy-birthday-raduzhnyy", kind:"balloon", sub:"hb", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-krug-happy-birthday-raduzhnyy/1.webp",
+     name:{ru:"Круглый шар «Happy Birthday», радужный зигзаг",en:"Round balloon “Happy Birthday”, rainbow chevron",ko:"원형 풍선 “Happy Birthday”, 레인보우 지그재그"}},
+    {id:"dop-folgirovannyy-shar-serdce-i-love-you", kind:"balloon", sub:"love", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-serdce-i-love-you/1.webp",
+     name:{ru:"Шар-сердце «I Love You», чёрный",en:"Heart balloon “I Love You”, black",ko:"하트 풍선 “I Love You”, 블랙"}},
+    {id:"dop-folgirovannyy-shar-serdce-ayvori", kind:"balloon", sub:"heart", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-serdce-ayvori/1.webp",
+     name:{ru:"Шар-сердце, цвет айвори",en:"Heart balloon, ivory",ko:"하트 풍선, 아이보리"}},
+    {id:"dop-folgirovannyy-shar-serdce-serebristyy", kind:"balloon", sub:"heart", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-serdce-serebristyy/1.webp",
+     name:{ru:"Шар-сердце, серебристый",en:"Heart balloon, silver",ko:"하트 풍선, 실버"}},
+    {id:"dop-folgirovannyy-shar-zvezda-serebristaya", kind:"balloon", sub:"star", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-zvezda-serebristaya/1.webp",
+     name:{ru:"Шар-звезда, серебристый",en:"Star balloon, silver",ko:"별 풍선, 실버"}},
+    {id:"dop-folgirovannyy-shar-krug-happy-birthday-chernyy", kind:"balloon", sub:"hb", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-krug-happy-birthday-chernyy/1.webp",
+     name:{ru:"Круглый шар «Happy Birthday», чёрный с золотом",en:"Round balloon “Happy Birthday”, black and gold",ko:"원형 풍선 “Happy Birthday”, 블랙·골드"}},
+    {id:"dop-folgirovannyy-shar-serdce-bezhevyy", kind:"balloon", sub:"heart", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-serdce-bezhevyy/1.webp",
+     name:{ru:"Шар-сердце, бежевый",en:"Heart balloon, beige",ko:"하트 풍선, 베이지"}},
+    {id:"dop-folgirovannyy-shar-serdce-zolotoe", kind:"balloon", sub:"heart", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-serdce-zolotoe/1.webp",
+     name:{ru:"Шар-сердце, золотой",en:"Heart balloon, gold",ko:"하트 풍선, 골드"}},
+    {id:"dop-folgirovannyy-shar-serdce-krasnoe", kind:"balloon", sub:"heart", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-serdce-krasnoe/1.webp",
+     name:{ru:"Шар-сердце, красный",en:"Heart balloon, red",ko:"하트 풍선, 레드"}},
+    {id:"dop-folgirovannyy-shar-zvezda-zolotaya", kind:"balloon", sub:"star", price:150000,
+     img:"/img/products/dop-folgirovannyy-shar-zvezda-zolotaya/1.webp",
+     name:{ru:"Шар-звезда, золотой",en:"Star balloon, gold",ko:"별 풍선, 골드"}},
+    {id:"dop-iskusstvennye-lepestki-roz-krasnye", kind:"extra", price:100000,
+     img:"/img/products/dop-iskusstvennye-lepestki-roz-krasnye/1.webp",
+     name:{ru:"Искусственные лепестки роз, красные",en:"Artificial rose petals, red",ko:"인조 장미 꽃잎, 레드"}},
+    {id:"dop-iskusstvennye-lepestki-roz-rozovye", kind:"extra", price:100000,
+     img:"/img/products/dop-iskusstvennye-lepestki-roz-rozovye/1.webp",
+     name:{ru:"Искусственные лепестки роз, розовые",en:"Artificial rose petals, pink",ko:"인조 장미 꽃잎, 핑크"}},
+    {id:"dop-hlopushka-biryuzovaya", kind:"extra", price:100000,
+     img:"/img/products/dop-hlopushka-biryuzovaya/1.webp",
+     name:{ru:"Хлопушка бирюзовая",en:"Party popper, turquoise",ko:"파티 폭죽, 터콰이즈"}},
+    {id:"dop-hlopushka-chernaya", kind:"extra", price:100000,
+     img:"/img/products/dop-hlopushka-chernaya/1.webp",
+     name:{ru:"Хлопушка чёрная",en:"Party popper, black",ko:"파티 폭죽, 블랙"}},
+    {id:"dop-hlopushka-rozovaya", kind:"extra", price:100000,
+     img:"/img/products/dop-hlopushka-rozovaya/1.webp",
+     name:{ru:"Хлопушка розовая",en:"Party popper, pink",ko:"파티 폭죽, 핑크"}},
+    {id:"dop-prazdnichnye-svistki-5-sht", kind:"extra", price:100000,
+     img:"/img/products/dop-prazdnichnye-svistki-5-sht/1.webp",
+     name:{ru:"Свистки-язычки, 5 шт",en:"Party blowers, 5 pcs",ko:"파티 피리, 5개"}},
+    {id:"dop-bengalskie-ogni-happy-birthday-3-pachki", kind:"extra", price:100000,
+     img:"/img/products/dop-bengalskie-ogni-happy-birthday-3-pachki/1.webp",
+     name:{ru:"Бенгальские огни, 3 пачки по 5 шт",en:"Sparklers, 3 packs of 5",ko:"스파클러, 5개입 3팩"}},
+    {id:"dop-prazdnichnye-kolpachki-5-sht", kind:"extra", price:100000,
+     img:"/img/products/dop-prazdnichnye-kolpachki-5-sht/1.webp",
+     name:{ru:"Праздничные колпачки, 5 шт",en:"Party hats, 5 pcs",ko:"파티 고깔모자, 5개"}},
+    {id:"dop-nabor-posudy-happy-birthday-cherno-krasnyy", kind:"extra", price:100000,
+     img:"/img/products/dop-nabor-posudy-happy-birthday-cherno-krasnyy/1.webp",
+     name:{ru:"Посуда «Happy Birthday» чёрно-красная, 10+10",en:"“Happy Birthday” tableware, black-red, 10+10",ko:"“Happy Birthday” 식기, 블랙·레드, 10+10"}},
+    {id:"dop-nabor-posudy-happy-birthday-pastelnyy", kind:"extra", price:100000,
+     img:"/img/products/dop-nabor-posudy-happy-birthday-pastelnyy/1.webp",
+     name:{ru:"Посуда «Happy Birthday» пастельная, 10+10",en:"“Happy Birthday” tableware, pastel, 10+10",ko:"“Happy Birthday” 식기, 파스텔, 10+10"}},
+    {id:"dop-nabor-posudy-gonochnye-mashinki", kind:"extra", price:100000,
+     img:"/img/products/dop-nabor-posudy-gonochnye-mashinki/1.webp",
+     name:{ru:"Посуда с гоночными машинками, 10+10",en:"Race cars tableware, 10+10",ko:"레이싱카 식기, 10+10"}},
+    {id:"dop-nabor-posudy-supergeroi", kind:"extra", price:100000,
+     img:"/img/products/dop-nabor-posudy-supergeroi/1.webp",
+     name:{ru:"Посуда с супергероями, 10+10",en:"Superheroes tableware, 10+10",ko:"슈퍼히어로 식기, 10+10"}},
+    {id:"dop-nabor-posudy-happy-dino-birthday", kind:"extra", price:100000,
+     img:"/img/products/dop-nabor-posudy-happy-dino-birthday/1.webp",
+     name:{ru:"Посуда «Happy Dino Birthday», 10+10",en:"“Happy Dino Birthday” tableware, 10+10",ko:"“Happy Dino Birthday” 식기, 10+10"}},
+  ];
+  function addonLang(){ return (window.FLW_LANG==='en'||window.FLW_LANG==='ko')?window.FLW_LANG:'ru'; }
+
+  /* 🎁 25.10.2026: подарочные наборы в наличии — показываем только те, которых ещё нет в корзине */
+  var SETS=[
+    {id:"podarochnyy-nabor-zhenskiy",name:{ru:"Женский подарочный набор",en:"Women's gift set",ko:"여성 선물 세트"}},
+    {id:"podarochnyy-nabor-muzhskoy",name:{ru:"Мужской подарочный набор",en:"Men's gift set",ko:"남성 선물 세트"}},
+    {id:"podarochnyy-nabor-krasota-vietnama",name:{ru:"Набор «Красота из Вьетнама»",en:"'Beauty of Vietnam' gift set",ko:"'베트남의 아름다움' 선물 세트"}},
+    {id:"podarochnyy-nabor-krasota-vietnama-bolshoy",name:{ru:"Набор «Красота из Вьетнама» (большой)",en:"'Beauty of Vietnam' gift set (large)",ko:"'베트남의 아름다움' 선물 세트 (라지)"}},
+    {id:"podarochnyy-nabor-kofeynyy-vkus-vietnama-bolshoy",name:{ru:"Набор «Кофейный вкус Вьетнама» (большой)",en:"'Coffee taste of Vietnam' gift set (large)",ko:"'베트남 커피의 맛' 선물 세트 (라지)"}}
+  ].map(function(x){x.price=1000000;x.img='/img/products/'+x.id+'/1.webp';return x;});
+  function renderSets(items){
+    var box=document.getElementById('setBox'); if(!box) return;
+    var L=addonLang();
+    var inCart={}; items.forEach(function(x){inCart[x.id]=1;});
+    var list=SETS.filter(function(x){return !inCart[x.id];});
+    /* 17.11.2026: если подарочный набор уже в корзине — блок не показываем */
+    if(items.some(function(x){return /(^|\s)nabory(\s|$)/.test(x.cat||'');})) list=[];
+    if(!list.length){ box.innerHTML=''; return; }
+    var head={ru:'🎁 Хотите сделать подарок?',en:'🎁 Want to add a gift?',ko:'🎁 선물을 추가하시겠어요?'}[L];
+    var sub={ru:'Добавьте к заказу один из наших подарочных наборов — все в наличии',en:'Add one of our gift sets to your order — all in stock',ko:'주문에 선물 세트를 추가해 보세요 — 모두 재고 있음'}[L];
+    var addw={ru:'＋ Добавить',en:'＋ Add',ko:'＋ 추가'}[L];
+    var swipe={ru:'← листайте →',en:'← swipe →',ko:'← 스와이프 →'}[L];
+    box.innerHTML='<div style="margin:18px 0 6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><div style="font-weight:700;font-size:16px;color:#1a1a1a">'+head+'</div>'+(list.length>2?'<div style="color:#78716c;font-size:12px">'+swipe+'</div>':'')+'</div>'+
+      '<div style="color:#78716c;font-size:13px;margin:4px 0 10px">'+sub+'</div>'+
+      '<div style="display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 10px">'+
+      list.map(function(a){ var bu='catalog/'+a.id+'-'+L+'.html';
+        return '<div style="flex:0 0 auto;width:160px;scroll-snap-align:start;background:#fff;border:1px solid #f0e0e5;border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:6px">'+
+          '<a href="/'+bu+'" style="line-height:0;display:block"><img src="/'+a.img+'" alt="'+a.name[L]+'" loading="lazy" decoding="async" style="width:100%;height:130px;border-radius:10px;object-fit:cover" width="142" height="130"></a>'+
+          '<a href="/'+bu+'" style="text-decoration:none;color:#1a1a1a;font-weight:600;font-size:13px;line-height:1.2;display:block;min-height:31px">'+a.name[L]+'</a>'+
+          '<div style="color:#1a1a1a;font-weight:700;font-size:13px">'+money(a.price)+'</div>'+
+          '<button type="button" class="set-add" data-s="'+a.id+'" style="border:none;background:#c0687a;color:#fff;font-weight:700;font-size:12px;padding:9px 10px;border-radius:10px;cursor:pointer;width:100%">'+addw+'</button></div>';
+      }).join('')+'</div></div>';
+    box.querySelectorAll('.set-add').forEach(function(b){ b.onclick=function(){ var a=SETS.filter(function(x){return x.id===b.dataset.s;})[0];
+      Cart.add({id:a.id,name:a.name[L],price:a.price,img:a.img,cat:'nabory'}); render(); }; });
+  }
+  function renderAddons(items){
+    var box=document.getElementById('addonBox'); if(!box) return;
+    var L=addonLang();
+    var hasMain=items.some(function(x){return x.cat!=='addon';});
+    if(!hasMain){ box.innerHTML=''; return; }
+    var head={ru:'✨ Добавьте к заказу',en:'✨ Add to your order',ko:'✨ 주문에 추가하기'}[L];
+    var subt={ru:'Небольшие приятные дополнения к букету',en:'Small nice extras for your bouquet',ko:'부케에 어울리는 작은 추가 구성'}[L];
+    var addw={ru:'＋ Добавить',en:'＋ Add',ko:'＋ 추가'}[L];
+    var inc={ru:'в заказе',en:'in order',ko:'담김'}[L];
+    var balH={ru:'Фольгированные гелиевые шары — летают 7–10 дней',en:'Foil helium balloons — float 7–10 days',ko:'호일 헬륨 풍선 — 7~10일'}[L];
+    var swipe={ru:'← листайте или жмите стрелки →',en:'← swipe or use arrows →',ko:'← 스와이프 또는 화살표 →'}[L];
+    function qtyOf(id){ return (items.filter(function(x){return x.id===id;})[0]||{}).qty||0; }
+    function cardsOf(list){ return list.map(function(a){
+      var bq=qtyOf(a.id), bu='catalog/'+a.id+'-'+L+'.html';
+      return '<div style="flex:0 0 auto;width:150px;scroll-snap-align:start;background:#fff;border:1px solid #f0e0e5;border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:6px">'+
+        '<a href="/'+bu+'" style="line-height:0;display:block"><img src="/'+a.img+'" alt="'+a.name[L]+'" loading="lazy" decoding="async" style="width:100%;height:120px;border-radius:10px;object-fit:cover" width="132" height="120"></a>'+
+        '<a href="/'+bu+'" style="text-decoration:none;color:#1a1a1a;font-weight:600;font-size:13px;line-height:1.2;display:block;min-height:31px">'+a.name[L]+'</a>'+
+        '<div style="color:#1a1a1a;font-weight:700;font-size:13px">'+money(a.price)+(bq?' · <span style="color:#a94f63">'+inc+' ('+bq+')</span>':'')+'</div>'+
+        '<button type="button" class="addon-add" data-a="'+a.id+'" style="border:none;background:#c0687a;color:#fff;font-weight:700;font-size:12px;padding:9px 10px;border-radius:10px;cursor:pointer;width:100%">'+addw+'</button>'+
+      '</div>';
+    }).join(''); }
+    var arrowBtn=function(dir,sym){ return '<button type="button" class="balloon-arrow balloon-'+dir+'" aria-label="'+dir+'" style="position:absolute;top:72px;'+(dir==="prev"?"left:-6px":"right:-6px")+';transform:translateY(-50%);width:38px;height:38px;border-radius:999px;border:1px solid #f0e0e5;background:rgba(255,255,255,.97);box-shadow:0 2px 10px rgba(0,0,0,.22);color:#a8566a;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;padding:0">'+sym+'</button>'; };
+    function rowHtml(title,list){ if(!list.length) return '';
+      return '<div class="addon-group"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 8px">'+
+          '<div style="font-weight:700;font-size:15px;color:#1a1a1a">'+title+' · '+money(list[0].price)+'</div>'+
+          (list.length>1?'<div style="color:#78716c;font-size:12px">'+swipe+'</div>':'')+
+        '</div>'+
+        '<div style="position:relative">'+
+          '<div class="balloon-row" style="display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 10px">'+cardsOf(list)+'</div>'+
+          (list.length>1?(arrowBtn('prev','‹')+arrowBtn('next','›')):'')+
+        '</div></div>'; }
+    /* 17.11.2026 логика (обновлено 14.12): доп. шары не показываем, если в заказе уже есть шары (набор/оформление);
+       тару — если она идёт в подарок; игрушки — если игрушка в подарке или уже в корзине */
+    var gst=window.FLW_GIFTS?FLW_GIFTS.state(items):{tier:''};
+    var hasBalSet=items.some(function(x){return /(^|\s)(balloons|prazdnik)(\s|$)/.test(x.cat||'');});
+    var showBal=!hasBalSet;   /* 14.12.2026: шар больше не дарим */
+    var showTara=!gst.bouquet; /* тара идёт в подарок к каждому букету */
+    var toyIds=window.FLW_GIFTS?FLW_GIFTS.TOYS.map(function(t){return t.id;}):[];
+    var showToys=gst.tier!=='D'&&!items.some(function(x){return toyIds.indexOf(x.id)>-1;});
+    var balloons=showBal?ADDONS.filter(function(a){return a.kind==='balloon';}):[];
+    var extras=ADDONS.filter(function(a){return a.kind==='extra'&&(showTara||a.id!=='dop-plastikovaya-tara-dlya-cvetov');});
+    var extH={ru:'🎁 Доп. товары',en:'🎁 Extras',ko:'🎁 추가 상품'}[L];
+    /* шары — по разделам: С днём рождения / Сердца / Звёзды / I love you */
+    var BSUB=[['hb',{ru:'🎂 С днём рождения',en:'🎂 Happy Birthday',ko:'🎂 생일 축하'}],['heart',{ru:'❤️ Сердца',en:'❤️ Hearts',ko:'❤️ 하트'}],['star',{ru:'⭐ Звёзды',en:'⭐ Stars',ko:'⭐ 별'}],['love',{ru:'💌 I love you',en:'💌 I love you',ko:'💌 I love you'}]];
+    function subRow(title,list){ if(!list.length) return '';
+      return '<div class="addon-group"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 0 6px">'+
+          '<div style="font-weight:600;font-size:14px;color:#a8566a">'+title+'</div>'+
+          (list.length>1?'<div style="color:#78716c;font-size:12px">'+swipe+'</div>':'')+
+        '</div>'+
+        '<div style="position:relative">'+
+          '<div class="balloon-row" style="display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 10px">'+cardsOf(list)+'</div>'+
+          (list.length>1?(arrowBtn('prev','‹')+arrowBtn('next','›')):'')+
+        '</div></div>'; }
+    var balHtml=balloons.length?('<div style="font-weight:700;font-size:15px;color:#1a1a1a;margin:16px 0 2px">🎈 '+balH+' · '+money(balloons[0].price)+'</div>'+
+      BSUB.map(function(g){ return subRow(g[1][L],balloons.filter(function(a){return (a.sub||'hb')===g[0];})); }).join('')):'';
+    var moreW={ru:'🎉 Ещё к празднику',en:'🎉 More for the party',ko:'🎉 파티 용품 더 보기'}[L];
+    var openX=!!window.__extOpen;
+    var extHtml=extras.length?('<div style="margin-top:14px"><button type="button" id="extTgl" style="width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid #f0e0e5;background:#fff;border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px;color:#1a1a1a;cursor:pointer">'+moreW+' · '+money(extras[0].price)+'<span id="extArr">'+(openX?'▴':'▾')+'</span></button><div id="extBody" style="display:'+(openX?'block':'none')+'">'+rowHtml(extH,extras)+'</div></div>'):'';
+    if(!balHtml&&!extHtml&&!showToys){ box.innerHTML=''; return; }
+    box.innerHTML='<div style="margin:18px 0 4px">'+
+      '<div style="font-weight:700;font-size:16px;color:#1a1a1a">'+head+'</div>'+
+      '<div style="color:#78716c;font-size:13px;margin:2px 0 10px">'+subt+'</div>'+
+      balHtml+(showToys?'<div id="toyBox"></div>':'')+extHtml+'</div>';
+    var et=document.getElementById('extTgl'); if(et) et.onclick=function(){ window.__extOpen=!window.__extOpen; var eb=document.getElementById('extBody'); eb.style.display=window.__extOpen?'block':'none'; document.getElementById('extArr').textContent=window.__extOpen?'▴':'▾'; var bp=eb.querySelector('.balloon-row'); if(bp) bp.dispatchEvent(new Event('scroll')); };
+    if(window.FLW_GIFTS&&showToys) FLW_GIFTS.toysRow(document.getElementById('toyBox'),items,L,function(o,l){ Cart.add({id:o.id,name:o.name[l],price:o.price,img:o.img,cat:'addon'}); render(); });
+    box.querySelectorAll('.addon-add').forEach(function(btn){
+      btn.onclick=function(){ var a=ADDONS.filter(function(x){return x.id===btn.dataset.a;})[0];
+        Cart.add({id:a.id,name:a.name[L],price:a.price,img:a.img,cat:'addon'}); render(); };
+    });
+    box.querySelectorAll('.addon-group').forEach(function(g){
+      var brow=g.querySelector('.balloon-row'); if(!brow) return;
+      var bstep=function(){ return Math.max(170, Math.round(brow.clientWidth*0.8)); };
+      var bp=g.querySelector('.balloon-prev'), bn=g.querySelector('.balloon-next');
+      var bupd=function(){ var mx=brow.scrollWidth-brow.clientWidth-1; if(bp) bp.style.opacity=brow.scrollLeft<=2?'.35':'1'; if(bn) bn.style.opacity=brow.scrollLeft>=mx?'.35':'1'; };
+      if(bp) bp.onclick=function(){ brow.scrollBy({left:-bstep(),behavior:'smooth'}); };
+      if(bn) bn.onclick=function(){ brow.scrollBy({left:bstep(),behavior:'smooth'}); };
+      brow.addEventListener('scroll',bupd); setTimeout(bupd,60);
+    });
+  }
+  function render(){
+    renderCur();
+    var items=Cart.items(), list=document.getElementById("list"), sum=document.getElementById("sumBox");
+    if(!items.length){
+      list.innerHTML='<div style="text-align:center;color:#78716c;padding:40px 10px;">'+tr('empty')+'<br><br><a class="flw-btn flw-btn-primary" href="/'+tr('href_catalog')+'">'+tr('goCatalog')+'</a></div>';
+      sum.innerHTML=""; document.getElementById("cakeWarn").style.display="none"; var _ci0=document.getElementById("cakeInfo"); if(_ci0) _ci0.style.display="none";
+      var cfe=document.getElementById("coform");
+      var _s2e=document.getElementById("step2");
+      var _onPay=_s2e && !_s2e.classList.contains("hidden");
+      if(cfe && !_onPay) cfe.style.display="none";   // на шаге оплаты форму не скрываем (корзина пуста после отправки)
+      var ab=document.getElementById("addonBox"); if(ab) ab.innerHTML="";
+      var gbx=document.getElementById("giftBox"); if(gbx) gbx.innerHTML=""; var sbx=document.getElementById("setBox"); if(sbx) sbx.innerHTML=""; return;
+    }
+    list.innerHTML="";
+    if(window.FLW_BAL&&!window.__balWait){window.__balWait=1;FLW_BAL.ready(function(){try{render();}catch(e){}});}
+    items.forEach(function(it){
+      var d=document.createElement("div"); d.className="ci";
+      d.innerHTML='<img src="/'+String(it.img||"").replace(/^\/+/,"")+'" alt="" loading="lazy" decoding="async">'+
+        '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px;line-height:1.25;color:#1a1a1a">'+it.name+'</div>'+
+        '<div style="color:#78716c;font-size:13px;margin-top:2px">'+money(it.price)+' &times; '+it.qty+' = <b style="color:#1a1a1a">'+money(it.price*it.qty)+'</b></div>'+
+        ((window.FLW_BAL&&FLW_BAL.type(it.id,it.cat))?FLW_BAL.note(FLW_BAL.type(it.id,it.cat),false):'')+
+        '<div style="display:flex;align-items:center;gap:.5rem;margin-top:.55rem"><button class="qbtn" data-m="'+it.id+'">&minus;</button>'+
+        '<span style="min-width:22px;text-align:center;font-weight:700">'+it.qty+'</span><button class="qbtn" data-p="'+it.id+'">+</button>'+
+        '<button class="del" data-d="'+it.id+'">'+tr('del')+'</button></div></div>';
+      list.appendChild(d);
+    });
+    list.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){var it=Cart.items().filter(function(x){return x.id===b.dataset.p;})[0];Cart.setQty(b.dataset.p,it.qty+1);render();};});
+    list.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){var it=Cart.items().filter(function(x){return x.id===b.dataset.m;})[0];Cart.setQty(b.dataset.m,it.qty-1);render();};});
+    list.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){Cart.remove(b.dataset.d);render();};});
+    renderAddons(items);
+    /* 🎁 подарки к заказу (js/gifts.js) */
+    if(window.FLW_GIFTS) FLW_GIFTS.render(document.getElementById('giftBox'),items,addonLang(),null);
+    renderSets(items);
+    var total=Cart.total();
+    var hasCake=items.some(function(x){return /(^|\s)cakes(\s|$)/.test(x.cat);});
+    var hasOther=items.some(function(x){var c=String(x.cat||'').trim(); if(!c) return !/^(tort|cake)/.test(String(x.id||'')); return c.split(/\s+/).some(function(k){return k!=='cakes'&&k!=='addon';});}); /* 10.12.2026: комбо с тортом (r51 cakes) — это уже букет/шары/набор */
+    var cakeBlocked=hasCake&&!hasOther;
+    document.getElementById("cakeWarn").style.display=cakeBlocked?"block":"none";
+    var hasCakeAny=hasCake||items.some(function(x){return /торт|пирожн|cake|케이크/i.test(x.name||'');});
+    var _ci=document.getElementById("cakeInfo"); if(_ci){ if(hasCakeAny){ _ci.innerHTML='<b>🎂 '+tr('cakeInfoT')+'</b><div style="margin-top:6px">'+tr('cakeInfoA')+'</div><div style="margin-top:6px">'+tr('cakeInfoB')+'</div>'; _ci.style.display='block'; } else _ci.style.display='none'; }
+    var _cf=document.getElementById("coform");
+    var _s2b=document.getElementById("step2");
+    var _onPay2=_s2b && !_s2b.classList.contains("hidden");
+    if(_cf){ if(!cakeBlocked||_onPay2){ _cf.style.display="block"; if(!_onPay2){ try{prefillFromCart();}catch(e){} } setTimeout(function(){try{lmap.invalidateSize();}catch(e){}},150);} else { _cf.style.display="none"; } }
+    // строка доставки в корзине (если выбран адрес и зона платная)
+    var delFee=(window.__outside?0:(window.__delFee||0));
+    if(delFee>0){
+      var dr=document.createElement("div"); dr.className="ci";
+      dr.innerHTML='<div style="width:66px;height:66px;border-radius:.7rem;background:#fdf2f5;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">🚚</div>'+
+        '<div style="flex:1"><div style="font-weight:600;font-size:15px;color:#1a1a1a">'+tr('deliveryWord')+' · '+(window.__delLabel||"")+'</div>'+
+        '<div style="color:#78716c;font-size:13px;margin-top:2px">'+money(delFee)+'</div></div>';
+      list.appendChild(dr);
+    }
+    var grand=total+delFee;
+    sum.innerHTML='<div style="background:#fff;border:1px solid #f0e0e5;border-radius:16px;padding:16px 18px;margin-top:4px">'+
+      '<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+tr('itemsCount')+'</span><span>'+Cart.count()+' '+tr('pcs')+'</span></div>'+
+      (delFee>0?'<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+tr('deliveryWord')+' · '+(window.__delLabel||"")+'</span><span style="color:#8a6d3b;font-weight:600">'+money(delFee)+'</span></div>':'')+
+      '<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:21px;font-weight:800"><span>'+tr('total')+'</span><span>'+money(grand)+'</span></div>'+
+      (CUR!=="VND"?'<div style="display:flex;justify-content:space-between;padding:4px 0;color:#78716c;font-size:13px"><span>'+tr('inVnd')+'</span><span>'+window.fmtMoney(grand,"VND")+'</span></div>':'')+
+      '</div>'+
+      (cakeBlocked?'<div style="background:#fdf6ec;border:1px solid #f3e2c7;color:#8a6d3b;border-radius:12px;padding:10px 13px;font-size:13px;margin-top:12px">'+tr('cakeBlockedNote')+'</div>':'')+
+      '<a class="flw-btn flw-btn-outline" style="display:block;margin-top:10px" href="/'+tr('href_catalog')+'">'+tr('addMore')+'</a>';
+  }
+  document.addEventListener("cart:change",render);
+  render();
+</script>
+<script>
+/* ================== КОНФИГ ================== */
+const CONFIG = {
+  API: "https://script.google.com/macros/s/AKfycbzDz8tCuWtC4oIA3ajYgt_m5Ui9fZPTgVRiXzVjJTNVrSiP4vNvaNzblCpWJSELOqVC/exec",
+  BUHPROXY: "https://buhproxy.olegbabaskin-am.workers.dev/",
+  NHATRANG: [12.2388, 109.1967],
+};
+const PAY = {
+  cash: { titleK:"pay_opt_cash", cash:true, method:"Наличными при получении" },
+  cis: { titleK:"pay_opt_cis", cis:true, method:"С карты банка СНГ" },
+  rub: { titleK:"pay_rub_title", rows:[
+      ["pl_phone","+79627155432","+79627155432"],
+      ["pl_recipient","Оксана Анатольевна Я.",null],
+      ["pl_bank","Сбербанк или Тинькофф",null],
+    ], warnK:"pay_rub_warn" },
+  vnd: { titleK:"pay_vnd_title", rows:[
+      ["pl_bank","BIDV (PGD Bình Tân)",null],
+      ["pl_account","8865888241","8865888241"],
+      ["pl_recipient","BABASKIN OLEG",null],
+    ], vietqr:"https://img.vietqr.io/image/970418-8865888241-qr_only.png?accountName=BABASKIN%20OLEG" },
+  usdt:{ titleK:"pay_usdt_title", rows:[
+      ["pl_network","TRON (TRC-20)",null],
+      ["pl_wallet","TGniTscazmp3MJrmLxSgDPnNGeZPyMPVhb","TGniTscazmp3MJrmLxSgDPnNGeZPyMPVhb"],
+    ], qrtext:"TGniTscazmp3MJrmLxSgDPnNGeZPyMPVhb",
+       warnK:"pay_usdt_warn" },
+};
+const LS = "flw_order";
+
+/* ================== ДАТА / ВРЕМЯ ================== */
+function ntParts(now){
+  const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  const p={}; f.formatToParts(now||new Date()).forEach(x=>p[x.type]=x.value);
+  return {y:+p.year,mo:+p.month,d:+p.day,h:+p.hour,mi:+p.minute};
+}
+function pad(n){return n<10?'0'+n:''+n}
+function isoDate(t){return t.y+'-'+pad(t.mo)+'-'+pad(t.d)}
+function isClosedDeliveryDate(iso){return iso==='2026-12-02'} // 02.12.2026 не работаем (Олег)
+function skipClosedDeliveryDate(base){
+  while(isClosedDeliveryDate(base.getUTCFullYear()+'-'+pad(base.getUTCMonth()+1)+'-'+pad(base.getUTCDate()))) base.setUTCDate(base.getUTCDate()+1);
+  return base;
+}
+function specialOrderClosed(now){
+  const t=ntParts(now), d=isoDate(t);
+  return (d==='2026-12-01'&&t.h<15)||d==='2026-12-02'; // онлайн-оформление закрыто 01.12 до 15:00 и весь день 02.12; 03.12 само открывается
+}
+function updateSpecialOrderUi(){
+  const t=ntParts(), d=isoDate(t), active=false; // плашка 01–02.12 показывается только по нажатию «Оформить заказ»
+  const notice=document.getElementById('specialScheduleNotice');
+  if(notice){ notice.classList.toggle('hidden',!active); notice.textContent=specialOrderClosed()?tr('special_closed'):tr('special_schedule'); }
+  const btn=document.getElementById('submitBtn');
+  if(btn&&!currentId){
+    const closed=specialOrderClosed();
+    if(!closed){ var pq=document.getElementById('closedPlaque'); if(pq) pq.classList.add('hidden'); }
+    if(false){}
+    else if(btn.dataset.normalText){ btn.disabled=false; btn.textContent=tr('submitBtn'); delete btn.dataset.normalText; }
+  }
+}
+let MIN_DATE, MIN_START; // YYYY-MM-DD и час старта на минимальную дату
+function initDate(){
+  const t=ntParts();
+  const base=new Date(Date.UTC(t.y,t.mo-1,t.d));
+  if(t.h>=7 && t.h<22){ base.setUTCDate(base.getUTCDate()+1); MIN_START=7; }   // день → завтра
+  else { if(t.h>=22) base.setUTCDate(base.getUTCDate()+1); MIN_START=9; }        // ночь → ближайшее утро с 09
+  skipClosedDeliveryDate(base);
+  MIN_DATE = base.getUTCFullYear()+"-"+pad(base.getUTCMonth()+1)+"-"+pad(base.getUTCDate());
+  var OPEN_DATE="2026-07-27";                          // доставка/заказы стартуют с 27 июля
+  if(MIN_DATE < OPEN_DATE){ MIN_DATE=OPEN_DATE; MIN_START=7; }
+  const inp=document.getElementById('deliveryDate');
+  inp.min=MIN_DATE; inp.value=MIN_DATE;
+  inp.addEventListener('change',rebuildTimes);
+  rebuildTimes();
+  updateSpecialOrderUi();
+  setInterval(updateSpecialOrderUi,30000);
+}
+async function rebuildTimes(){
+  const inp=document.getElementById('deliveryDate');
+  if(inp.value && inp.value<MIN_DATE){ inp.value=MIN_DATE; }
+  const selectedDate=inp.value;
+  const adjusted=isClosedDeliveryDate(selectedDate);
+  if(adjusted) inp.value='2026-12-03';
+  const dateNotice=document.getElementById('dateScheduleNotice');
+  if(dateNotice){
+    const key=isClosedDeliveryDate(selectedDate)?'special_dec':'';
+    dateNotice.classList.toggle('hidden',!key);
+    dateNotice.textContent=key?tr(key):'';
+  }
+  const sel=document.getElementById('deliveryTime'); const hint=document.getElementById('timeHint');
+  const zone=window.__zoneKey;
+  if(!zone || window.__outside){ sel.innerHTML='<option value="">'+tr('time_need_addr')+'</option>'; hint.textContent=tr('time_need_addr'); return; }
+  let startMin=((inp.value===MIN_DATE)?MIN_START:7)*60;
+  if(inp.value==='2026-12-01') startMin=Math.max(startMin,15*60); // 01.12 доставка только с 15:00
+  sel.innerHTML='<option value="">'+tr('time_loading')+'</option>'; hint.textContent=tr('time_loading');
+  const myDate=inp.value;
+  try{
+    const r=await fetch(CONFIG.BUHPROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'slotsPublic',date:myDate,zone:zone})}).then(x=>x.json());
+    if(document.getElementById('deliveryDate').value!==myDate) return; // дата успела смениться
+    let free=(r&&r.ok&&r.free)?r.free:[];
+    free=free.filter(function(t){var p2=t.split(':');return (+p2[0]*60+ +p2[1])>=startMin;});
+    if(zone==='camranh'){ free=free.filter(function(t){var hh=+t.split(':')[0];return hh>=7&&hh<=20;}); } // CAMRANH_HOURS: Камрань 07:00–20:00
+    if(!free.length){ sel.innerHTML='<option value="">'+tr('time_full')+'</option>'; hint.textContent=tr('time_full'); return; }
+    sel.innerHTML=""; free.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o);});
+    hint.textContent=tr('time_pick_hint');
+  }catch(e){
+    sel.innerHTML=""; for(var h=Math.max(Math.ceil(startMin/60),zone==='camranh'?7:0);h<=(zone==='camranh'?20:21);h++){var o=document.createElement('option');o.value=pad(h)+":00";o.textContent=pad(h)+":00";sel.appendChild(o);}
+    hint.textContent=tr('time_pick_hint');
+  }
+}
+function ruDate(iso){ const [y,m,d]=iso.split('-'); return d+"."+m+"."+y.slice(2); }
+
+/* ================== АДРЕС: ПОИСК + КАРТА ================== */
+let marker=null, latlng=null, foundLabel="", lmap=null, micon=null, searchTimer=null;
+const searchInput=document.getElementById('addrSearch'),
+      resultsBox=document.getElementById('results');
+
+function initMap(){
+  lmap=L.map('map',{scrollWheelZoom:false}).setView(CONFIG.NHATRANG,14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {maxZoom:19,attribution:'© OpenStreetMap'}).addTo(lmap);
+  micon=L.icon({
+    iconUrl:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
+    iconRetinaUrl:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
+    shadowUrl:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+    iconSize:[25,41],iconAnchor:[12,41]});
+  document.getElementById('geoBtn').addEventListener('click',useGeo);
+  lmap.on('click',function(e){ setPoint(e.latlng.lat,e.latlng.lng,tr('pointOnMap')); reverseGeo(e.latlng.lat,e.latlng.lng); });
+  setTimeout(function(){ try{ lmap.invalidateSize(); }catch(e){} },250);
+}
+function ensureMarker(la,ln){
+  if(!marker){
+    marker=L.marker([la,ln],{draggable:true,icon:micon}).addTo(lmap);
+    marker.on('dragend',()=>{const p=marker.getLatLng();setPoint(p.lat,p.lng);reverseGeo(p.lat,p.lng);});
+  } else marker.setLatLng([la,ln]);
+}
+function setPoint(la,ln,label){
+  latlng={la:+(+la).toFixed(6),ln:+(+ln).toFixed(6)};
+  if(label!==undefined) foundLabel=label;
+  document.getElementById('map').classList.remove('hidden');
+  document.getElementById('maprow').classList.remove('hidden');
+  ensureMarker(latlng.la,latlng.ln);
+  lmap.setView([latlng.la,latlng.ln],16);
+  setTimeout(()=>lmap.invalidateSize(),150);
+  updateFound();
+  try{ rebuildTimes(); }catch(e){}   // пересчитать свободное время под зону выбранной точки
+  try{ if(typeof render==='function') render(); }catch(e){}   // обновить строку доставки + Итого в корзине
+}
+/* ГРАНИЦА зоны доставки: прямоугольник вдоль побережья Хошимин→Камрань. Вне — не возим. Калибруется. */
+/* Южная граница доставки = аэропорт Камрань. Всё ЮЖНЕЕ аэропорта (широта < AIRPORT_LAT) НЕ возим. */
+var AIRPORT_LAT=12.03;
+function inArea(lat,lon){ return !!zoneForPoint(lat,lon); }
+/* проверка, что координаты вообще в нашем регионе (отсекаем кривой парсинг ссылок) */
+function validGeo(la,ln){ return la>11.6 && la<12.7 && ln>109.0 && ln<109.45; }
+/* аэропорт Камрань — доставка НЕ осуществляется */
+function isAirport(la,ln){ return la>=11.97 && la<=12.025 && ln>=109.185 && ln<=109.25; }
+/* Острова бухты Хошимина (Хон Че/Винперл 12.2167,109.267; Хон Тằм, Хон Миễу, Хон Мот, Хон Мун) — НА остров НЕ возим,
+   только бесплатная передача в порту. Материк/город lon≤~109.21, порт-канатка 12.2011,109.2009 (не попадает). Границы калибруемы. */
+function isIsland(la,ln){ return la>=12.15 && la<=12.27 && ln>=109.215 && ln<=109.35; }
+var PORT_MAPS="https://maps.app.goo.gl/c5muBjFmnKhqNNGi8";  // порт: Vinpearl Land Terminal — реальный причал (паром+канатка), 12.1975954,109.2151318
+/* 5 ЗОН ДОСТАВКИ (полигоны, [lat,lng]). Точка-в-полигоне. Границы = контуры Олега 23.08. */
+var DZONES={center:{fee:0,slots:2,min:0,label:"Центр",poly:[[12.290439,109.203415],[12.289432,109.206333],[12.281376,109.203415],[12.276676,109.203415],[12.271977,109.203587],[12.268452,109.206505],[12.264592,109.20393],[12.264088,109.201355],[12.258045,109.199123],[12.24596,109.196892],[12.236728,109.198093],[12.228502,109.200325],[12.22078,109.20496],[12.213897,109.210281],[12.211782,109.215088],[12.209936,109.217749],[12.208257,109.21629],[12.20641,109.216204],[12.204563,109.217319],[12.20129,109.218264],[12.198771,109.217577],[12.196169,109.21483],[12.194154,109.211569],[12.194322,109.207964],[12.1981,109.203501],[12.20364,109.198952],[12.205067,109.198694],[12.206326,109.197063],[12.20683,109.193544],[12.207501,109.189854],[12.207585,109.187708],[12.208341,109.18745],[12.208425,109.185562],[12.207166,109.178352],[12.213461,109.176207],[12.219085,109.177065],[12.224877,109.178782],[12.228066,109.178267],[12.231927,109.176636],[12.235368,109.175434],[12.24074,109.17449],[12.247849,109.172602],[12.251374,109.171486],[12.254228,109.170542],[12.254228,109.172001],[12.256326,109.173546],[12.259263,109.173117],[12.261193,109.172516],[12.262872,109.172773],[12.265473,109.173117],[12.267823,109.174919],[12.269418,109.176121],[12.269334,109.177923],[12.267823,109.180241],[12.267739,109.182386],[12.268159,109.184446],[12.267907,109.187622],[12.267823,109.188824],[12.269418,109.192085],[12.270425,109.193287],[12.272691,109.195948],[12.274789,109.196806],[12.275796,109.19672],[12.275544,109.194832],[12.275041,109.192858],[12.276131,109.189939],[12.276635,109.188223],[12.277306,109.185305],[12.277055,109.181099],[12.277726,109.179897],[12.281502,109.182558],[12.285027,109.184446],[12.288383,109.186077],[12.291236,109.186592],[12.293838,109.186935],[12.295768,109.18685],[12.296775,109.186678]]},
+north:{fee:150000,slots:4,min:1000000,label:"Крайний север",poly:[[12.29199,109.208136],[12.295179,109.207277],[12.298283,109.206762],[12.303318,109.204016],[12.303234,109.206762],[12.302143,109.20908],[12.301472,109.211483],[12.300297,109.215088],[12.298283,109.219809],[12.297192,109.222212],[12.296605,109.226332],[12.296605,109.229851],[12.296857,109.231997],[12.298367,109.232941],[12.300549,109.231567],[12.302479,109.233541],[12.304577,109.235601],[12.306842,109.234657],[12.307262,109.235687],[12.307262,109.238691],[12.306674,109.240665],[12.305332,109.242897],[12.304745,109.243412],[12.302227,109.24221],[12.30122,109.241266],[12.299206,109.239721],[12.298703,109.237576],[12.29585,109.235945],[12.293668,109.234314],[12.292661,109.227362],[12.294423,109.2241],[12.294843,109.221182],[12.291402,109.222727],[12.290983,109.21792],[12.29199,109.215088],[12.293081,109.214315],[12.290563,109.210281],[12.291402,109.208393]]},
+west:{fee:150000,slots:4,min:1000000,label:"Запад",poly:[[12.231378,109.164963],[12.238596,109.16153],[12.2438,109.159641],[12.255382,109.159813],[12.265788,109.159813],[12.266963,109.161186],[12.268306,109.167023],[12.26797,109.171829],[12.267747,109.173074],[12.26611,109.172301],[12.264348,109.172215],[12.261956,109.171915],[12.259396,109.172087],[12.258137,109.172516],[12.256669,109.172945],[12.255074,109.171872],[12.254654,109.170284],[12.253438,109.169984],[12.251591,109.170756],[12.249619,109.171658],[12.246555,109.172516],[12.241729,109.173632],[12.23917,109.173975],[12.237239,109.174662],[12.235309,109.174919]]},
+south:{fee:300000,slots:4,min:1000000,label:"Ближний юг",poly:[[12.207425,109.186592],[12.204211,109.182472],[12.200518,109.175262],[12.194809,109.171143],[12.187422,109.166679],[12.179363,109.162216],[12.171304,109.173203],[12.166602,109.184875],[12.158543,109.199638],[12.154848,109.209938],[12.157199,109.214745],[12.164923,109.202728],[12.170632,109.202385],[12.172647,109.206505],[12.176005,109.207535],[12.179699,109.209938],[12.185407,109.209251],[12.190444,109.204788],[12.19716,109.199295],[12.202197,109.194145],[12.204883,109.190712]]},
+camranh:{fee:600000,slots:6,min:1000000,label:"Камрань",poly:[[12.021975,109.212642],[12.021891,109.213886],[12.021471,109.215946],[12.022353,109.218178],[12.023067,109.219766],[12.024495,109.222426],[12.038583,109.219208],[12.053365,109.211998],[12.07621,109.203758],[12.096365,109.199295],[12.112488,109.201012],[12.121557,109.219894],[12.141708,109.226074],[12.154134,109.224701],[12.157573,109.217663],[12.153291,109.210367],[12.153291,109.214659],[12.151444,109.216805],[12.149681,109.218006],[12.146154,109.218435],[12.14246,109.210625],[12.135407,109.206505],[12.131461,109.206505],[12.128354,109.206505],[12.125079,109.206505],[12.121637,109.201183],[12.121889,109.195175],[12.119957,109.184446],[12.115507,109.183846],[12.110721,109.182301],[12.09191,109.178352],[12.084688,109.179382],[12.071503,109.182472],[12.067471,109.186592],[12.06176,109.188566],[12.056553,109.189682],[12.048574,109.19363],[12.041015,109.196548],[12.036647,109.201784],[12.031691,109.201956],[12.025307,109.2029],[12.023627,109.20599]]}};
+function pointInPoly(la,ln,poly){var x=ln,y=la,inside=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var yi=poly[i][0],xi=poly[i][1],yj=poly[j][0],xj=poly[j][1];var intersect=((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);if(intersect)inside=!inside;}return inside;}
+function zoneForPoint(la,ln){for(var k in DZONES){if(pointInPoly(la,ln,DZONES[k].poly))return {key:k,label:DZONES[k].label,fee:DZONES[k].fee,slots:DZONES[k].slots,min:DZONES[k].min};}return null;}
+/* ЗОНЫ ДОСТАВКИ по широте точки (внутри контура). Границы калибруются. */
+function zoneFor(lat){
+  if(lat>=12.18) return {key:'nt', label:tr('zone_nt'), fee:0};
+  if(lat>=12.14) return {key:'near', label:tr('zone_near'), fee:300000};   // Хошимин → Mia Resort
+  return {key:'camranh', label:tr('zone_camranh'), fee:600000};            // от Mia Resort и южнее
+}
+function updateFound(){
+  const box=document.getElementById('foundAddr');
+  box.classList.remove('hidden');
+  if(isIsland(latlng.la,latlng.ln)){
+    // остров — на сам остров не возим; авто-режим «бесплатная передача в порту», заказ разрешён
+    window.__outside=false; window.__island=true; window.__delFee=0; window.__delLabel=tr('island_zone');
+    var amtI=document.getElementById('amount'), stI=(window.Cart?Cart.total():0);
+    if(amtI && stI>0) amtI.value=window.fmtMoney(stI,'VND')+' · '+tr('amt_free_full');
+    box.innerHTML="📍 <b>"+escHtml(foundLabel||tr('pointOnMap'))+"</b><br>"+
+      "<a href='/"+mapsLink()+"' target='_blank' rel='noopener noreferrer'>"+mapsLink()+"</a>"+
+      "<div style='margin-top:8px;padding:11px 13px;background:#fdf6ec;border:1px solid #f3e2c7;border-radius:12px;color:#8a6d3b;font-size:14px;line-height:1.55'>"+tr('island_msg')+"</div>";
+    try{ if(typeof render==='function') render(); }catch(e){}
+    return;
+  }
+  window.__island=false;
+  if(isAirport(latlng.la,latlng.ln) || latlng.la < AIRPORT_LAT){
+    window.__outside=true; window.__delFee=0; window.__delLabel='аэропорт';
+    box.innerHTML="📍 <b>"+escHtml(foundLabel||tr('pointOnMap'))+"</b><br>"+
+      "<a href='/"+mapsLink()+"' target='_blank' rel='noopener noreferrer'>"+mapsLink()+"</a>"+
+      "<div style='margin-top:8px;font-weight:700;color:#9b2c2c'>"+tr('airport_msg')+"</div>";
+    return;
+  }
+  if(!inArea(latlng.la,latlng.ln)){
+    window.__outside=true; window.__delFee=0; window.__delLabel='вне зоны';
+    box.innerHTML="📍 <b>"+escHtml(foundLabel||tr('pointOnMap'))+"</b><br>"+
+      "<a href='/"+mapsLink()+"' target='_blank' rel='noopener noreferrer'>"+mapsLink()+"</a>"+
+      "<div style='margin-top:8px;font-weight:700;color:#9b2c2c'>"+tr('outside_msg')+"</div>";
+    return;
+  }
+  window.__outside=false;
+  var z=zoneForPoint(latlng.la,latlng.ln)||{key:"",label:tr("pointOnMap"),fee:0,slots:2,min:0};
+  window.__delFee=z.fee; window.__delLabel=z.label; window.__zoneKey=z.key; window.__zoneSlots=z.slots; window.__zoneMin=z.min;
+  var col=z.fee?'#8a6d3b':'#256b3c';
+  var cur=localStorage.getItem('flw_cur')||'VND';
+  var subtotal=(window.Cart?Cart.total():0);
+  var feeTxt=z.fee?(tr('surcharge_pre')+window.fmtMoney(z.fee,cur)):tr('z_free');
+  // обновляем поле «Сумма заказа»: товары + доставка = итого
+  var amt=document.getElementById('amount');
+  if(amt && subtotal>0){
+    var gv=window.fmtMoney(subtotal,'VND');
+    amt.value = z.fee ? (gv+' + '+tr('amt_delivery')+' '+window.fmtMoney(z.fee,'VND')+' = '+window.fmtMoney(subtotal+z.fee,'VND'))
+                      : (gv+' · '+tr('amt_free_full'));
+  }
+  var breakdown="";
+  if(subtotal>0){
+    breakdown='<div style="margin-top:11px;background:#fff;border:1px solid #f0e0e5;border-radius:12px;padding:11px 14px;font-size:14px">'+
+      '<div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#78716c">'+tr('z_goods')+'</span><span>'+window.fmtMoney(subtotal,cur)+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#78716c">'+tr('z_delivery')+' · '+z.label+'</span><span style="font-weight:600;color:'+col+'">'+(z.fee?('+'+window.fmtMoney(z.fee,cur)):tr('z_free'))+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;padding:7px 0 0;margin-top:5px;border-top:1px dashed #eee;font-weight:800;font-size:16px"><span>'+tr('z_total')+'</span><span>'+window.fmtMoney(subtotal+z.fee,cur)+'</span></div>'+
+    '</div>';
+  }
+  box.innerHTML="📍 <b>"+escHtml(foundLabel||tr('pointOnMap'))+"</b><br>"+
+    "<a href='/"+mapsLink()+"' target='_blank' rel='noopener noreferrer'>"+mapsLink()+"</a>"+
+    "<div style='margin-top:8px;font-weight:600;color:"+col+"'>"+tr('zone_prefix')+z.label+" — "+feeTxt+"</div>"+
+    (z.fee?"<div style='font-size:12px;color:#8a6d3b;margin-top:2px'>"+tr('zone_min')+"</div>":"")+
+    (z.key?"<div class='zone-card' style='margin:12px 0 4px;max-width:380px;background:#fff;border:1px solid #f0e0e5;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(169,79,99,.10)'><img src='/img/site/zones/zone-"+z.key+"-"+((window.FLW_LANG==='en'||window.FLW_LANG==='ko')?window.FLW_LANG:'ru')+".webp' alt='"+escHtml(z.label)+"' width='900' height='1040' loading='lazy' style='display:block;width:100%;height:auto;cursor:zoom-in' onclick='openZoneImg(this.src)'><div style='font-size:12px;color:#9a938f;text-align:center;padding:6px 8px'>"+tr('zone_tap')+"</div></div>":"")+
+    breakdown;
+}
+function mapsLink(){ return "https://www.google.com/maps?q="+latlng.la+","+latlng.ln; }
+
+/* поиск через Photon (OpenStreetMap, без ключа) */
+searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.trim();
+  clearTimeout(searchTimer);
+  if(q.length<3){ resultsBox.classList.add('hidden'); return; }
+  searchTimer=setTimeout(()=>photonSearch(q),350);
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.searchbox')) resultsBox.classList.add('hidden'); });
+
+function labelOf(p){
+  const a=[]; if(p.name)a.push(p.name);
+  const street=[p.street,p.housenumber].filter(Boolean).join(" "); if(street)a.push(street);
+  const loc=p.district||p.city||p.county; if(loc)a.push(loc);
+  return a;
+}
+async function photonSearch(q){
+  try{
+    // жёсткая рамка по Хошимину: minLon,minLat,maxLon,maxLat — вне рамки результаты не выдаются
+    const url="https://photon.komoot.io/api/?q="+encodeURIComponent(q)
+      +"&lat="+CONFIG.NHATRANG[0]+"&lon="+CONFIG.NHATRANG[1]
+      +"&bbox=109.03,11.82,109.32,12.42"
+      +"&lang=en&limit=8";
+    const r=await fetch(url); const d=await r.json();
+    renderResults(d.features||[]);
+  }catch(_){
+    resultsBox.innerHTML="<div class='empty'>"+tr('search_unavail')+"</div>";
+    resultsBox.classList.remove('hidden');
+  }
+}
+function renderResults(feats){
+  if(!feats.length){
+    resultsBox.innerHTML="<div class='empty'>"+tr('nothing_found')+"</div>";
+    resultsBox.classList.remove('hidden'); return;
+  }
+  resultsBox.innerHTML="";
+  feats.forEach(f=>{
+    const p=f.properties, c=f.geometry.coordinates; // [lon,lat]
+    const parts=labelOf(p); const title=parts[0]||tr('point'); const sub=parts.slice(1).join(", ");
+    const div=document.createElement('div');
+    div.innerHTML="<div class='rtitle'>"+escHtml(title)+"</div>"+(sub?"<div class='rsub'>"+escHtml(sub)+"</div>":"");
+    div.addEventListener('click',()=>{
+      searchInput.value=parts.join(", ");
+      resultsBox.classList.add('hidden');
+      setPoint(c[1],c[0],parts.join(", "));
+    });
+    resultsBox.appendChild(div);
+  });
+  resultsBox.classList.remove('hidden');
+}
+async function reverseGeo(la,ln){
+  try{
+    const r=await fetch("https://photon.komoot.io/reverse?lat="+la+"&lon="+ln);
+    const d=await r.json();
+    if(d.features&&d.features[0]){
+      const lbl=labelOf(d.features[0].properties).join(", ");
+      if(lbl){ foundLabel=lbl; searchInput.value=lbl; updateFound(); }
+    }
+  }catch(_){}
+}
+function useGeo(){
+  if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(pos=>{
+    setPoint(pos.coords.latitude,pos.coords.longitude,tr('myGeo'));
+    reverseGeo(pos.coords.latitude,pos.coords.longitude);
+  });
+}
+
+/* ==== ссылка на Google Карту → координаты ==== */
+function extractLatLng(s){
+  s=String(s||'');
+  var m=s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)          // пин места — самое точное
+      || s.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/)
+      || s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
+      || s.match(/(-?\d{1,2}\.\d{4,}),\s*(-?\d{2,3}\.\d{4,})/);
+  return m?[parseFloat(m[1]),parseFloat(m[2])]:null;
+}
+async function handleGmapLink(){
+  var v=document.getElementById('gmapLink').value.trim();
+  var err=document.getElementById('gmapErr'); err.textContent="";
+  if(!v) return;
+  var c=extractLatLng(v);
+  if(c && validGeo(c[0],c[1])){ document.getElementById('addrSearch').value=""; setPoint(c[0],c[1],tr('pointFromMap')); reverseGeo(c[0],c[1]); return; }
+  err.style.color="#78716c"; err.textContent=tr('determining');
+  try{
+    var r=await fetch(CONFIG.API,{method:"POST",body:new URLSearchParams({action:"geo",url:v})});
+    var d=await r.json();
+    if(d && d.ok && validGeo(d.lat,d.lng)){ err.textContent=""; setPoint(d.lat,d.lng,tr('pointFromMap')); reverseGeo(d.lat,d.lng); }
+    else { err.style.color="#9b2c2c"; err.textContent=tr('gmap_fail'); }
+  }catch(_){ err.style.color="#9b2c2c"; err.textContent=tr('gmap_fail2'); }
+}
+document.getElementById('gmapBtn').addEventListener('click',handleGmapLink);
+document.getElementById('gmapLink').addEventListener('paste',function(){ setTimeout(handleGmapLink,60); });
+
+/* ================== ОТПРАВКА ================== */
+async function apiPost(data){
+  const res=await fetch(CONFIG.API,{method:"POST",body:new URLSearchParams(data)});
+  return await res.json();
+}
+
+const form=document.getElementById('orderForm');
+// Получатель: показывать контакт получателя только для «Другой человек»
+(function(){
+  var block=document.getElementById('recipContactBlock');
+  var rc=document.getElementById('recipContact');
+  function upd(){
+    var v=(form.querySelector('input[name=recip_who]:checked')||{}).value||'self';
+    var other=v==='other';
+    block.style.display=other?'':'none';
+    if(rc){ rc.required=other; if(!other) rc.value=''; }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=recip_who]'),function(r){r.addEventListener('change',upd);});
+  upd();
+})();
+// Тип адреса: название отеля видно и обязательно только для «Отель»
+(function(){
+  var block=document.getElementById('hotelNameBlock');
+  var hn=document.getElementById('hotelName');
+  function upd(){
+    var sel=form.querySelector('input[name=place_type]:checked');
+    var isHotel=sel&&sel.value==='hotel';
+    block.style.display=isHotel?'':'none';
+    if(hn){ hn.required=!!isHotel; if(!isHotel) hn.value=''; }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=place_type]'),function(r){r.addEventListener('change',upd);});
+  upd();
+})();
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(document.getElementById('website').value) return;
+  const btn=document.getElementById('submitBtn'), err=document.getElementById('err1');
+  err.textContent="";
+  if(!currentId && specialOrderClosed()){ var pq=document.getElementById('closedPlaque'); if(pq){ pq.textContent=tr('special_dec'); pq.classList.remove('hidden'); pq.scrollIntoView({behavior:'smooth',block:'center'}); } return; }
+  if(isClosedDeliveryDate(form.deliveryDate.value)){ err.textContent=tr('special_dec'); return; }
+  if(window.Cart){ var its=Cart.items(); if(its.length){
+    var hc=its.some(function(x){return /(^|\s)cakes(\s|$)/.test(x.cat);});
+    var ho=its.some(function(x){var c=String(x.cat||'').trim(); if(!c) return !/^(tort|cake)/.test(String(x.id||'')); return c.split(/\s+/).some(function(k){return k!=='cakes'&&k!=='addon';});});
+    if(hc&&!ho){ err.textContent=tr('err_cake'); return; }
+  }}
+  if(!latlng){ err.textContent=tr('err_addr'); return; }
+  if(window.__outside){ err.textContent=(window.__delLabel==='аэропорт')?tr('err_airport'):tr('err_outside'); return; }
+  if(!form.deliveryTime.value){ err.textContent=tr('err_time'); return; }
+  // доставка по зоне + минимум 1 000 000 ₫ в платные зоны
+  var delFee=window.__delFee||0, delLabel=window.__delLabel||'Хошимин';
+  var subtotal=(window.Cart?Cart.total():0);
+  if(subtotal>0) window.__orderTotal=subtotal+delFee;
+  if(delFee>0 && subtotal>0 && subtotal<1000000){
+    err.textContent=tr('err_min').replace('{label}',delLabel).replace('{x}',window.fmtMoney(subtotal,'VND'));
+    return;
+  }
+  var placeType=(form.querySelector('input[name=place_type]:checked')||{}).value||'';
+  if(!placeType){ err.textContent=tr('lbl_place_type'); return; }
+  if(placeType==='hotel' && !form.hotel_name.value.trim()){ err.textContent=tr('err_hotel'); return; }
+  var hotel = placeType==='hotel' ? form.hotel_name.value.trim() : 'Частный дом';
+  var recipWho=(form.querySelector('input[name=recip_who]:checked')||{}).value||'self';
+  if(recipWho==='other' && !form.recip_contact.value.trim()){ err.textContent=tr('err_recip'); return; }
+  // 🎁 подарки: от 3 000 000 ₫ обязателен выбор игрушки и «шар или тара»
+  if(!currentId && window.FLW_GIFTS && window.Cart){ var gErr=FLW_GIFTS.check(Cart.items(),window.FLW_LANG); if(gErr){ err.textContent=gErr; var gbx=document.getElementById('giftBox'); if(gbx) gbx.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    window.__giftLine=FLW_GIFTS.orderText(Cart.items()); }
+  // FIX 12.10.2026: сумму всегда пересчитываем из корзины + доставки зоны (поле amount могло перезаписаться без доставки)
+  var amountStr=(function(){var st=(window.Cart?Cart.total():0); if(st>0){var g=window.fmtMoney(st,'VND'); return delFee>0?(g+' + '+tr('amt_delivery')+' '+window.fmtMoney(delFee,'VND')+' = '+window.fmtMoney(st+delFee,'VND')):(g+' · '+tr('amt_free_full'));} return form.amount.value.trim();})();
+  const chan=form.querySelector('input[name=chan]:checked').value;
+  var recipStr;
+  if(recipWho==='other'){
+    var rchan=(form.querySelector('input[name=recip_chan]:checked')||{}).value||'WhatsApp';
+    recipStr='Другой — '+form.rcpt.value.trim()+' · '+rchan+': '+form.recip_contact.value.trim();
+  } else {
+    recipStr='Я, сам заказчик · '+chan+': '+form.contact.value.trim();
+  }
+  const addr=form.rcpt.value.trim()+" — "+(foundLabel?foundLabel+", ":"")+form.addrText.value.trim()
+           +(form.comment.value.trim()?(" ("+form.comment.value.trim()+")"):"")
+           +(window.__island?tr('island_addr_note'):"")
+           +" 📍 "+mapsLink();
+  var isUpdate=!!currentId;
+  var photos="";
+  try{ if(window.Cart){ photos=Cart.items().map(function(x){
+    var u=String(x.img||"").replace(/^(\.\.\/)+/,"").replace(/^\//,"").replace(/\.webp$/i,".jpg");
+    return u?("https://flowers-nha-trang.online/hcmc/index.html"+u):"";
+  }).filter(Boolean).join("\n"); } }catch(_){}
+  const data={
+    action: isUpdate?"update":"new",
+    orderId: currentId||"",
+    items:form.items.value.trim()+((window.__giftLine&&form.items.value.indexOf('🎁 ПОДАРКИ')<0)?("\n"+window.__giftLine):""),
+    photos:photos,
+    amount:amountStr,
+    delivery:ruDate(form.deliveryDate.value)+", "+form.deliveryTime.value,
+    zone:window.__zoneKey||"",
+    ddate:form.deliveryDate.value,
+    arrive:form.deliveryTime.value,
+    lat:latlng?latlng.la:"",
+    lng:latlng?latlng.ln:"",
+    address:addr,
+    hotel:hotel,
+    contact:chan+": "+form.contact.value.trim(),
+    recipient:recipStr,
+    email:form.email.value.trim(),
+    card:(form.comment&&form.comment.value?form.comment.value.trim():""),
+    lang:window.FLW_LANG||'ru',
+    hp:(form.website&&form.website.value)?form.website.value:"",
+  };
+  btn.disabled=true; const old=btn.innerHTML; btn.innerHTML='<span class="spin"></span>'+tr('sending');
+  try{
+    const r=await apiPost(data);
+    if(!r||!r.ok) throw new Error();
+    if(!isUpdate){ try{ if(window.gtag) gtag('event','conversion',{'send_to':'AW-17946655007/L0hfCM-bs40dEJ_y0O1C','value':1.0,'currency':'USD','transaction_id':String(r.orderId||'')}); }catch(_){} saveOrder({id:r.orderId, paid:false, total:(window.__orderTotal||0)}); try{ if(window.Cart) Cart.clear(); }catch(_){} goPay(r.orderId); }
+    else { goPay(currentId); }
+  }catch(_){
+    err.textContent=tr('err_send');
+    btn.disabled=false; btn.innerHTML=old;
+  }
+});
+
+/* ================== ШАГ 2 ================== */
+let currentId=null, receiptB64=null;
+function goPay(id){
+  currentId=id;
+  var _cfp=document.getElementById('coform'); if(_cfp) _cfp.style.display='block';   // контейнер формы обязан быть виден на шаге оплаты
+  document.getElementById('orderIdShow').textContent=id;
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('resume').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  var h=document.getElementById('coHead'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'}); else window.scrollTo(0,0);
+}
+// вернуться с оплаты к данным (правка адреса/получателя) — заявка обновится
+function goBackToData(){
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step1').classList.remove('hidden');
+  var sb=document.getElementById('submitBtn'); if(sb) sb.textContent=tr('saveBtn');
+  var h=document.getElementById('coHead'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'});
+}
+var METHODS={cash:'Наличными при получении',cis:'С карты банка СНГ',rub:'Рубли (СБП)',vnd:'Донги (BIDV)',usdt:'USDT TRC-20'};
+document.querySelectorAll('.pay').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.pay').forEach(p=>p.classList.remove('on'));
+    el.classList.add('on');
+    var m=el.dataset.m; window.__payMethod=METHODS[m]||m;
+    renderPay(m);
+    var isCash=PAY[m]&&PAY[m].cash, isCis=PAY[m]&&PAY[m].cis;
+    document.getElementById('receiptCard').style.display=(isCash||isCis)?"none":"block";
+    document.getElementById('cashCard').style.display=isCash?"block":"none";
+    document.getElementById('cisCard').style.display=isCis?"block":"none";
+    if(isCis){ var ot=orderTotal(), low=(ot>0&&ot<1000000);
+      document.getElementById('cisMin').style.display=low?"block":"none";
+      document.getElementById('cisBtn').disabled=low; }
+  });
+});
+function renderPay(m){
+  const p=PAY[m], box=document.getElementById('payDetails');
+  if(p.cash||p.cis){ box.innerHTML=''; return; }
+  let html='<div style="font-weight:700;margin:6px 0 4px">'+tr(p.titleK)+'</div>';
+  p.rows.forEach(r=>{
+    html+='<div class="kv"><span style="color:var(--muted)">'+tr(r[0])+'</span><b>'+r[1]
+        +(r[2]?' <button class="copy" data-c="'+r[2]+'">'+tr('copy')+'</button>':'')+'</b></div>';
+  });
+  if(p.warnK) html+='<div class="warnbox">'+tr(p.warnK)+'</div>';
+  html+='<div class="qr" id="qrBox"></div>';
+  box.innerHTML=html;
+  const qr=document.getElementById('qrBox');
+  if(p.vietqr){ const img=new Image(); img.src=p.vietqr; img.alt="QR VietQR"; img.width=220; qr.appendChild(img); }
+  else if(p.qrtext){ new QRCode(qr,{text:p.qrtext,width:200,height:200,correctLevel:QRCode.CorrectLevel.M}); }
+  else qr.remove();
+  box.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+    navigator.clipboard.writeText(b.dataset.c); b.textContent=tr('copied');
+    setTimeout(()=>b.textContent=tr('copy'),1500);
+  }));
+}
+
+const fileWrap=document.getElementById('fileWrap'), fileInput=document.getElementById('receipt');
+fileWrap.addEventListener('click',()=>fileInput.click());
+fileInput.addEventListener('change',()=>{
+  const f=fileInput.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=1200; let w=img.width,h=img.height;
+      if(w>h&&w>max){h=Math.round(h*max/w);w=max;} else if(h>max){w=Math.round(w*max/h);h=max;}
+      const c=document.createElement('canvas'); c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      const url=c.toDataURL('image/jpeg',0.72);
+      receiptB64=url.split(',')[1];
+      const pv=document.getElementById('preview'); pv.src=url; pv.style.display="block";
+      fileWrap.classList.add('ok'); fileWrap.textContent=tr('fileOk');
+      document.getElementById('sendReceipt').disabled=false;
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(f);
+});
+document.getElementById('sendReceipt').addEventListener('click',async()=>{
+  if(!receiptB64) return;
+  const btn=document.getElementById('sendReceipt'), err=document.getElementById('err2');
+  err.textContent=""; btn.disabled=true; const old=btn.innerHTML;
+  btn.innerHTML='<span class="spin"></span>'+tr('sendingReceipt');
+  try{
+    const r=await apiPost({action:"receipt",orderId:currentId,receipt_b64:receiptB64,mime:"image/jpeg",pay:(window.__payMethod||""),lang:(window.FLW_LANG||'ru')});
+    if(!r||!r.ok) throw new Error();
+    saveOrder({id:currentId,paid:true});
+    finish();
+  }catch(_){
+    err.textContent=tr('err_receipt');
+    btn.disabled=false; btn.innerHTML=old;
+  }
+});
+function finish(){
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('stepDone').classList.remove('hidden');
+  document.getElementById('doneText').innerHTML=tr('done_paid').replace('{id}',escHtml(currentId));
+  localStorage.removeItem(LS);
+  window.scrollTo(0,0);
+}
+// подтверждение заказа с оплатой наличными
+document.getElementById('cashBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('cashBtn'), err=document.getElementById('errCash');
+  err.textContent=""; btn.disabled=true; const old=btn.innerHTML;
+  btn.innerHTML='<span class="spin"></span>'+tr('sending');
+  try{
+    const r=await apiPost({action:"cash",orderId:currentId,lang:(window.FLW_LANG||'ru')});
+    if(!r||!r.ok) throw new Error();
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('stepDone').classList.remove('hidden');
+    document.getElementById('doneText').innerHTML=tr('done_cash').replace('{id}',escHtml(currentId));
+    localStorage.removeItem(LS);
+    window.scrollTo(0,0);
+  }catch(_){
+    err.textContent=tr('err_receipt');
+    btn.disabled=false; btn.innerHTML=old;
+  }
+});
+
+// оплата с карты банка СНГ — только через оператора, от 1 000 000 ₫
+function orderTotal(){ if(window.__orderTotal) return window.__orderTotal; var o=loadOrder(); return (o&&o.total)||0; }
+document.getElementById('cisBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('cisBtn'), err=document.getElementById('errCis');
+  var ot=orderTotal(); if(ot>0&&ot<1000000) return;
+  err.textContent=""; btn.disabled=true; const old=btn.innerHTML;
+  btn.innerHTML='<span class="spin"></span>'+tr('sending');
+  try{
+    const r=await apiPost({action:"cash",pay:"cis",orderId:currentId,lang:(window.FLW_LANG||'ru')});
+    if(!r||!r.ok) throw new Error();
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('stepDone').classList.remove('hidden');
+    document.getElementById('doneText').innerHTML=tr('done_cis').replace('{id}',escHtml(currentId));
+    localStorage.removeItem(LS);
+    window.scrollTo(0,0);
+  }catch(_){
+    err.textContent=tr('err_receipt');
+    btn.disabled=false; btn.innerHTML=old;
+  }
+});
+
+/* ================== localStorage ================== */
+function saveOrder(o){ try{localStorage.setItem(LS,JSON.stringify(o));}catch(_){} }
+function loadOrder(){ try{return JSON.parse(localStorage.getItem(LS));}catch(_){return null;} }
+(function initResume(){
+  // 1) ссылка из письма: ?order=ID → сразу на шаг оплаты этого заказа
+  const urlId=(new URLSearchParams(location.search).get('order')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+  if(urlId){ saveOrder({id:urlId,paid:false}); goPay(urlId); return; }
+  // 2) незавершённый заказ в этом браузере
+  const o=loadOrder();
+  if(o&&o.id&&!o.paid){
+    document.getElementById('resumeId').textContent=o.id;
+    document.getElementById('resume').classList.remove('hidden');
+    document.getElementById('resumeBtn').addEventListener('click',()=>goPay(o.id));
+  }
+})();
+
+/* ==== состав и сумма из корзины (если есть) ==== */
+(function fillFromCart(){
+  if(!window.Cart) return;
+  var items=Cart.items(); if(!items.length) return;
+  var cur=localStorage.getItem('flw_cur')||'VND';
+  document.getElementById('items').value=items.map(function(x){return x.name+' ×'+x.qty;}).join('; ');
+  document.getElementById('items').readOnly=true; document.getElementById('items').style.background='#f7f4f2';
+  var total=Cart.total();
+  var amt=window.fmtMoney(total,'VND')+(cur!=='VND'?(' (≈ '+window.fmtMoney(total,cur)+')'):'');
+  var a=document.getElementById('amount'); a.value=amt; a.readOnly=true; a.style.background='#f7f4f2';
+  // подсказки про ручной ввод больше не нужны
+  document.querySelectorAll('#items ~ .hint, #amount ~ .hint').forEach(function(h){ h.textContent=tr('fromCart'); h.removeAttribute('data-i18n'); });
+})();
+
+initDate();
+initMap();
+</script>
+<script>
+function prefillFromCart(){
+  try{ if(window.Cart){ var items=Cart.items(); if(items.length){ var cur=localStorage.getItem('flw_cur')||'VND';
+    document.getElementById('items').value=items.map(function(x){return x.name+' ×'+x.qty;}).join('; ');
+    var total=Cart.total(); document.getElementById('amount').value=window.fmtMoney(total,'VND')+(cur!=='VND'?(' (≈ '+window.fmtMoney(total,cur)+')'):''); } } }catch(e){}
+}
+// раскрыть форму (аккордеон) — корзина остаётся выше
+function showCheckout(){
+  var cf=document.getElementById('coform'); if(!cf) return;
+  cf.style.display='block'; prefillFromCart();
+  var h=document.getElementById('coHead'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'});
+  // карта инициализировалась пока форма была скрыта → пересчитать её размер, чтобы тайлы заполнили весь контейнер
+  setTimeout(function(){ try{ lmap.invalidateSize(); }catch(e){} },300);
+  setTimeout(function(){ try{ lmap.invalidateSize(); }catch(e){} },900);
+}
+// свернуть форму
+function closeForm(){
+  var cf=document.getElementById('coform'); if(cf) cf.style.display='none';
+  var s=document.getElementById('sumBox'); if(s) s.scrollIntoView({behavior:'smooth',block:'center'});
+}
+// вернулись по ссылке из письма (?order=…) — открыть форму сразу на шаге оплаты
+window.addEventListener('load',function(){
+  var s2=document.getElementById('step2');
+  if(s2 && !s2.classList.contains('hidden')){ var cf=document.getElementById('coform'); if(cf) cf.style.display='block'; }
+});
+</script>
+<script>
+document.querySelectorAll('a[href*="wa.me"], a[href*="t.me"], a[href*="instagram.com"], a[href*="kakao.com"], a[href*="kakao"]').forEach(function(el){
+  el.addEventListener('click', function(){ if(typeof gtag==='function') gtag('event','conversion',{'send_to':'AW-17946655007/GAphCLTdvY0dEJ_y0O1C','value':1.0,'currency':'VND'}); });
+});
+</script>
+<script>
+/* 28.11.2026: переключатель языка на cart.html — остаёмся на этой странице (?lang=), подсветка текущего языка в шапке и в мобильной полосе */
+(function(){
+  function fix(){
+    var lang=window.FLW_LANG||'ru', page='cart.html';
+    var map={ru:'🇷🇺 RU',en:'🇬🇧 EN',ko:'🇰🇷 KR'}, order=['ru','en','ko'];
+    Array.prototype.forEach.call(document.querySelectorAll('#langbar'),function(bar){
+      bar.innerHTML=order.map(function(l){
+        return l===lang
+          ? '<span style="padding:3px 8px;border-radius:8px;color:#fff;font-size:11px;background:#c0687a">'+map[l]+'</span>'
+          : '<a href="/'+page+'?lang='+l+'" style="padding:3px 8px;border-radius:8px;color:#78716c;font-size:11px;text-decoration:none">'+map[l]+'</a>';
+      }).join('');
+    });
+    var nav=document.querySelector('header nav'); if(!nav) return;
+    var cur=null; Array.prototype.forEach.call(nav.querySelectorAll('span'),function(s){ if(/🇷🇺 RU/.test(s.textContent)) cur=s; });
+    if(!cur) return;
+    var a1=cur.nextElementSibling, a2=a1&&a1.nextElementSibling; if(!a1||!a2) return;
+    var on='px-3 py-1.5 rounded-lg text-white text-xs font-medium', off='px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition';
+    var html=order.map(function(l){
+      return l===lang ? '<span class="'+on+'" style="background:#c0687a;">'+map[l]+'</span>' : '<a href="/'+page+'?lang='+l+'" class="'+off+'">'+map[l]+'</a>';
+    }).join('');
+    var tmp=document.createElement('span'); cur.parentNode.insertBefore(tmp,cur);
+    [cur,a1,a2].forEach(function(n){n.parentNode.removeChild(n);});
+    tmp.insertAdjacentHTML('afterend',html); tmp.parentNode.removeChild(tmp);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
+})();
+</script>
+</body>
+</html>

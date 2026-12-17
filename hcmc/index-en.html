@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="vpaD_egT4B5Ply1iOMLTTysJMw9GJkOMBDd_M-MxGoc">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>Flower Delivery Ho Chi Minh City — Balloons, Cakes &amp; Gifts | Surprise Service</title>
+    <link rel="canonical" href="https://flowers-nha-trang.online/hcmc/index-en.html">
+    <link rel="alternate" hreflang="ru" href="https://flowers-nha-trang.online/hcmc/index.html">
+    <link rel="alternate" hreflang="en" href="https://flowers-nha-trang.online/hcmc/index-en.html">
+    <link rel="alternate" hreflang="ko" href="https://flowers-nha-trang.online/hcmc/index-kr.html">
+    <link rel="alternate" hreflang="x-default" href="https://flowers-nha-trang.online/hcmc/index.html">
+
+    <meta name="description" content="Flower delivery in Ho Chi Minh City: roses, bouquets and baskets from 600,000₫, helium balloons and cakes. Delivery across the city — 150,000 VND, order via our operator; English support via WhatsApp.">
+    <meta property="og:title" content="Flower Delivery Ho Chi Minh City — Balloons, Cakes &amp; Gifts | Surprise Service">
+    <meta property="og:description" content="Flower delivery in Ho Chi Minh City: roses, bouquets and baskets from 600,000₫, helium balloons and cakes. Delivery across the city — 150,000 VND, order via our operator; English support via WhatsApp.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://flowers-nha-trang.online/img/site/og-hcmc.jpg">
+    <meta property="og:url" content="https://flowers-nha-trang.online/hcmc/index-en.html">
+    <meta property="og:site_name" content="Surprise Service Ho Chi Minh">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flower Delivery Ho Chi Minh City — Balloons, Cakes &amp; Gifts | Surprise Service">
+    <meta name="twitter:description" content="Flower delivery in Ho Chi Minh City: roses, bouquets and baskets from 600,000₫, helium balloons and cakes. Delivery across the city — 150,000 VND, order via our operator; English support via WhatsApp.">
+    <meta name="twitter:image" content="https://flowers-nha-trang.online/img/site/og-hcmc.jpg">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYC00Y4EB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NNYC00Y4EB');
+        gtag('config', 'AW-17946655007');
+    </script>
+
+    <link rel="stylesheet" href="/styles.css?v=20261031">
+
+
+    <style>
+        :root {
+            --rose: #c0687a;
+            --rose-light: #fce8ee;
+            --rose-hover: #a8566a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+        }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-img-wrap { overflow: hidden; }
+        .card-img-wrap img {
+            transition: transform 0.45s ease;
+        }
+        .card-img-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        .product-card {
+            border: 1px solid #f0e0e5;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .product-card:hover {
+            border-color: var(--rose);
+            box-shadow: 0 4px 24px rgba(192, 104, 122, 0.1);
+        }
+
+        .btn-rose {
+            border: 1.5px solid var(--rose);
+            color: var(--rose);
+            background: transparent;
+            transition: background 0.22s ease, color 0.22s ease, transform 0.15s ease;
+        }
+        .btn-rose:hover {
+            background: var(--rose);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        .btn-rose:active { transform: scale(0.97); }
+
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .hero-animate  { animation: heroFadeUp 0.75s ease forwards; }
+        .hero-animate-delay  { opacity:0; animation: heroFadeUp 0.75s ease 0.2s forwards; }
+        .hero-animate-delay2 { opacity:0; animation: heroFadeUp 0.75s ease 0.4s forwards; }
+        .btn-rose-filled { background: var(--rose); color:#fff; border:1.5px solid var(--rose); transition: background .22s ease, transform .15s ease; }
+        .btn-rose-filled:hover { background: var(--rose-hover); transform: translateY(-1px); }
+
+
+
+
+        /*MARK-CARD-CSS*/
+        .pcard-slider{position:relative;overflow:hidden;height:16rem;background:#fdf4f7;}
+        .pcard-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;}
+        .pcard-slide.active{opacity:1;}
+        .gallery-slider{height:24rem;}
+        @media(min-width:768px){.gallery-slider{height:30rem;}}
+        .gallery-slider .pcard-slide{object-fit:contain;padding:.75rem;}
+        .pcard-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.96);border:none;width:2.5rem;height:2.5rem;border-radius:999px;font-size:1.6rem;line-height:1;color:#a8566a;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .2s,background .2s,transform .15s;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.22);}
+        .pcard-arrow:hover{opacity:1;background:#fff;}
+        .pcard-prev{left:.5rem;} .pcard-next{right:.5rem;}
+        .pcard-dots{position:absolute;bottom:.55rem;left:0;right:0;display:flex;gap:.3rem;justify-content:center;z-index:3;}
+        .pcard-dot{width:.45rem;height:.45rem;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.3);transition:background .2s;}
+        .pcard-dot.active{background:#fff;}
+        .cat-filters{display:flex;flex-direction:column;gap:.75rem;align-items:center;margin-bottom:2rem;}
+        .filt-group{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;}
+        .filt-group.color-hidden{display:none;}
+        .filt{background:#fff;border:1px solid #f0e0e5;color:#6b6b6b;font-size:.8rem;font-weight:500;padding:.45rem .9rem;border-radius:999px;cursor:pointer;transition:all .2s;}
+        .filt:hover{border-color:var(--rose);color:var(--rose);}
+        .filt.active{background:var(--rose);color:#fff;border-color:var(--rose);}
+        /*END-CARD-CSS*/
+    </style>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": ["Florist","LocalBusiness"], "aggregateRating": {"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"150","bestRating":"5","worstRating":"1"},
+      "@id": "https://flowers-nha-trang.online/hcmc/index-en.html",
+      "name": "Surprise Service Ho Chi Minh",
+      "description": "Flower and balloon delivery in Ho Chi Minh City. Orders are taken by our operator on WhatsApp or Telegram; same-day orders until 17:00.",
+      "url": "https://flowers-nha-trang.online/hcmc/index-en.html",
+      "telephone": "+37443529162",
+      "image": "/img/site/og-hcmc.jpg",
+      "address": {"@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN"},
+      "geo": {"@type": "GeoCoordinates", "latitude": 12.2388, "longitude": 109.1967},
+      "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:00", "closes": "21:00"},
+      "priceRange": "$$"
+    }
+    </script>
+<link rel="preload" as="image" href="/img/site/home-order.webp" fetchpriority="high">
+<style>@media (max-width:768px){img[src^="img/site/home-"]{object-position:right center !important}}</style>
+<style>/*THIN-BANNERS 19.10.2026 v2*/
+.hbs{padding-top:14px!important;padding-bottom:14px!important}
+.hbs+.hbs,.hbs+section .hb{border-top:0}
+.hbs{position:relative}
+.hbs+.hbs::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#e7b3c0,transparent)}
+.hb{height:170px!important;border-radius:22px!important;background:#4b403a!important;box-shadow:0 6px 20px rgba(28,25,23,.10)}
+.hb>img{position:absolute!important;top:0;right:0;left:auto;height:100%!important;width:auto!important;max-width:70%;object-fit:contain!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}
+.hb>div.flex{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:14px;padding:0 36px!important}
+.hb p{display:none!important}
+.hb h2{font-size:clamp(22px,2.6vw,34px)!important;margin:0!important;line-height:1.15!important}
+.hb span{margin:0!important;padding:.6rem 1.2rem!important;align-self:flex-start!important;white-space:nowrap;flex-shrink:0}
+@media(max-width:640px){.hbs{padding-top:10px!important;padding-bottom:10px!important}.hb{height:126px!important;border-radius:16px!important}.hb>img{max-width:78%}.hb>div.flex{padding:0 16px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:8px}.hb h2{font-size:19px!important}.hb span{font-size:12px!important;padding:.4rem .8rem!important;align-self:flex-start!important}}
+</style>
+<style>/*LIGHT-BANNERS 31.10.2026*/
+.hb{background:#fdeef2!important;border:1px solid #f6dbe2;box-shadow:0 6px 18px rgba(192,104,122,.12)!important}
+.hb>div.absolute:not(.flex){display:none!important}
+.hb h2{color:#1a1a1a!important}
+.hb span{background:#c0687a!important;color:#fff!important;border:0!important}
+.hb:hover span{background:#a94f63!important;color:#fff!important}
+</style>
+<style>/*REVIEWS-COMPACT 19.10.2026*/
+#reviews{padding-top:24px!important;padding-bottom:24px!important}
+#reviews .rv-card{flex:0 0 210px!important;max-width:210px!important;padding:0!important;gap:0!important;overflow:hidden;border-radius:14px}
+#reviews .rv-photo{order:-1;height:150px!important;margin:0!important;border-radius:0!important;border-bottom:1px solid #efeae7}
+#reviews .rv-nav{top:80px!important}
+#reviews .rv-card:not(.rv-card--img)::before{content:"Review without photo";order:-1;display:flex;align-items:center;justify-content:center;font:500 13px/1.3 Montserrat,"Noto Sans KR",Arial,sans-serif;letter-spacing:.06em;color:#b06a7c;height:150px;background:linear-gradient(135deg,#fdf0f4,#fff7f9);border-bottom:1px solid #efeae7}
+#reviews .rv-head{padding:10px 12px 0;gap:.5rem}
+#reviews .rv-ava{width:30px;height:30px;font-size:.85rem}
+#reviews .rv-name{font-size:.8rem}#reviews .rv-date{font-size:.68rem}
+#reviews .rv-stars{padding:4px 12px 6px;font-size:.8rem;border-bottom:1px solid #f3eeeb}
+#reviews .rv-text,#reviews .rv-text--full{display:block!important;-webkit-line-clamp:none!important;overflow-y:auto!important;overflow-x:hidden!important;max-height:118px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e7b3c0 transparent;font-size:.78rem!important;line-height:1.45!important;padding:8px 10px 10px 12px;margin:0 2px 8px 0}
+#reviews .rv-text::-webkit-scrollbar{width:4px}#reviews .rv-text::-webkit-scrollbar-thumb{background:#e7b3c0;border-radius:4px}
+#reviews .rv-badge{margin:6px 12px 0}
+#reviews .rv-track{gap:.75rem}
+@media(max-width:640px){#reviews .rv-card{flex-basis:180px!important;max-width:180px!important}#reviews .rv-photo,#reviews .rv-card:not(.rv-card--img)::before{height:130px!important}}
+#reviews .rv-catph{order:-1;position:relative;height:150px;border-bottom:1px solid #efeae7;overflow:hidden}
+#reviews .rv-catph .rv-photo{height:100%!important;border:0!important;object-position:center 55%}
+#reviews .rv-catph span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:#8a807b;font-size:10px;font-weight:600;letter-spacing:.03em;border-radius:999px;padding:2px 8px}
+@media(max-width:640px){#reviews .rv-catph{height:130px}}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z6dyodb1l2");</script><script src="/js/t.js" defer></script>
+<script src="/js/city.js?v=20261217a" defer></script>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Top banner -->
+    <div style="background:#fce8ee; color:#a8566a;" class="text-xs py-2 text-center tracking-widest font-medium uppercase">
+        Quality · Responsibility · Punctuality
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-100"><div class="max-w-5xl mx-auto px-4 py-3 hidden lg:flex justify-between items-center gap-4"><a href="index-en.html" class="flex items-center gap-3" style="text-decoration:none"><img src="/img/site/logo-hcmc.webp" alt="Flower and balloon delivery in Ho Chi Minh City" class="h-12 w-12 rounded-xl object-cover" width="800" height="800" loading="lazy" decoding="async"><span class="font-medium text-xs leading-tight text-stone-600 tracking-wide"><b style="font-weight:700;color:#a8566a">Surprise Service Ho Chi Minh</b><br>Surprises for your loved ones in Ho Chi Minh City</span></a><nav class="flex items-center gap-1 text-xs font-medium"><a href="catalog-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🌸 Catalog</a><a href="cvety-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">💐 Flowers</a><a href="balloons-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🎈 Balloons</a><a href="torty-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🎂 Cakes</a><a href="podarki-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🎁 Gifts</a><a href="prazdnik-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">🎉 Party decor</a><a href="blog-en.html" class="px-3 py-1.5 rounded-lg text-stone-500 hover:text-[#c0687a] hover:bg-stone-50 transition">📖 Articles</a></nav><div class="flex items-center gap-3 text-xl"><a href="cart.html" class="text-stone-400 hover:text-[#c0687a] transition" aria-label="Cart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 328c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg></a><a href="https://wa.me/37443529162" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-[#c0687a] transition" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://t.me/babaskin_o" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-[#c0687a] transition" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://instagram.com/flowers_vietnam_inst" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-[#c0687a] transition" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div><div id="langbar" style="display:flex;align-items:center;gap:4px;flex-shrink:0"><a href="index.html" style="padding:3px 8px;border-radius:8px;color:#78716c;font-size:11px;text-decoration:none">🇷🇺 RU</a><span style="padding:3px 8px;border-radius:8px;color:#fff;font-size:11px;background:#c0687a">🇬🇧 EN</span><a href="index-kr.html" style="padding:3px 8px;border-radius:8px;color:#78716c;font-size:11px;text-decoration:none">🇰🇷 KR</a></div></div><div class="lg:hidden" style="border-top:1px solid #f5f5f4;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:64rem;margin:0 auto"><a href="index-en.html" style="display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none"><img src="/img/site/logo-hcmc.webp" alt="Flower and balloon delivery in Ho Chi Minh City" style="width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0" width="800" height="800" loading="lazy" decoding="async"><span style="font-weight:500;font-size:11px;line-height:1.2;color:#57534e"><b style="font-weight:700;color:#a8566a">Surprise Service Ho Chi Minh</b><br>Surprises for your loved ones in Ho Chi Minh City</span></a><div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><div class="hidden md:flex items-center" style="gap:8px"><a href="cart.html" aria-label="Cart" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px;color:#a94f63;border-color:#e7c3cd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 328c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg></a><a href="https://wa.me/37443529162" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://t.me/babaskin_o" target="_blank" rel="noopener noreferrer" aria-label="Telegram" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://instagram.com/flowers_vietnam_inst" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;color:#78716c;text-decoration:none;font-size:16px;flex-shrink:0;border-radius:9999px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div><div id="langbar" style="display:flex;align-items:center;gap:4px;flex-shrink:0"><a href="index.html" style="padding:3px 8px;border-radius:8px;color:#78716c;font-size:11px;text-decoration:none">🇷🇺 RU</a><span style="padding:3px 8px;border-radius:8px;color:#fff;font-size:11px;background:#c0687a">🇬🇧 EN</span><a href="index-kr.html" style="padding:3px 8px;border-radius:8px;color:#78716c;font-size:11px;text-decoration:none">🇰🇷 KR</a></div><button type="button" aria-label="Menu" onclick="document.getElementById('mnav').classList.toggle('hidden')" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;border-radius:10px;color:#57534e;background:#fff;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button></div></div><div id="mnav" class="hidden" style="border-top:1px solid #f5f5f4;padding:8px;background:#fff;font-size:14px;font-weight:500;max-width:64rem;margin:0 auto"><a href="index-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🏠 Home</a><a href="catalog-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🌸 Catalog</a><a href="cvety-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">💐 Flowers</a><a href="balloons-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🎈 Balloons</a><a href="torty-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🎂 Cakes</a><a href="podarki-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🎁 Gifts</a><a href="prazdnik-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🎉 Party decor</a><a href="blog-en.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">📖 Articles</a><a href="cart.html" style="display:block;padding:10px 8px;border-radius:8px;color:#57534e;text-decoration:none">🛒 Cart</a></div></header>
+<!--HCMC-BANNER-->
+<section style="padding:12px 12px 0;max-width:1320px;margin:0 auto;width:100%;"><div style="position:relative;border-radius:22px;overflow:hidden;height:clamp(170px,26vw,300px);background:#1f2433;"><picture><source media="(max-width:640px)" srcset="/img/site/hcmc-banner-m.webp"><img src="/img/site/hcmc-banner.webp" alt="Ho Chi Minh City, Vietnam — the city centre at dusk" width="1600" height="600" loading="eager" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></picture><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.55) 100%);"></div><div style="position:absolute;left:0;right:0;bottom:0;padding:18px 20px;text-align:center;color:#fff;"><div style="font-family:Georgia,'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3.4vw,38px);line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.5);">Surprise Service Ho Chi Minh</div><div style="font-size:clamp(12px,1.5vw,16px);margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.6);">Flowers, balloons, cakes and gifts delivered in Ho Chi Minh City</div></div></div></section>
+
+
+    <!-- HERO-FIRST-SCREEN (30.09.2026): УТП слева + 4 категории и отзывы справа, без прокрутки -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap&subset=cyrillic" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap&subset=cyrillic" rel="stylesheet">
+    <style>
+    .hs{min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);display:flex;background:linear-gradient(180deg,#fff 0%,#fdf4f7 100%)}
+    .hs-in{max-width:1320px;width:100%;margin:0 auto;padding:12px 16px;display:grid;grid-template-columns:minmax(250px,300px) 1fr;gap:14px}
+    .hs-left{background:#fff;border:1px solid #f0d0d8;border-radius:22px;box-shadow:0 6px 24px rgba(192,104,122,.07);padding:16px 16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+    .hs-h1{font-family:Georgia,'Playfair Display',serif;font-style:italic;font-weight:500;color:#1a1a1a;font-size:clamp(22px,2.2vw,30px);line-height:1.15;margin:0 0 8px}
+    .hs-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#c0687a;font-weight:600;letter-spacing:.2px;font-size:clamp(18px,1.65vw,23px);line-height:1.2;margin:0 0 12px}
+    .hs-txt{color:#57534e;font-size:13px;line-height:1.45;margin:0 0 8px}
+    .hs-small{color:#c0687a;font-size:12px;margin:0 0 2px}
+    .hs-btns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .hs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .hs-row a{font-size:12px;padding:.6rem .3rem!important}
+    .hs-trust{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:#8a807b}
+    .hs-right{display:flex;flex-direction:column;gap:12px;min-height:0}
+    .hs-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+    .hc{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #f0d0d8;min-height:150px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+    .hc-track{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .hc-track::-webkit-scrollbar{display:none}
+    .hc-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+    .hc-lbl{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 22px;background:linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,0));color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+    .hc-top{position:absolute;top:0;left:0;right:0;height:auto;z-index:2;display:flex;align-items:flex-start;justify-content:center;padding:12px 8px 34px;text-decoration:none;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:auto}
+    .hc-top b{font-family:'Montserrat','Noto Sans KR','Helvetica Neue',Arial,sans-serif;font-style:normal;font-weight:500;font-size:clamp(14px,1.3vw,18px);line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+    .hc-lbl .hc-open{flex:0 0 auto;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:.45rem 1.1rem;margin-top:4px;transition:.2s}
+    .hc-lbl:hover .hc-open{background:#fff;color:#a94f63}
+    .hc-arr{position:absolute;top:55%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:#a8566a;font-size:20px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+    .hc-prev{left:6px}.hc-next{right:6px}
+    .hc-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:4px;justify-content:center;pointer-events:none}
+    .hc-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5)}.hc-dots i.on{background:#fff}
+    .hs-all{display:block;text-align:center;font-weight:600;font-size:14px;padding:.7rem 1rem;border-radius:14px;text-decoration:none}
+    .hs-cta{background:#c0687a!important;border:1.5px solid #c0687a!important;color:#fff!important;font-weight:600!important;letter-spacing:.2px;box-shadow:0 6px 18px rgba(192,104,122,.25)}
+    .hs-cta:hover{background:#a94f63!important;border-color:#a94f63!important;color:#fff!important;transform:translateY(-1px)}
+    .hs-rev{background:#fff;border:1px solid #efeae7;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px}
+    .hs-rev-h{flex:0 0 auto;text-align:center;font-size:12px;color:#57534e;line-height:1.3}
+    .hs-rev-h b{display:block;font-size:14px;color:#1a1a1a}.hs-rev-h .s{color:#fbbc04;letter-spacing:1px}
+    .hs-rev-h a{color:#c0687a;font-size:11px}
+    .hr-box{position:relative;flex:1;min-height:74px}
+    .hr-item{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:flex;flex-direction:column;justify-content:center}
+    .hr-item.on{opacity:1}
+    .hr-stars{color:#fbbc04;font-size:12px;letter-spacing:1px}
+    .hr-item p{margin:2px 0;font-size:13px;color:#57514e;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .hr-name{font-size:11px;color:#9c9490}
+    @media(max-width:899px){
+      .hs{min-height:0}
+      .hs-in{grid-template-columns:1fr;padding:10px 12px;gap:10px}
+      .hs-left{padding:14px 14px}
+      .hs-h1{font-size:22px;margin-bottom:4px}.hs-sub{font-size:14px;margin-bottom:6px}
+      .hs-txt{font-size:12px;margin-bottom:4px}
+      .hs-btns{margin-top:8px}.hs-trust{display:none}
+      .hs-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px}
+      .hc{aspect-ratio:3/4;min-height:0}
+      .hc-arr{display:none}
+      .hc-lbl{padding:26px 8px 18px;gap:6px}.hc-top{padding:8px 6px 24px}.hc-track{top:0}.hc-top b{font-size:12px;letter-spacing:.12em}.hc-lbl .hc-open{font-size:10px;padding:.3rem .8rem}
+      .hs-rev{flex-direction:column;align-items:stretch;gap:6px}
+      .hs-rev-h{display:flex;gap:8px;align-items:center;justify-content:center}.hs-rev-h b{display:inline}
+      .hr-box{min-height:80px}
+    }
+    .hs-catb{border-width:1.5px}
+    </style>
+    <style>.hs-h1 .hs-l{display:block}.hs-h1 .hs-t{display:block;font-size:.72em;margin-top:8px;line-height:1.25}.hs-small{font-size:15px!important;margin:12px 0 4px!important}#countdown{font-size:14px!important}@media(max-width:768px){.hs-small{font-size:14px!important;margin:8px 0 2px!important}#countdown{font-size:13px!important}}</style>
+    <section class="hs">
+      <div class="hs-in">
+        <div class="hs-left">
+          <h1 class="hs-h1">Flower Delivery<br>in Ho Chi Minh City<br><span style="font-size:.72em;line-height:1.25">balloons, cakes &amp; gifts — Surprise Service</span></h1>
+          <p class="hs-small">🕐 open daily from 07:00 to 21:00</p>
+          <p id="countdown" aria-live="polite" style="min-height:1.1rem;color:#c0687a;font-size:12px;margin:0">⏱ Urgent delivery today — via an operator until 17:00.</p>
+          <div class="hs-btns">
+            <a href="order.html" class="btn-rose hs-cta flex items-center justify-center gap-2 font-medium py-3 px-5 rounded-xl text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 328c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg> Order via operator</a>
+            <a href="catalog-en.html" class="btn-rose hs-catb flex items-center justify-center gap-2 font-medium py-3 px-5 rounded-xl text-sm">🌸 Full catalog →</a>
+            <div class="hs-row" style="grid-template-columns:repeat(2,1fr)">
+              <a href="https://wa.me/37443529162?text=Hello,%20I'd%20like%20to%20order%20flowers" target="_blank" class="btn-rose flex items-center justify-center gap-1 font-medium rounded-xl" rel="noopener noreferrer"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp </a><a href="https://instagram.com/flowers_vietnam_inst" target="_blank" class="btn-rose flex items-center justify-center gap-1 font-medium rounded-xl" rel="noopener noreferrer"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg> Instagram </a>
+            </div>
+          </div>
+          <div class="hs-trust"><span>💐 fresh bouquets</span><span>⭐ 157 Google reviews</span><span>💵 pay on delivery</span></div>
+        </div>
+        <div class="hs-right">
+          <div class="hs-grid">
+        <div class="hc" data-href="cvety-en.html">
+          <div class="hc-track"><img src="/img/products/101-krasnaya-roza-chernaya-upakovka/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="eager" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/yarkaya-sbornaya-korzina-rozovo-fioletovaya/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="600" height="800" loading="lazy" decoding="async"><img src="/img/products/7-vetok-liliy/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="800" height="926" loading="lazy" decoding="async"><img src="/img/products/101-rozovyh-roz-korzina-bukva-k/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/51-fioletovaya-roza-v-upakovke/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/5-vetok-eustomy-belaya-upakovka/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/301-roza-persikovyy-ottenok-belaya-upakovka/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/51-korallovaya-roza-v-upakovke/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/101-zhelto-krasnaya-roza-belaya-upakovka/1.webp" alt="Flower bouquet — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <button type="button" class="hc-arr hc-prev" aria-label="Previous">‹</button><button type="button" class="hc-arr hc-next" aria-label="Next">›</button>
+          <a class="hc-top" href="cvety-en.html"><b>Flowers</b></a><a class="hc-lbl" href="cvety-en.html"><span class="hc-open">Open</span></a>
+          <div class="hc-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div><div class="hc" data-href="balloons-en.html">
+          <div class="hc-track"><img src="/img/products/nabor-sharov-m-cherno-zolotoy/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="600" height="800" loading="eager" decoding="async"><img src="/img/products/35-serebristo-chernyh-gelievyh-sharov-pod-potolok/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/sine-serebryanyy-nabor-sharov-m/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/nabor-sharov-m-10-serdec/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/2-stoyki-po-7-folgirovannyh-sharov-serdca/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/nabor-sharov-s-7-rozovo-fioletovyh/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/nabor-sharov-s-zolotye-cifry-30/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/27-cherno-belyh-rezinovyh-geliyevyh-sharov-svyazka/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/yarkaya-sbornaya-korzina-15-rozovyh-sharov/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/yarkiy-nabor-sharov-s/1.webp" alt="Helium balloons — delivery in Ho Chi Minh City" width="600" height="800" loading="lazy" decoding="async"></div>
+          <button type="button" class="hc-arr hc-prev" aria-label="Previous">‹</button><button type="button" class="hc-arr hc-next" aria-label="Next">›</button>
+          <a class="hc-top" href="balloons-en.html"><b>Balloons</b></a><a class="hc-lbl" href="balloons-en.html"><span class="hc-open">Open</span></a>
+          <div class="hc-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div><div class="hc" data-href="torty-en.html">
+          <div class="hc-track"><img src="/img/products/tort-klubnichnyy-slivochnyy-happy-birthday/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="900" height="1200" loading="eager" decoding="async"><img src="/img/products/tort-korallovye-rozy/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/tort-shokoladnyy-dollary-klubnika-serdce-love/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="600" height="800" loading="lazy" decoding="async"><img src="/img/products/tort-belyy-kremovyy-klubnika-svechi-happy-birthday/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="600" height="800" loading="lazy" decoding="async"><img src="/img/products/tort-rozovye-kremovye-rozy-happy-birthday/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/tort-love-s-dollarami-klubnika/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="600" height="800" loading="lazy" decoding="async"><img src="/img/products/tort-mini-shokoladnyy-oreo/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/tort-futbolnyy-igroki-pole/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/tort-pirozhnoe-s-kremovymi-rozami/1.webp" alt="Cakes — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <button type="button" class="hc-arr hc-prev" aria-label="Previous">‹</button><button type="button" class="hc-arr hc-next" aria-label="Next">›</button>
+          <a class="hc-top" href="torty-en.html"><b>Cakes</b></a><a class="hc-lbl" href="torty-en.html"><span class="hc-open">Open</span></a>
+          <div class="hc-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div><div class="hc" data-href="podarki-en.html">
+          <div class="hc-track"><img src="/img/products/podarochnyy-nabor-zhenskiy/1.webp" alt="Women's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="eager" decoding="async"><img src="/img/products/podarochnyy-nabor-muzhskoy/1.webp" alt="Men's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-zhenskiy/2.webp" alt="Women's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-muzhskoy/2.webp" alt="Men's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-kofeynyy-vkus-vietnama/1.webp" alt="'Coffee taste of Vietnam' gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-zhenskiy/3.webp" alt="Women's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-muzhskoy/3.webp" alt="Men's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-kofeynyy-vkus-vietnama-bolshoy/1.webp" alt="'Coffee taste of Vietnam' gift set — delivery in Ho Chi Minh City" width="600" height="800" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-zhenskiy/4.webp" alt="Women's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/podarochnyy-nabor-muzhskoy/4.webp" alt="Men's gift set — delivery in Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <button type="button" class="hc-arr hc-prev" aria-label="Previous">‹</button><button type="button" class="hc-arr hc-next" aria-label="Next">›</button>
+          <a class="hc-top" href="podarki-en.html"><b>Gifts</b></a><a class="hc-lbl" href="podarki-en.html"><span class="hc-open">Open</span></a>
+          <div class="hc-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div><div class="hc" data-href="prazdnik-en.html">
+          <div class="hc-track"><img src="/img/products/nabor-prazdnik-den-rozhdeniya-devochki/1.webp?v=20261121" alt="Party decoration set — Ho Chi Minh City" width="1200" height="800" loading="eager" decoding="async"><img src="/img/products/nabor-prazdnik-romanticheskiy-vecher-rozovyy/1.webp" alt="Ready romantic evening decoration set" width="800" height="533" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-medovyy-mesyac-krasnyy/1.webp" alt="Ready honeymoon decoration set" width="960" height="1200" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-den-rozhdeniya-malchika/1.webp?v=20261121" alt="Party decoration set — Ho Chi Minh City" width="1200" height="675" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-vzroslyy-zolotaya-gamma/1.webp?v=20261121" alt="Party decoration set — Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-vzroslyy-rozovyy/1.webp" alt="Party decoration set — Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-den-rozhdeniya-parnya/1.webp" alt="Party decoration set — Ho Chi Minh City" width="1200" height="900" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-den-rozhdeniya-devochki/2.webp?v=20261121" alt="Party decoration set — Ho Chi Minh City" width="1200" height="800" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-den-rozhdeniya-malchika/2.webp?v=20261121" alt="Party decoration set — Ho Chi Minh City" width="1200" height="675" loading="lazy" decoding="async"><img src="/img/products/nabor-prazdnik-vzroslyy-rozovyy/2.webp" alt="Party decoration set — Ho Chi Minh City" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <button type="button" class="hc-arr hc-prev" aria-label="Previous">‹</button><button type="button" class="hc-arr hc-next" aria-label="Next">›</button>
+          <a class="hc-top" href="prazdnik-en.html"><b>Party décor</b></a><a class="hc-lbl" href="prazdnik-en.html"><span class="hc-open">Open</span></a>
+          <div class="hc-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div><div class="hc" data-href="catalog-en.html">
+          <div class="hc-track"><img src="/img/products/501-krasnaya-roza-v-ogromnoy-korzine/1.webp" alt="All products" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/401-krasnaya-roza-v-korzine/1.webp" alt="All products" width="576" height="800" loading="lazy" decoding="async"><img src="/img/products/151-krasnaya-roza-v-korzine/1.webp" alt="All products" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/101-roza-v-korzine/1.webp" alt="All products" width="900" height="1200" loading="lazy" decoding="async"><img src="/img/products/101-belaya-roza-korzina-belaya-lenta/1.webp" alt="All products" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <button type="button" class="hc-arr hc-prev" aria-label="Previous">‹</button><button type="button" class="hc-arr hc-next" aria-label="Next">›</button>
+          <a class="hc-top" href="catalog-en.html"><b>All products</b></a><a class="hc-lbl" href="catalog-en.html"><span class="hc-open">Open</span></a>
+          <div class="hc-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+    (function(){
+      document.querySelectorAll('.hc').forEach(function(c,ci){
+        var t=c.querySelector('.hc-track'),d=c.querySelectorAll('.hc-dots i'),n=t.children.length,moved=false,x0=0,hold=false;
+        function idx(){return Math.round(t.scrollLeft/t.clientWidth);}
+        function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});}
+        t.addEventListener('scroll',function(){var i=idx();d.forEach(function(e,k){e.classList.toggle('on',k===i);});},{passive:true});
+        c.querySelector('.hc-prev').addEventListener('click',function(e){e.stopPropagation();go(idx()-1);});
+        c.querySelector('.hc-next').addEventListener('click',function(e){e.stopPropagation();go(idx()+1);});
+        t.addEventListener('pointerdown',function(e){x0=e.clientX;moved=false;});
+        t.addEventListener('pointerup',function(e){if(Math.abs(e.clientX-x0)>8)moved=true;});
+        t.addEventListener('click',function(){if(!moved)location.href=c.getAttribute('data-href');});
+        c.addEventListener('mouseenter',function(){hold=true;});c.addEventListener('mouseleave',function(){hold=false;});
+        t.addEventListener('touchstart',function(){hold=true;},{passive:true});
+        setTimeout(function(){setInterval(function(){if(!hold&&!document.hidden)go(idx()+1);},4000);},ci*900);
+      });
+      var r=document.querySelectorAll('.hr-item'),k=0;
+      if(r.length>1)setInterval(function(){r[k].classList.remove('on');k=(k+1)%r.length;r[k].classList.add('on');},5000);
+    })();
+    </script>
+<!-- trust (19.10.2026: thin line) -->
+    <section class="reveal px-4 border-b border-stone-100" style="padding-top:10px;padding-bottom:10px">
+        <div class="max-w-4xl mx-auto" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;font-size:13px;color:#78716c">
+            <span><b style="color:#1a1a1a;font-size:15px">2000+</b> bouquets delivered</span>
+            <span  style="color:#78716c;text-decoration:none"><b style="color:#1a1a1a;font-size:15px">157</b> <span style="color:#fbbc04"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg></span> <span style="color:#c0687a;text-decoration:underline">reviews on Google</span></span>
+            <span>💵 pay on delivery</span>
+        </div>
+    </section>
+
+    <!-- Anchor buttons -->
+    <div class="py-4 px-4 border-b border-stone-100">
+        <div class="max-w-4xl mx-auto flex flex-wrap gap-3 justify-center">
+            <a href="#info" class="inline-flex items-center gap-2 text-xs font-medium text-stone-500 bg-white hover:bg-stone-50 border border-stone-200 rounded-full px-4 py-2 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg> delivery info
+            </a>
+            <a href="#delivery" class="inline-flex items-center gap-2 text-xs font-medium text-stone-500 bg-white hover:bg-stone-50 border border-stone-200 rounded-full px-4 py-2 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M512 80c8.8 0 16 7.2 16 16v32H48V96c0-8.8 7.2-16 16-16H512zm16 144V416c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V224H528zM64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm56 304c-13.3 0-24 10.7-24 24s10.7 24 24 24h48c13.3 0 24-10.7 24-24s-10.7-24-24-24H120zm128 0c-13.3 0-24 10.7-24 24s10.7 24 24 24H360c13.3 0 24-10.7 24-24s-10.7-24-24-24H248z"/></svg> payment methods
+            </a>
+        </div>
+    </div>
+
+    <!--REVIEWS-START-->
+    <section id="reviews" class="reveal py-10 px-4 border-b border-stone-100">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="font-serif text-2xl font-bold text-center mb-1" style="color:#1a1a1a;">Google reviews</h3>
+            <p class="text-center text-stone-400 text-sm mb-2">Real reviews from our customers</p>
+            <div class="rv-rate"><span class="s">★★★★★</span><span>157 reviews on Google</span></div>
+            <style>
+.rv-wrap{position:relative;max-width:72rem;margin:0 auto}
+.rv-top{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:.25rem}
+.rv-top .rv-g{font-weight:600;color:#1a1a1a}
+.rv-rate{display:flex;align-items:center;justify-content:center;gap:.4rem;color:#9c9490;font-size:.82rem;margin-bottom:1.25rem}
+.rv-rate .s{color:#fbbc04;letter-spacing:1px}
+.rv-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;scrollbar-width:none}
+.rv-track::-webkit-scrollbar{display:none}
+.rv-card{scroll-snap-align:start;flex:0 0 300px;max-width:300px;background:#fff;border:1px solid #efeae7;border-radius:1rem;padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.65rem;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+@media(min-width:640px){.rv-card{flex-basis:332px;max-width:332px}}
+.rv-head{display:flex;align-items:center;gap:.65rem}
+.rv-ava{width:42px;height:42px;border-radius:50%;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex:0 0 auto}
+.rv-meta{flex:1 1 auto;min-width:0}
+.rv-name{font-weight:600;color:#1a1a1a;font-size:.92rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-date{color:#9c9490;font-size:.75rem;margin-top:2px}
+.rv-date.rv-glink{display:inline-block;text-decoration:none}
+.rv-date.rv-glink:hover{color:#c0687a;text-decoration:underline}
+.rv-badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:999px;width:fit-content;letter-spacing:.2px}
+.rv-badge--kr{background:#e7f4ec;color:#1f7a44;border:1px solid #cfe9d9}
+.rv-badge--intl{background:#f2efec;color:#8a807b;border:1px solid #e7e1de}
+.rv-stars{color:#fbbc04;font-size:.98rem;letter-spacing:1.5px}
+.rv-text{color:#57514e;font-size:.88rem;line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.rv-text--full{display:block;-webkit-line-clamp:none;overflow:visible}
+.rv-photo{width:100%;height:200px;object-fit:cover;border-radius:.7rem;margin-top:.15rem;display:block;background:#f3efec}
+.rv-nav{position:absolute;top:48%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e7e1de;box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#80757a;z-index:5;transition:.2s}
+.rv-nav:hover{color:#c0687a;border-color:#e7c3cd}
+.rv-prev{left:-6px}.rv-next{right:-6px}
+@media(max-width:680px){.rv-nav{display:none}}
+.rv-cta{text-align:center;margin-top:.5rem}
+</style>
+            <div class="rv-wrap">
+                <button class="rv-nav rv-prev" id="rvPrev-en" aria-label="Previous" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                <div class="rv-track" id="rvTrack-en">
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#8E24AA">A</div>
+<div class="rv-meta"><div class="rv-name">Alexandra Morozova</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Very grateful for the prompt delivery and communication! Same day, right on the minute. The flowers really delighted my mum on her birthday. They&#x27;re fresh and in perfect condition ❤️ I recommend this service — they delivered to a hotel in Cam Ranh.</p>
+<img class="rv-photo" src="/img/site/reviews/alexandra.webp" alt="Alexandra Morozova — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="591" height="799">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#00695C">Д</div>
+<div class="rv-meta"><div class="rv-name">Дмитрий Ясюлевич</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">A super flower shop. Everything is fast, clear and straightforward. The flowers are fresh and very beautiful. Delivery is fast and reliable!!! Many thanks!!!</p>
+<img class="rv-photo" src="/img/site/reviews/dmitriy-ya.webp" alt="Дмитрий Ясюлевич — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="591" height="468">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#1565C0">А</div>
+<div class="rv-meta"><div class="rv-name">Артур Белов</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Great job!) Well done. We messaged yesterday, discussed everything and agreed. They reply very quickly and are ready for any request. Payment by transfer in rubles, very convenient! Good luck with your beautiful business that brings people smiles and joy. Keep it up!) 👏🔥🚀🎉👍</p>
+<img class="rv-photo" src="/img/site/reviews/artur.webp" alt="Артур Белов — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="591" height="615">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#AD1457">Н</div>
+<div class="rv-meta"><div class="rv-name">Никита Гойнов</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Didn&#x27;t expect such speed — delivered fast, very beautiful flowers 🤩 my wife is thrilled, I recommend it. You won&#x27;t regret it 😎</p>
+<img class="rv-photo" src="/img/site/reviews/nikita.webp" alt="Никита Гойнов — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="540" height="345">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#C2185B">И</div>
+<div class="rv-meta"><div class="rv-name">Илона Иванова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">I ordered delivery remotely from Russia to Nha Trang. The courier replies instantly, understands every detail, and a card came with the gorgeous bouquet as a gift. Truly, if you want to surprise your loved ones on holiday — no matter whether you&#x27;re there or not. I recommend this service.</p>
+<img class="rv-photo" src="/img/site/reviews/ilona.webp" alt="Илона Иванова — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="934">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#00838F">Д</div>
+<div class="rv-meta"><div class="rv-name">Данил Мухаметгалиев</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">An extremely responsive company, pleasant communication, all deadlines were met. I recommend it, loved everything! The surprise was a success!</p>
+<img class="rv-photo" src="/img/site/reviews/danil.webp" alt="Данил Мухаметгалиев — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="373">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#6A1B9A">В</div>
+<div class="rv-meta"><div class="rv-name">Валерия Белова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">The guys helped me congratulate a friend. I couldn&#x27;t pick today&#x27;s date on the site, so I messaged on Telegram — they advised very promptly, helped, put it together and delivered in literally an hour or so ❤️ A wonderful service with incredibly nice people 🌸 Wishing you prosperity!</p>
+<img class="rv-photo" src="/img/site/reviews/valeria.webp" alt="Валерия Белова — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="941">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#455A64">Y</div>
+<div class="rv-meta"><div class="rv-name">Yernar Assanov</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">When ordering a bouquet from Kazakhstan, I caught myself thinking: &#x27;Gosh, I hope they&#x27;re not scammers&#x27; 😄 But I worried for nothing. Everything went perfectly: delivered on time, they sent a photo report, and it was exactly as promised. I really liked the service. You can genuinely trust these guys — everything is done precisely, on time and without any worry. Thank you for the excellent service!</p>
+<img class="rv-photo" src="/img/site/reviews/yernar.webp" alt="Yernar Assanov — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="941">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#7CB342">А</div>
+<div class="rv-meta"><div class="rv-name">Алекс Алекс</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Ordered, they put it together and delivered super fast. Big thanks. I ordered 101 roses. The bouquet is very beautiful. 🤩</p>
+<img class="rv-photo" src="/img/site/reviews/alex.webp" alt="Алекс Алекс — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="486">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#5E35B1">Н</div>
+<div class="rv-meta"><div class="rv-name">Наталья Валерьевна Елисеева</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Thank you for the beautiful flowers and fast delivery. I wish you prosperity 🙏</p>
+<img class="rv-photo" src="/img/site/reviews/natalya-e.webp" alt="Наталья Валерьевна Елисеева — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="483">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#D81B60">Е</div>
+<div class="rv-meta"><div class="rv-name">Елизавета Токмакова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">The bouquet is gorgeous 😍, delivery exactly on time. The flowers last a very long time, looking unchanged!! Thank you so much!</p>
+<img class="rv-photo" src="/img/site/reviews/elizaveta-t.webp" alt="Елизавета Токмакова — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="366">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#039BE5">V</div>
+<div class="rv-meta"><div class="rv-name">Vitaly Smytskoy</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Absolute delight, everything prompt and high quality, really lovely flowers!!! Success and prosperity to your business!!!</p>
+<img class="rv-photo" src="/img/site/reviews/vitaly-s.webp" alt="Vitaly Smytskoy — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="700" height="404">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#757575">Д</div>
+<div class="rv-meta"><div class="rv-name">Дмитрий К</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Great flowers! Good service, fast delivery!</p>
+<img class="rv-photo" src="/img/site/reviews/dmitriy.webp" alt="Дмитрий К — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="525" height="346">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#1565C0">Д</div>
+<div class="rv-meta"><div class="rv-name">Диана Новикова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Gorgeous bouquet!!! Well done!!! Huge thanks!!!</p>
+<img class="rv-photo" src="/img/site/reviews/diana-n.webp" alt="Диана Новикова — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="525" height="282">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#E53935">Ж</div>
+<div class="rv-meta"><div class="rv-name">Жанылай Акбаева</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">I never imagined I could order flowers from a Russian-speaking florist in Nha Trang! That&#x27;s awesome! They delivered fresh roses to the birthday girl super fast! Thank you so much!</p>
+<img class="rv-photo" src="/img/site/reviews/zhanylai.webp" alt="Жанылай Акбаева — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="520" height="356">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#1E88E5">В</div>
+<div class="rv-meta"><div class="rv-name">Виталий Олегович</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">They completed the order very fast, considering I remembered late) My wife was happy to get a basket of flowers for her anniversary)</p>
+<img class="rv-photo" src="/img/site/reviews/vitaliy.webp" alt="Виталий Олегович — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="254" height="360">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#00897B">А</div>
+<div class="rv-meta"><div class="rv-name">Аламеда</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">The courier arrived on time, I was very happy with the flowers in the basket — 101 roses 🌹</p>
+<img class="rv-photo" src="/img/site/reviews/alameda.webp" alt="Аламеда — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="254" height="356">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#F4511E">М</div>
+<div class="rv-meta"><div class="rv-name">Марина Мерзлякова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Thank you for the delivery! Very fast from order to receipt. Brought it to the hotel. The roses are fresh and beautiful! We wished our daughter a happy birthday! She was pleasantly surprised. Good luck with your beautiful business!</p>
+<img class="rv-photo" src="/img/site/reviews/marina.webp" alt="Марина Мерзлякова — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="520" height="344">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#90A4AE">Д</div>
+<div class="rv-meta"><div class="rv-name">Диана Сатаева</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">Very beautiful and fresh flowers, the birthday girl loved them so much 😍 Everything was arranged quickly and efficiently, I&#x27;m so glad I found this flower shop. May your business blossom 🥰</p>
+<img class="rv-photo" src="/img/site/reviews/diana-s.webp" alt="Диана Сатаева — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="591" height="510">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#6D4C41">Е</div>
+<div class="rv-meta"><div class="rv-name">Евгений Минин</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">I ordered flowers for my wife&#x27;s birthday, everything was very fast and high quality — within 2 hours the flowers were already at the hotel reception :) My wife loved them</p>
+<img class="rv-photo" src="/img/site/reviews/evgeniy-m.webp" alt="Евгений Минин — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="520" height="354">
+</article>
+<article class="rv-card rv-card--img">
+<header class="rv-head">
+<div class="rv-ava" style="background:#3949AB">В</div>
+<div class="rv-meta"><div class="rv-name">Владимир Потапов</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text rv-text--full">I got a small bouquet and heart balloons. We sorted everything out in about 10 minutes. I couldn&#x27;t pin down a delivery time since my holiday schedule was unpredictable, so we agreed to do it on demand. From my go-ahead to delivery was about an hour.</p>
+<img class="rv-photo" src="/img/site/reviews/vladimir.webp" alt="Владимир Потапов — customer review photo, Nha Trang flower delivery" loading="lazy" decoding="async" width="521" height="344">
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#EF6C00">А</div>
+<div class="rv-meta"><div class="rv-name">Артем Пушкин</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Thank you so much! Top-level service, the flowers are beautiful. Everything was delivered fast and on time.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/101-belaya-roza-v-rozovoy-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#3949AB">B</div>
+<div class="rv-meta"><div class="rv-name">ll B</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Great flowers! Fast delivery. I messaged at 9:15 and by 10:00 they were already at the hotel! Handy that you can pay by transfer in rubles.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-rozovaya-roza-v-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#43A047">Ю</div>
+<div class="rv-meta"><div class="rv-name">Юлия Медунова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Beautiful, fresh, fragrant flowers delivered to the hotel right on time! Big thanks, and I wish you as many grateful clients as possible!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/stilnyy-sbornyy-buket-rozovyy/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#C2185B">Н</div>
+<div class="rv-meta"><div class="rv-name">Надежда Никифорова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">An incredible bouquet! Instant order processing and fast delivery. Convenient payment in rubles. Thank you!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/101-krasno-rozovaya-roza-rozovaya-upakovka/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#6D4C41">S</div>
+<div class="rv-meta"><div class="rv-name">Semper In Motu</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">We ordered flowers — we liked everything, especially the punctuality of the delivery.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-korallovaya-roza-v-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#2E7D32">А</div>
+<div class="rv-meta"><div class="rv-name">Александр Пономарев</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">I got in touch, they replied instantly, sorted everything out quickly and clearly, good price — I recommend it to everyone.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-fioletovaya-roza-v-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#8E24AA">L</div>
+<div class="rv-meta"><div class="rv-name">lavvvrenova</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">They put it together quickly, took all my wishes into account, and delivered to the hotel exactly on time! Very beautiful flowers.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/yarkaya-sbornaya-korzina-rozovo-fioletovaya/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#7E57C2">Л</div>
+<div class="rv-meta"><div class="rv-name">Лина Зверева</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">If there were 10 stars I&#x27;d give them all! Well organised, super fast and polite! Thank you so much, my happy child got the surprise. The balloons are great quality — I messaged at 7:40 and they were at our home within 1.5 hours!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/nabor-sharov-s-7-rozovo-fioletovyh/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#26A69A">A</div>
+<div class="rv-meta"><div class="rv-name">Anna D.</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">My daughter turned 15 today. I messaged on WhatsApp and ordered a bouquet. They sent a photo of it at the agreed time and delivered quickly. Everything was precise, high quality, on time and affordable. My daughter was delighted. Highly recommend!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-nezhno-rozovaya-roza-pod-lentu-otkrytka/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="600" height="800"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#EF5350">W</div>
+<div class="rv-meta"><div class="rv-name">Wonjin Seo</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">My first time giving flowers in Vietnam. After looking around I ordered from this Russian owner. The flowers were better quality than local shops, and most importantly my girlfriend loved them. I&#x27;ll order here again for her next birthday!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/101-krasnaya-roza-chernaya-upakovka/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#5C6BC0">H</div>
+<div class="rv-meta"><div class="rv-name">harrys kalaigidis</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Very professional guy, he did everything with detail. Informed me on every step he did. Quick and easy to communicate. Very good prices also.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-belaya-roza-v-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#EC407A">П</div>
+<div class="rv-meta"><div class="rv-name">Павел К</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Excellent service. We agreed quickly, they sent photos of flower and wrapping options and delivered to the hotel right on time. A very pleasant and positive person. Wishing the business success and growth!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-krasnaya-roza-belaya-upakovka-krasnaya-lenta/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#FF7043">I</div>
+<div class="rv-meta"><div class="rv-name">Iskhak Dzhanov</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Great service, I ordered 3 bouquets and balloons — everything was beautifully wrapped, with cards added, and the flowers were fresh. Free delivery to the right place and time.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-rozovaya-roza-nabor-sharov-s-7-folgirovannyh/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#AB47BC">Ю</div>
+<div class="rv-meta"><div class="rv-name">Юля Певлина</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Fast and precise delivery of the freshest flowers in Nha Trang. We ordered 51 pink roses. They reply quickly: we messaged in the morning, got photos to choose from within 40 minutes, and 30 minutes later it was delivered to our hotel near Cam Ranh.</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-nezhno-rozovaya-roza-rozovaya-lenta/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#D81B60">М</div>
+<div class="rv-meta"><div class="rv-name">Марина Бахметьева</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Thank you so much! The bouquet is gorgeous! My wife is thrilled!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/101-krasnaya-roza-v-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#42A5F5">V</div>
+<div class="rv-meta"><div class="rv-name">Vitas Grishov</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Big thanks to the team — they helped make my girl happy! Delivered to the room by 6 a.m. Thanks again, you&#x27;re amazing!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/101-rozovaya-roza-v-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#66BB6A">A</div>
+<div class="rv-meta"><div class="rv-name">Artem Yurin</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">The best one. Many thanks!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/5-vetok-eustomy-belaya-upakovka/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#8D6E63">А</div>
+<div class="rv-meta"><div class="rv-name">Амелия Емельянова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">We ordered two bouquets — red roses and white lilies — for mum&#x27;s birthday. They advised us well, lots of different flowers. The flowers were fresh and beautiful. We loved it!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/7-vetok-liliy/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#7E57C2">А</div>
+<div class="rv-meta"><div class="rv-name">Андрей Рудиков</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Excellent service. I just couldn&#x27;t find a flower shop in Nha Trang that was nearby with a good range. Then I found this delivery with great descriptions, bouquet photos and even helium balloons. Ordered at lunch — everything was great!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/yarkaya-sbornaya-korzina-15-rozovyh-sharov/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#FFA726">M</div>
+<div class="rv-meta"><div class="rv-name">Mad Mike</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Amazing work! By 9 a.m. a gorgeous, fresh bouquet was delivered to the hotel!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-persikovo-rozovaya-roza-v-beloy-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#26C6DA">О</div>
+<div class="rv-meta"><div class="rv-name">Оксана Герасимова</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Beautiful bouquet, fresh roses! Excellent service! Thank you so much!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/51-nezhno-rozovaya-roza-v-upakovke/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+<article class="rv-card rv-card--img rv-card--cat">
+<header class="rv-head">
+<div class="rv-ava" style="background:#5C6BC0">I</div>
+<div class="rv-meta"><div class="rv-name">Iskander Gera</div><span class="rv-date rv-glink"  title="Google">review on Google</span></div>
+<svg viewBox="0 0 48 48" width="18" height="18" style="flex:0 0 auto" aria-hidden="true"><path fill="#4285F4" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#34A853" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-16.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.3.7-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#EA4335" d="M24 48c6.1 0 11.3-2 15-5.5l-7.1-5.5c-2 1.3-4.6 2.1-7.9 2.1-6.4 0-11.8-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+</header>
+<div class="rv-stars" aria-label="5 / 5">★★★★★</div>
+<p class="rv-text">Everything was perfect: the bouquet, the service, the communication. When I needed to tweak the order a little, it was all sorted out. Recommend!</p>
+<div class="rv-catph"><img class="rv-photo" src="/img/products/101-belo-rozovaya-roza-v-korzine/1.webp" alt="Photo from our catalog" loading="lazy" decoding="async" width="900" height="1200"></div>
+</article>
+                </div>
+                <button class="rv-nav rv-next" id="rvNext-en" aria-label="Next" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            
+        </div>
+        <script>
+        (function(){
+          var t=document.getElementById('rvTrack-en');if(!t)return;
+          function step(d){var c=t.querySelector('.rv-card');if(!c)return;t.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'});}
+          var p=document.getElementById('rvPrev-en'),n=document.getElementById('rvNext-en');
+          if(p)p.addEventListener('click',function(){step(-1)});
+          if(n)n.addEventListener('click',function(){step(1)});
+        })();
+        </script>
+    </section>
+
+    <!-- Balloon banner -->
+    <!-- Баннер: готовые наборы для праздника (второй) -->
+    <section class="reveal hbs py-10 px-4 max-w-5xl mx-auto w-full">
+        <a href="prazdnik-en.html" class="hb block rounded-3xl overflow-hidden relative group" style="height: 340px;">
+            <img src="/img/site/home-prazdnik.webp" alt="Ready party sets Ho Chi Minh City"
+                 class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105" width="1280" height="426" loading="lazy" decoding="async">
+            <div class="absolute inset-0 transition-opacity duration-500"
+                 style="background: linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 100%);"></div>
+            <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-14">
+                <p class="text-xs tracking-widest uppercase mb-3 font-medium" style="color:#fce8ee; opacity:0.9;">celebration in one delivery</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-medium italic text-white mb-4 leading-tight">Ready party sets</h2>
+                <p class="text-white/80 text-sm mb-6 max-w-sm">complete birthday decoration done for you — balloon stands, number balloons, photo zone, cake and decor.</p>
+                <span class="inline-flex items-center gap-2 text-sm font-medium rounded-xl px-6 py-3 self-start transition-all duration-300 group-hover:opacity-90" style="background:#fff; color:#a94f63; max-width:240px;">
+                    view sets →
+                </span>
+            </div>
+        </a>
+    </section>
+
+    <section class="reveal hbs py-10 px-4 max-w-5xl mx-auto w-full">
+        <a href="balloons-en.html" class="hb block rounded-3xl overflow-hidden relative group" style="height: 340px;">
+            <img src="/img/site/home-balloons.webp"
+                 alt="Helium balloons Ho Chi Minh City"
+                 class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105" width="1280" height="640" loading="lazy" decoding="async">
+            <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 100%);"></div>
+            <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-14">
+                <p class="text-xs tracking-widest uppercase mb-3 font-medium" style="color:#fce8ee; opacity:0.85;">we also deliver</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-medium italic text-white mb-4 leading-tight">Helium Balloons</h2>
+                <p class="text-white/80 text-sm mb-6 max-w-xs">sets S, M, L and combos with flowers — delivery via our operator until 20:00</p>
+                <span class="inline-flex items-center gap-2 text-sm font-medium text-white border border-white/50 rounded-xl px-5 py-2.5 self-start transition-all duration-300 group-hover:bg-white group-hover:text-stone-800" style="max-width:200px;">
+                    view catalog →
+                </span>
+            </div>
+        </a>
+    </section>
+<!--MARK-ARTICLES-->
+    <!-- Сквозной блок: Статьи -->
+    <section class="reveal hbs py-10 px-4 max-w-5xl mx-auto w-full">
+        <a href="blog-en.html" class="hb block rounded-3xl overflow-hidden relative group" style="height: 340px;">
+            <img src="/img/site/home-articles.webp" alt="Articles" class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105" width="1280" height="568" loading="lazy" decoding="async">
+            <div class="absolute inset-0 transition-opacity duration-500" style="background: linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 100%);"></div>
+            <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-14">
+                <p class="text-xs tracking-widest uppercase mb-3 font-medium" style="color:#fce8ee; opacity:0.85;">read</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-medium italic text-white mb-4 leading-tight">Articles</h2>
+                <p class="text-white/80 text-sm mb-6 max-w-xs">Helpful articles about flowers, occasions and Vietnamese traditions.</p>
+                <span class="inline-flex items-center gap-2 text-sm font-medium text-white border border-white/50 rounded-xl px-5 py-2.5 self-start transition-all duration-300 group-hover:bg-white group-hover:text-stone-800">view articles →</span>
+            </div>
+        </a>
+    </section>
+<!--/MARK-ARTICLES-->
+
+<!--MARK-CAKES-->
+    <!-- Cakes banner -->
+    <section class="reveal hbs py-10 px-4 max-w-5xl mx-auto w-full">
+        <a href="torty-en.html" class="hb block rounded-3xl overflow-hidden relative group" style="height: 340px;">
+            <img src="/img/site/home-torty.webp" alt="Cakes delivery Ho Chi Minh City" class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105" width="1280" height="640" loading="lazy" decoding="async">
+            <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 100%);"></div>
+            <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-14">
+                <p class="text-xs tracking-widest uppercase mb-3 font-medium" style="color:#fce8ee; opacity:0.85;">we also deliver</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-medium italic text-white mb-4 leading-tight">Cakes</h2>
+                <p class="text-white/80 text-sm mb-6 max-w-xs">cakes and pastries for any occasion — with utensils, in a nice box, next-day</p>
+                <span class="inline-flex items-center gap-2 text-sm font-medium text-white border border-white/50 rounded-xl px-5 py-2.5 self-start transition-all duration-300 group-hover:bg-white group-hover:text-stone-800" style="max-width:200px;">view catalog →</span>
+            </div>
+        </a>
+    </section>
+    <!-- Баннер наборов -->
+    <section class="reveal hbs py-10 px-4 max-w-5xl mx-auto w-full">
+        <a href="nabory-en.html" class="hb block rounded-3xl overflow-hidden relative group" style="height: 340px;">
+            <img src="/img/site/home-nabory.webp" alt="Gift sets Ho Chi Minh City" class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105" width="1280" height="640" loading="lazy" decoding="async">
+            <div class="absolute inset-0 transition-opacity duration-500" style="background: linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 100%);"></div>
+            <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-14">
+                <p class="text-xs tracking-widest uppercase mb-3 font-medium" style="color:#fce8ee; opacity:0.85;">we also deliver</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-medium italic text-white mb-4 leading-tight">Gift sets</h2>
+                <p class="text-white/80 text-sm mb-6 max-w-xs">ready-made gifts — Vietnamese cosmetics and coffee, beautifully packed, order via our operator</p>
+                <span class="inline-flex items-center gap-2 text-sm font-medium text-white border border-white/50 rounded-xl px-5 py-2.5 self-start transition-all duration-300 group-hover:bg-white group-hover:text-stone-800" style="max-width:200px;">
+                    see gift sets →
+                </span>
+            </div>
+        </a>
+    </section>
+
+<!-- Catalog -->
+    <section id="catalog" data-mark="MARK-CATALOG" class="py-16 px-4 max-w-5xl mx-auto flex-grow">
+        <a href="catalog-en.html" class="block text-center mb-12 group">
+            <h2 class="reveal font-serif text-3xl md:text-4xl font-bold group-hover:text-[#c0687a] transition" style="color:#1a1a1a;">our catalog</h2>
+            <span class="inline-block mt-3 text-sm font-medium" style="color:#c0687a;">more products →</span>
+        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r51" data-color="pink">
+                <div class="pcard-slider">
+                    <img src="/img/products/51-rozovaya-roza-v-upakovke/1.webp" alt="51 pink roses in white wrap delivery Ho Chi Minh City" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/2.webp" alt="51 pink roses in white wrap delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="600" height="800" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/3.webp" alt="51 pink roses in white wrap delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/4.webp" alt="51 pink roses in white wrap delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/5.webp" alt="51 pink roses in white wrap delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/6.webp" alt="51 pink roses in white wrap delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-rozovaya-roza-v-upakovke/7.webp" alt="51 pink roses in white wrap delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/51-rozovaya-roza-v-upakovke-en.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">51 pink roses in white wrap</h3>
+
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">a tender bouquet of 51 peony-style pink roses in white wrapping — a romantic gift, Delivery across Ho Chi Minh City</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 VND</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $40</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">details →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="mixed" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/7-vetok-liliy/1.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide active" width="800" height="926" decoding="async"><img src="/img/products/7-vetok-liliy/2.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/3.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/4.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/5.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/6.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/7-vetok-liliy/7.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/7-vetok-liliy/8.webp" alt="7 lily stems delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/7-vetok-liliy-en.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">7 lily stems</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">fresh white lilies in white wrapping — delicate and fragrant bouquet</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">600 000 VND</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $24</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">details →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r51" data-color="white">
+                <div class="pcard-slider">
+                    <img src="/img/products/51-belaya-roza-s-evkaliptom/1.webp" alt="51 white roses with eucalyptus Ho Chi Minh City" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/2.webp" alt="51 white roses with eucalyptus Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/3.webp" alt="51 white roses with eucalyptus Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/4.webp" alt="51 white roses with eucalyptus Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/5.webp" alt="51 white roses with eucalyptus Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/6.webp" alt="51 white roses with eucalyptus Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/51-belaya-roza-s-evkaliptom/7.webp" alt="51 white roses with eucalyptus Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/51-belaya-roza-s-evkaliptom-en.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">51 white roses &amp; eucalyptus</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">an elegant bouquet of white roses with eucalyptus sprigs</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 VND</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $40</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">details →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="balloons" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/nabor-sharov-s/1.webp" alt="Helium balloon set S Ho Chi Minh City" loading="lazy" class="pcard-slide active" width="839" height="1200" decoding="async"><img src="/img/products/nabor-sharov-s/2.webp" alt="Helium balloon set S Ho Chi Minh City" loading="lazy" class="pcard-slide" width="691" height="1200" decoding="async"><img src="/img/products/nabor-sharov-s/3.webp" alt="Helium balloon set S Ho Chi Minh City" loading="lazy" class="pcard-slide" width="449" height="800" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/nabor-sharov-s-en.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">balloon set S</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">2 large number balloons, or 1 number + 3 balloons, or 7 foil balloons</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 VND</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $40</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">details →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r101" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/101-roza-v-korzine/1.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/2.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/3.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/4.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/5.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/101-roza-v-korzine/6.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/101-roza-v-korzine/7.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/101-roza-v-korzine/8.webp" alt="101 roses in a basket Ho Chi Minh City delivery" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/101-roza-v-korzine-en.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">101 roses in a basket</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">a lavish arrangement of pink-coral roses in a wicker basket</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">2 500 000 VND</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $100</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">details →</span>
+                </a>
+            </div>
+            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="r101" data-color="">
+                <div class="pcard-slider">
+                    <img src="/img/products/151-fioletovaya-roza/1.webp" alt="151 purple roses delivery Ho Chi Minh City" loading="lazy" class="pcard-slide active" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/2.webp" alt="151 purple roses delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/3.webp" alt="151 purple roses delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/4.webp" alt="151 purple roses delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/151-fioletovaya-roza/5.webp" alt="151 purple roses delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/151-fioletovaya-roza/6.webp" alt="151 purple roses delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/151-fioletovaya-roza/7.webp" alt="151 purple roses delivery Ho Chi Minh City" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
+                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+                </div>
+                <a href="catalog/151-fioletovaya-roza-en.html" class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">151 purple roses</h3>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">a grand bouquet of deep purple roses — maximum impression guaranteed</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">2 000 000 VND</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $80</p>
+                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">details →</span>
+                </a>
+            </div>
+        </div>
+        <div class="text-center mt-10">
+            <a href="catalog-en.html" class="btn-rose inline-block font-medium py-3 px-8 rounded-xl text-sm">more products →</a>
+        </div>
+    </section>
+
+    <!-- Delivery and payment -->
+    <!--ABOUT-START-->
+<section id="about" style="padding:10px 16px 30px;max-width:1024px;margin:0 auto;width:100%;"><div style="background:#fff;border:1px solid #f3e4e8;border-radius:28px;padding:clamp(22px,4vw,40px);text-align:center;"><p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a94f63;margin:0 0 8px;">about us</p><h2 class="font-serif" style="font-size:clamp(26px,4.2vw,36px);font-weight:700;color:#1a1a1a;margin:0;">Surprise Service — Nha Trang and Ho Chi Minh City</h2><div style="width:90px;height:2px;background:#c9a36b;margin:14px auto 20px;"></div><p style="color:#57534e;font-size:15px;line-height:1.6;margin:0 auto 10px;max-width:40rem;">Surprise Service delivers flowers, balloons, cakes and gifts in Vietnam. We have been working in Nha Trang since 19 December 2025 and in Ho Chi Minh City since December 2026.</p><p style="color:#57534e;font-size:15px;line-height:1.6;margin:0 auto 10px;max-width:40rem;">Both cities work the same way: bouquets are made from fresh flowers on the day of delivery, we send a photo of the order before delivery and a photo report after handover. We work daily from 07:00 to 21:00; same-day orders are accepted until 17:00.</p><p style="color:#57534e;font-size:15px;line-height:1.6;margin:0 auto 10px;max-width:40rem;">Prices and delivery terms differ by city — choose your city at the top of the site: Nha Trang or Ho Chi Minh City.</p></div></section>
+<!--ABOUT-END-->
+<!--HOME-INFO-START-->
+<section id="info" style="padding:30px 16px 44px;max-width:1024px;margin:0 auto;width:100%;">
+<div style="background:linear-gradient(180deg,#fdf3f5 0%,#fff 60%);border:1px solid #f3e4e8;border-radius:28px;padding:clamp(22px,4vw,40px);">
+<p style="text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a94f63;margin:0 0 8px;">key information</p>
+<h2 class="font-serif" style="text-align:center;font-size:clamp(28px,4.6vw,40px);font-weight:700;color:#1a1a1a;margin:0;">Key information</h2>
+<div style="width:90px;height:2px;background:#c9a36b;margin:14px auto 26px;"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;"><div style="background:#fff;border:1px solid #f0e0e5;border-radius:20px;padding:22px 18px 20px;text-align:center;position:relative;"><div style="position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:4px;background:#a94f63;"></div><div style="font-size:14px;color:#78716c;">Working hours</div><div class="font-serif" style="font-size:clamp(30px,5vw,40px);font-weight:700;color:#a94f63;line-height:1.2;margin:6px 0 4px;">07:00 – 21:00</div><div style="font-size:14px;color:#1a1a1a;">daily</div></div><div style="background:#fff;border:1px solid #f0e0e5;border-radius:20px;padding:22px 18px 20px;text-align:center;position:relative;"><div style="position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:4px;background:#a94f63;"></div><div style="font-size:14px;color:#78716c;">Same-day orders</div><div class="font-serif" style="font-size:clamp(30px,5vw,40px);font-weight:700;color:#a94f63;line-height:1.2;margin:6px 0 4px;">until 17:00</div><div style="font-size:14px;color:#1a1a1a;">same day · until 17:00</div></div></div>
+<h3 class="font-serif" style="text-align:center;font-size:22px;font-weight:700;color:#1a1a1a;margin:32px 0 12px;">Main products</h3>
+<div style="text-align:center;"><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">51 roses</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">101 roses</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">Mixed bouquets</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">Baskets</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">Foil balloons</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">Latex balloons</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">Cakes</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">Gift sets</span><span style="display:inline-block;background:#fce8ee;border:1px solid #f0e0e5;color:#8f4659;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;margin:4px;">Party décor</span></div>
+<h3 class="font-serif" style="text-align:center;font-size:22px;font-weight:700;color:#1a1a1a;margin:34px 0 16px;">Delivery</h3>
+<div style="max-width:620px;margin:0 auto;"><div><div style="background:#fff;border:1px solid #f0e0e5;border-radius:20px;padding:22px 18px 20px;text-align:center;position:relative;max-width:560px;margin:0 auto;"><div style="position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:4px;background:#a94f63;"></div><div style="font-size:14px;color:#78716c;">to any district of the city</div><div class="font-serif" style="font-size:clamp(30px,5vw,40px);font-weight:700;color:#a94f63;line-height:1.2;margin:6px 0 4px;">🚚 150,000 ₫</div><div style="font-size:14px;color:#1a1a1a;font-weight:600;">Delivery in Ho Chi Minh City</div><div style="font-size:13px;color:#78716c;margin-top:8px;line-height:1.45;">A flat fee for any order — flowers, balloons, cakes, gifts. We deliver to hotels, villas and any address.</div></div>
+<ul style="list-style:none;padding:0;margin:16px 0 0;color:#78716c;font-size:14px;line-height:1.5;text-align:center;"><li style="margin:8px auto;max-width:30rem;background:#eef6fb;border:1.5px solid #9cc7df;color:#0f3c57;font-weight:700;border-radius:12px;padding:8px 12px;">🎈 Foil balloons — float for 7–10 days.</li><li style="margin:8px auto;max-width:30rem;background:#eef6fb;border:1.5px solid #9cc7df;color:#0f3c57;font-weight:700;border-radius:12px;padding:8px 12px;">🎈 Latex balloons — float for 3–5 days.</li><li style="margin:8px auto;max-width:30rem;background:#fdf6ec;border:1.5px solid #ecd3a8;color:#7a5a1e;font-weight:700;border-radius:12px;padding:8px 12px;">🎂 Cakes: Vietnamese bakeries decorate every cake by hand, so no two are identical. We deliver a cake from the same category as in the photo — the decoration may differ slightly.</li></ul></div>
+</div></div>
+</section>
+<script>function openZoneImg(src){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(20,10,14,.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out';o.innerHTML='<img src="/'+src+'" alt="" style="max-width:100%;max-height:100%;border-radius:14px">';o.onclick=function(){o.remove();};document.body.appendChild(o);}</script>
+<!--HOME-INFO-END-->
+
+<!--GIFTS-START-->
+<section id="gifts" style="padding:10px 16px 40px;max-width:1024px;margin:0 auto;width:100%;"><div style="background:linear-gradient(180deg,#fdf3f5 0%,#fff 60%);border:1px solid #f3e4e8;border-radius:28px;padding:clamp(22px,4vw,40px);"><p style="text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a94f63;margin:0 0 8px;">gifts with every bouquet</p><h2 class="font-serif" style="text-align:center;font-size:clamp(28px,4.6vw,40px);font-weight:700;color:#1a1a1a;margin:0;">🎁 Gifts with your order</h2><div style="width:90px;height:2px;background:#c9a36b;margin:14px auto 26px;"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:start"><div style="background:#fff;border:1px solid #f0e0e5;border-radius:22px;padding:20px 20px 16px;"><h3 class="font-serif" style="font-size:21px;font-weight:700;color:#1a1a1a;margin:0;display:flex;gap:8px;align-items:center"><span>💐</span>Every bouquet — from 51 roses</h3><div style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:15px;color:#57534e">51 roses</b><span style="display:inline-block;background:#fce8ee;color:#8f4659;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;white-space:nowrap">1,000,000 ₫</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px"><img src="/img/products/51-belaya-roza-v-upakovke/1.webp" alt="51 roses" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"><img src="/img/products/51-rozovaya-roza-v-upakovke/1.webp" alt="51 roses" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"><img src="/img/products/51-krasnaya-roza-v-upakovke/1.webp" alt="51 roses" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"></div></div><div style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:15px;color:#57534e">101 roses</b><span style="display:inline-block;background:#fce8ee;color:#8f4659;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;white-space:nowrap">1,500,000 ₫</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px"><img src="/img/products/101-belaya-roza-v-rozovoy-upakovke/1.webp" alt="101 roses" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"><img src="/img/products/101-rozovaya-roza-v-upakovke/1.webp" alt="101 roses" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"><img src="/img/products/101-krasnaya-roza-v-upakovke/1.webp" alt="101 roses" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"></div></div><div style="color:#a94f63;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:16px">Free gifts:</div><ul style="list-style:none;padding:0;margin:12px 0 0"><li style="display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:15px;color:#1a1a1a;line-height:1.35"><span style="font-size:18px;line-height:1.1">🏺</span><span>Vase for the bouquet</span></li><li style="display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:15px;color:#1a1a1a;line-height:1.35"><span style="font-size:18px;line-height:1.1">💎</span><span>Water granules to keep flowers fresh</span></li><li style="display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:15px;color:#1a1a1a;line-height:1.35"><span style="font-size:18px;line-height:1.1">💌</span><span>Greeting card with your text (optional)</span></li></ul><p style="margin:10px 0 0;font-size:13px;color:#78716c;line-height:1.4">Baskets come with granules and a card — no vase needed</p></div><div style="background:#fff;border:1px solid #f0e0e5;border-radius:22px;padding:20px 20px 16px;background:linear-gradient(160deg,#fff7f9,#fdecf1);border:1.5px solid #c0687a;"><h3 class="font-serif" style="font-size:21px;font-weight:700;color:#1a1a1a;margin:0;display:flex;gap:8px;align-items:center"><span>👑</span>Orders from 3,000,000 ₫</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px"><img src="/img/products/kombo-101-i-51-rozovaya-roza-sbornyy-shary/1.webp" alt="Orders from 3,000,000 ₫" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"><img src="/img/products/401-krasnaya-roza-v-korzine/1.webp" alt="Orders from 3,000,000 ₫" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"><img src="/img/products/101-rozovaya-korzina-k-101-rozovaya-fioletovaya-upakovka-nabor-sharov-s/1.webp" alt="Orders from 3,000,000 ₫" loading="lazy" decoding="async" width="900" height="1200" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"></div><div style="color:#a94f63;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:16px">Free gifts:</div><ul style="list-style:none;padding:0;margin:12px 0 0"><li style="display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:15px;color:#1a1a1a;line-height:1.35"><span style="font-size:18px;line-height:1.1">🧸</span><span>Soft toy of your choice</span></li></ul><p style="margin:10px 0 0;font-size:13px;color:#78716c;line-height:1.4">With any order: bouquets, baskets, balloons, sets — plus a vase, granules and a card for every bouquet</p></div></div><p style="text-align:center;color:#57534e;font-size:14px;margin:20px 0 0">The 3,000,000 ₫ threshold counts all items in the order (bouquets, baskets, balloons, cakes, sets) except add-ons</p><p style="text-align:center;color:#8f4659;font-weight:600;font-size:15px;margin:10px 0 0">🧸 Soft toys — 300,000 ₫, also sold separately</p><p style="text-align:center;color:#78716c;font-size:13.5px;margin:6px 0 0">Choose your gifts in the cart when placing the order</p></div></section>
+<!--GIFTS-END-->
+    <section id="delivery" class="reveal py-16 px-4" style="background:#fdf4f7;">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl p-8 md:p-12 border border-stone-100">
+            <h2 class="font-serif text-3xl font-bold mb-8 text-center" style="color:#1a1a1a;">payment methods</h2>
+            <div class="space-y-8">
+                <div>
+                    
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <div class="flex flex-col items-center gap-2 bg-stone-50 rounded-2xl px-5 py-4 w-[calc(50%-6px)] sm:w-28">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fce8ee;">
+                                <span class="text-base font-bold" style="color:#c0687a;">₫</span>
+                            </div>
+                            <span class="text-stone-500 font-medium text-xs text-center">VND</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 bg-stone-50 rounded-2xl px-5 py-4 w-[calc(50%-6px)] sm:w-28">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fce8ee;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M160 0c17.7 0 32 14.3 32 32V67.7c1.6 .2 3.1 .4 4.7 .7c.4 .1 .7 .1 1.1 .2l48 8.8c17.4 3.2 28.9 19.9 25.7 37.2s-19.9 28.9-37.2 25.7l-47.5-8.7c-31.3-4.6-58.9-1.5-78.3 6.2s-27.2 18.3-29 28.1c-2 10.7-.5 16.7 1.2 20.4c1.8 3.9 5.5 8.3 12.8 13.2c16.3 10.7 41.3 17.7 73.7 26.3l2.9 .8c28.6 7.6 63.6 16.8 89.6 33.8c14.2 9.3 27.6 21.9 35.9 39.5c8.5 17.9 10.3 37.9 6.4 59.2c-6.9 38-33.1 63.4-65.6 76.7c-13.7 5.6-28.6 9.2-44.4 11V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V445.1c-.4-.1-.9-.1-1.3-.2l-.2 0c-24.4-3.8-64.5-14.3-91.5-26.3c-16.1-7.2-23.4-26.1-16.2-42.2s26.1-23.4 42.2-16.2c20.9 9.3 55.3 18.5 75.2 21.6c31.9 4.7 58.2 2 76-5.3c16.9-6.9 24.6-16.9 26.8-28.9c1.9-10.6 .4-16.7-1.3-20.4c-1.9-4-5.6-8.4-13-13.3c-16.4-10.7-41.5-17.7-74-26.3l-2.8-.7c-28.5-7.6-63.5-16.8-89.6-33.8c-14.2-9.3-27.6-21.9-35.9-39.5c-8.5-17.9-10.3-37.9-6.3-59.2C53 105.4 79.2 80 111.8 66.8c13.5-5.5 28.1-9.1 43.5-10.9V32c0-17.7 14.3-32 32-32z"/></svg>
+                            </div>
+                            <span class="text-stone-500 font-medium text-xs text-center">USD</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 bg-stone-50 rounded-2xl px-5 py-4 w-[calc(50%-6px)] sm:w-28">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fce8ee;">
+                                <span class="text-xs font-bold" style="color:#c0687a;">USDT</span>
+                            </div>
+                            <span class="text-stone-500 font-medium text-xs text-center">USDT</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 bg-stone-50 rounded-2xl px-5 py-4 w-[calc(50%-6px)] sm:w-28">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fce8ee;">
+                                <span class="text-xs font-bold" style="color:#c0687a;">KZT</span>
+                            </div>
+                            <span class="text-stone-500 font-medium text-xs text-center">tenge</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 bg-stone-50 rounded-2xl px-5 py-4 w-[calc(50%-6px)] sm:w-28">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fce8ee;">
+                                <span class="text-xs font-bold" style="color:#c0687a;">KGS</span>
+                            </div>
+                            <span class="text-stone-500 font-medium text-xs text-center">som</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 bg-stone-50 rounded-2xl px-5 py-4 w-[calc(50%-6px)] sm:w-28">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fce8ee;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M312 24V34.5c6.4 1.2 12.6 2.7 18.2 4.2c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17c-10.9-2.9-21.1-4.9-30.2-5c-7.3-.1-14.7 1.7-19.4 4.4c-2.1 1.3-3.1 2.4-3.5 3c-.3 .5-.7 1.2-.7 2.8c0 .3 0 .5 0 .6c.2 .2 .9 1.2 3.3 2.6c5.8 3.5 14.4 6.2 27.4 10.1l.9 .3c11.1 3.3 25.9 7.8 37.9 15.3c13.7 8.6 26.1 22.9 26.4 44.9c.3 22.5-11.4 38.9-26.7 48.5c-6.7 4.1-13.9 7-21.3 8.8V232c0 13.3-10.7 24-24 24s-24-10.7-24-24V220.6c-9.5-2.3-18.2-5.3-25.6-7.8c-2.1-.7-4.1-1.4-6-2c-12.6-4.2-19.4-17.8-15.2-30.4s17.8-19.4 30.4-15.2c2.6 .9 5 1.7 7.3 2.5c13.6 4.6 23.4 7.9 33.9 8.3c8 .3 15.1-1.6 19.2-4.1c2.2-1.4 3.2-2.8 3.6-3.8c.4-.9 .5-2 .5-3.2c0-.4 0-.7-.1-1c-.1-.3-.2-.5-.3-.7c-.4-.6-1.2-1.6-3.4-3c-5.7-3.5-14.3-6.2-27.1-10l-1-.3c-11.1-3.3-25.9-7.8-37.8-15.2c-13.8-8.6-26.2-22.9-26.3-45c-.1-22.3 11.7-38.6 27.1-48.1c6.7-4.1 13.9-7 21.3-8.8V24c0-13.3 10.7-24 24-24s24 10.7 24 24zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5H192 32c-17.7 0-32-14.3-32-32V416c0-17.7 14.3-32 32-32H68.8l44.9-36c22.7-18.1 50.9-28 80.1-28H248h16 48c17.7 0 32 14.3 32 32s-14.3 32-32 32H264c-8.8 0-16 7.2-16 16s7.2 16 16 16H320h8.2c10.9 0 21.4-3.6 30-10.1L512 372.4c17.8-13.1 42.8-9.3 55.9 8.5l.3-.6z"/></svg>
+                            </div>
+                            <span class="text-stone-500 font-medium text-xs text-center">cash</span>
+                        </div>
+                    </div>
+                    <p class="text-stone-500 text-sm text-center mt-4">Tenge (Kazakhstan) and som (Kyrgyzstan) — for orders from 1,000,000 ₫, payment via our operator.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="sf"><style>.sf{background:#fce8ee;padding:52px 16px 28px;margin-top:auto;text-align:center}.sf-in{max-width:40rem;margin:0 auto;display:flex;flex-direction:column;align-items:center}.sf-brand{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.2;color:#1a1a1a}.sf-tag{margin-top:10px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#a8566a}.sf-orn{width:64px;height:1px;background:#d9a3b1;margin:22px auto}.sf-soc{display:flex;justify-content:center;gap:14px}.sf-ic{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #f0d0d8;display:flex;align-items:center;justify-content:center;font-size:20px;color:#a8566a;text-decoration:none;box-shadow:0 2px 8px rgba(192,104,122,.08);transition:transform .2s,box-shadow .2s}.sf-ic:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(192,104,122,.18)}.sf-hours{margin-top:22px;font-size:12px;letter-spacing:.03em;color:#a8566a}.sf-copy{max-width:64rem;margin:34px auto 0;padding-top:20px;border-top:1px solid #f0d0d8;font-size:11px;color:#b08090;text-align:center}</style>
+        <div class="sf-in">
+            <div class="sf-brand">Surprise Service Ho Chi Minh</div>
+            <div class="sf-tag">Quality · Responsibility · Punctuality</div>
+            <div class="sf-orn"></div>
+            <div class="sf-soc"><a class="sf-ic" href="https://wa.me/37443529162" target="_blank" aria-label="WhatsApp" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a class="sf-ic" href="https://instagram.com/flowers_vietnam_inst" target="_blank" aria-label="Instagram" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="display:inline-block;vertical-align:-.125em"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+            <div class="sf-hours"><!--MARK-HOURS-->Open daily · Ho Chi Minh City 07:00–21:00</div>
+        </div>
+        <div class="sf-copy">&copy; 2026 Surprise Service Ho Chi Minh. all rights reserved.</div>
+    </footer>
+
+<script>
+document.querySelectorAll('a[href*="wa.me"], a[href*="instagram.com"]').forEach(function(el) {
+    el.addEventListener('click', function() {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-17946655007/GAphCLTdvY0dEJ_y0O1C',
+            'value': 1.0,
+            'currency': 'VND'
+        });
+    });
+});
+</script>
+
+<script>
+(function(){
+    var el = document.getElementById('countdown');
+    if(!el) return;
+    var hoursEl=el.previousElementSibling, introEl=hoursEl&&hoursEl.previousElementSibling;if(introEl&&introEl.tagName==="H1")introEl=null;
+    var defaultHours=hoursEl?hoursEl.textContent:'', defaultIntro=introEl?introEl.textContent:'';
+    var p=function(n){return('0'+n).slice(-2);};
+    function render(h,m,s,date){
+        el.style.display = '';
+        if(hoursEl) hoursEl.textContent=defaultHours;
+        if(introEl) introEl.textContent=defaultIntro;
+        if(false){ // 19–20.10 на главной не показываем
+            if(hoursEl) hoursEl.textContent='🕐 October 19 and 20 — closed';
+            if(introEl) introEl.textContent='Vietnamese Women\'s Day (like March 8). We resume normal work on October 21.';
+            el.textContent='📅 Orders and deliveries are closed on October 19 and 20. We reopen October 21.';
+            return;
+        }
+        if(date==='2026-09-03'){
+            if(hoursEl) hoursEl.textContent='🕐 September 3: orders accepted until 14:00';
+            if(introEl) introEl.textContent='Orders are accepted until 14:00 on September 3. We are closed September 4 and return to normal service September 5.';
+            if(h < 6){ el.textContent='⏱ On September 3, orders are accepted from 06:00 to 14:00.'; return; }
+            if(h >= 14){ el.textContent='📅 Ordering is closed. We are closed September 4 and reopen September 5.'; return; }
+            var specialDiff=(14*3600)-(h*3600+m*60+s);
+            el.textContent='⏱ Time left until ordering closes at 14:00: '+p(Math.floor(specialDiff/3600))+':'+p(Math.floor((specialDiff%3600)/60))+':'+p(specialDiff%60);
+            return;
+        }
+        if(h < 7){
+            el.textContent = '⏱ Urgent delivery today via an operator is available from 07:00 to 17:00.';
+            return;
+        }
+        if(h >= 17){
+            el.textContent = '⏱ Orders for today are closed — message our operator for delivery tomorrow.';
+            return;
+        }
+        var diff=(17*3600)-(h*3600+m*60+s);
+        var hh=Math.floor(diff/3600), mm=Math.floor((diff%3600)/60), ss=diff%60;
+        el.textContent = '⏱ Urgent delivery today via an operator — time left until 17:00: ' + p(hh) + ':' + p(mm) + ':' + p(ss);
+    }
+    function update(){
+        var parts={}, fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+        fmt.formatToParts(new Date()).forEach(function(x){parts[x.type]=x.value;});
+        render(+parts.hour,+parts.minute,+parts.second,parts.year+'-'+parts.month+'-'+parts.day);
+    }
+    window.__renderOperatorCountdown=render;
+    update(); setInterval(update,1000);
+})();
+</script>
+
+<script>
+(function(){
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+            if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.1 });
+    els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+
+
+
+
+
+<script>/*MARK-CARD-JS*/
+(function(){
+  document.querySelectorAll('.pcard-slider').forEach(function(sl){
+    var slides=sl.querySelectorAll('.pcard-slide');
+    var dots=sl.querySelectorAll('.pcard-dot');
+    if(slides.length<2)return;
+    var i=0;
+    function go(n){slides[i].classList.remove('active');if(dots[i])dots[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');if(dots[i])dots[i].classList.add('active');}
+    var pv=sl.querySelector('.pcard-prev'),nx=sl.querySelector('.pcard-next');
+    if(pv)pv.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(i-1);});
+    if(nx)nx.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(i+1);});
+    var x0=null;
+    sl.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    sl.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(dx<0?i+1:i-1);}x0=null;});
+  });
+  var bar=document.querySelector('.cat-filters');
+  if(bar){
+    var state={cat:'',color:''};
+    var colorGroup=bar.querySelector('.filt-group[data-filter="color"]');
+    var roseCats={r25:1,r51:1,r101:1};
+    function apply(){
+      document.querySelectorAll('.product-card').forEach(function(c){
+        var ok=(state.cat===''||c.getAttribute('data-cat')===state.cat)&&(state.color===''||c.getAttribute('data-color')===state.color);
+        c.style.display=ok?'':'none';
+      });
+    }
+    function resetColorButtons(){
+      if(!colorGroup)return;
+      colorGroup.querySelectorAll('.filt').forEach(function(x){x.classList.remove('active');});
+      var all=colorGroup.querySelector('.filt[data-val=""]');
+      if(all)all.classList.add('active');
+      state.color='';
+    }
+    bar.querySelectorAll('.filt').forEach(function(b){
+      b.addEventListener('click',function(){
+        var g=b.parentNode.getAttribute('data-filter');
+        state[g]=b.getAttribute('data-val');
+        b.parentNode.querySelectorAll('.filt').forEach(function(x){x.classList.remove('active');});
+        b.classList.add('active');
+        if(g==='cat'){
+          if(roseCats[state.cat]){ if(colorGroup)colorGroup.classList.remove('color-hidden'); }
+          else { if(colorGroup)colorGroup.classList.add('color-hidden'); resetColorButtons(); }
+        }
+        apply();
+      });
+    });
+  }
+})();
+</script>
+<script src="/hcmc/js/featured.js?v=20261214a"></script>
+    <script src="/cart.js?v=20261217a" defer></script><script src="/js/gifts.js?v=20261214a" defer></script>
+</body>
+</html>
