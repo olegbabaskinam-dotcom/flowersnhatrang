@@ -55,24 +55,36 @@
   }
   function go(city) { save(city); var u = urlFor(city); if (u !== location.pathname + location.search) nav(u, city, false); }
 
-  // ---------- полоска в шапке
+  // ---------- кнопки городов в шапке: между логотипом и правым блоком (17.12.2026 — без отдельной розовой полосы)
   function bar() {
-    if (document.getElementById('cityBar')) return;
+    if (document.querySelector('.cityBtns')) return;
     var t = T[lang()], cur = HC ? 'hc' : 'nt';
-    var b = document.createElement('div'); b.id = 'cityBar';
-    b.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;background:#fdf3f5;border-bottom:1px solid #f3e4e8;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#8a807b';
-    function btn(c) {
-      var a = document.createElement('a'); a.href = urlFor(c); a.textContent = t[c];
-      var on = c === cur;
-      a.style.cssText = 'padding:5px 12px;border-radius:999px;text-decoration:none;border:1px solid ' + (on ? '#c0687a' : '#e7c3cd') + ';background:' + (on ? '#c0687a' : '#fff') + ';color:' + (on ? '#fff' : '#a94f63');
-      if (on) a.setAttribute('aria-current', 'true');
-      a.addEventListener('click', function (e) { e.preventDefault(); go(c); });
-      return a;
+    if (!document.getElementById('cityBtnsCss')) {
+      var st = document.createElement('style'); st.id = 'cityBtnsCss';
+      st.textContent = '.cityBtns{display:flex;align-items:center;gap:4px;flex-shrink:0;margin:0 auto;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}' +
+        '.cityBtns a{padding:5px 11px;border-radius:999px;text-decoration:none;border:1px solid #e7c3cd;background:#fff;color:#a94f63;white-space:nowrap}' +
+        '.cityBtns a.on{border-color:#c0687a;background:#c0687a;color:#fff}' +
+        '@media (max-width:480px){.cityRow>a:first-child>span{display:none}.cityBtns{flex-direction:column;align-items:stretch;gap:3px;margin:0 auto 0 4px;font-size:11px}.cityBtns a{padding:3px 10px;text-align:center}}';
+      document.head.appendChild(st);
     }
-    var pin = document.createElement('span'); pin.textContent = '📍'; pin.setAttribute('aria-hidden', 'true');
-    b.appendChild(pin); b.appendChild(btn('nt')); b.appendChild(btn('hc'));
-    var h = document.querySelector('header');
-    if (h) h.insertBefore(b, h.firstChild); else document.body.insertBefore(b, document.body.firstChild);
+    function group() {
+      var g = document.createElement('div'); g.className = 'cityBtns';
+      ['nt', 'hc'].forEach(function (c) {
+        var a = document.createElement('a'); a.href = urlFor(c); a.textContent = t[c];
+        if (c === cur) { a.className = 'on'; a.setAttribute('aria-current', 'true'); }
+        a.addEventListener('click', function (e) { e.preventDefault(); go(c); });
+        g.appendChild(a);
+      });
+      return g;
+    }
+    var h = document.querySelector('header'), n = 0;
+    if (h) {
+      for (var i = 0; i < h.children.length; i++) {
+        var row = h.children[i], logo = row.firstElementChild;
+        if (logo && logo.tagName === 'A' && logo.querySelector('img')) { row.classList.add('cityRow'); row.insertBefore(group(), logo.nextSibling); n++; }
+      }
+    }
+    if (!n) { var g = group(); g.style.cssText = 'justify-content:center;padding:6px 10px'; (h || document.body).insertBefore(g, (h || document.body).firstChild); }
   }
 
   // ---------- окно выбора города
