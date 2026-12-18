@@ -102,7 +102,7 @@ T = {
         "faq_q1": "Можно ли доставить букет в отель?",
         "faq_a1": "Да, доставляем в отели Нячанга и Камрани, включая {hotel}. Связываемся с получателем и передаём заказ из рук в руки; если получателя нет на месте — оставляем на ресепшене по номеру комнаты, получатель забирает его там.",
         "faq_q2": "Когда возможна ближайшая доставка?",
-        "faq_a2": "Онлайн-форма принимает доставку со следующего дня, слоты — с 07:00 до 21:00 (в Камрань — с 07:00 до 20:00). По Нячангу доставка бесплатная.",
+        "faq_a2": "Онлайн-форма принимает доставку со следующего дня, слоты — с 07:00 до 21:00 (в Камрань — с 07:00 до 20:00). По центру Нячанга доставка бесплатная.",
         "faq_q3": "Как оплатить?",
         "faq_a3": "Принимаем донги, рубли, доллары, USDT, переводы с карт банков стран СНГ (Казахстан, Кыргызстан — от 1 000 000 ₫, через оператора) и наличные. Напишите в WhatsApp или Telegram — подскажем удобный способ.",
     },
@@ -123,7 +123,7 @@ T = {
         "faq_q1": "Can you deliver to a hotel?",
         "faq_a1": "Yes, we deliver to hotels in Nha Trang and Cam Ranh, including {hotel}. We contact the recipient and hand the order over in person; if the recipient isn’t there, we leave it at reception under the room number and they pick it up there.",
         "faq_q2": "When is the earliest delivery?",
-        "faq_a2": "Online delivery is available from the next day, with time slots from 07:00 to 21:00 (Cam Ranh 07:00–20:00). Delivery within Nha Trang is free.",
+        "faq_a2": "Online delivery is available from the next day, with time slots from 07:00 to 21:00 (Cam Ranh 07:00–20:00). Delivery in central Nha Trang is free.",
         "faq_q3": "How can I pay?",
         "faq_a3": "We accept VND, USD, RUB, USDT, CIS bank card transfers (Kazakhstan, Kyrgyzstan — from 1,000,000 ₫, via our operator) and cash. Message us on WhatsApp or Telegram and we'll suggest the easiest option.",
     },
@@ -152,7 +152,7 @@ T = {
 
 UI = {
     "ru": {"b_fresh": "свежие цветы", "b_day": "со следующего дня",
-           "chip_free": "бесплатно по Нячангу", "chip_day": "онлайн-доставка со следующего дня", "chip_pay": "наличные / перевод",
+           "chip_free": "бесплатно по центру Нячанга", "chip_day": "онлайн-доставка со следующего дня", "chip_pay": "наличные / перевод",
            "f1t": "Свежесть", "f1d": "Собираем букет в день доставки",
            "f2t": "По расписанию", "f2d": "Онлайн-доставка со следующего дня, слоты 07:00–21:00 (Камрань 07:00–20:00)",
            "f3t": "Доставка до отеля", "f3d": "Из рук в руки или на ресепшен по номеру комнаты",
@@ -847,11 +847,11 @@ def seo_title(p, name, lang, limit=70):
 def seo_meta(p, name, lang):
     if lang == "ru":
         w = SEO_WHAT[seo_kind(p)]
-        dl = f"Бесплатная доставка {w} по Нячангу" if w else "Бесплатная доставка по Нячангу"
+        dl = f"Бесплатная доставка {w} по Нячангу" if w else "Бесплатная доставка по центру Нячанга"
         return f"{name}. Цена {p['price']}. {dl} со следующего дня; заказ онлайн или через оператора."
     if lang == "en":
-        return f"{name}. Price {price_loc(p['price'], lang)}. Free Nha Trang delivery from the next day; order online or via WhatsApp."
-    return f"{name}. 가격 {price_loc(p['price'], lang)}. 나트랑 시내 무료 배달, 온라인 주문은 다음 날부터; 카카오톡 상담."
+        return f"{name}. Price {price_loc(p['price'], lang)}. Free delivery in central Nha Trang from the next day; order online or via WhatsApp."
+    return f"{name}. 가격 {price_loc(p['price'], lang)}. 나트랑 시내 중심 무료 배달, 온라인 주문은 다음 날부터; 카카오톡 상담."
 
 
 def product_card(p, lang, base, t):
@@ -1204,10 +1204,10 @@ def render_catalog(lang, products):
         meta = "Каталог цветов и букетов в Нячанге с ценами от 500 000 ₫. Розы, корзины, шары и наборы; бесплатная онлайн-доставка со следующего дня."
     elif lang == "en":
         title = "Flower & Bouquet Catalog Nha Trang — Prices & Delivery"
-        meta = "Browse flowers and bouquets in Nha Trang with prices from 500,000₫. Roses, baskets, balloons and gifts; free city delivery from the next day."
+        meta = "Browse flowers and bouquets in Nha Trang with prices from 500,000₫. Roses, baskets, balloons and gifts; free delivery in the city center from the next day."
     else:
         title = "나트랑 꽃배달 카탈로그 — 장미·꽃다발 가격"
-        meta = "나트랑 꽃배달 상품과 가격을 한눈에 확인하세요. 장미·꽃다발·꽃바구니 500,000동부터, 시내 무료 배달은 온라인 주문 다음 날부터 가능합니다."
+        meta = "나트랑 꽃배달 상품과 가격을 한눈에 확인하세요. 장미·꽃다발·꽃바구니 500,000동부터, 시내 중심 무료 배달은 온라인 주문 다음 날부터 가능합니다."
     cards = "\n            ".join(product_card(p, lang, base, t) for p in products)
     FILT = {
         "ru": {"cat": [("", "🌸 Все"), ("r51", "🌹 51 роза"), ("r101", "🌹 101+ роз"), ("mixed", "💐 Сборные"), ("balloons", "🎈 Шары"), ("cakes", "🎂 Торты"), ("nabory", "🎁 Наборы")],

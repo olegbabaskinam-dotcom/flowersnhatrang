@@ -119,7 +119,7 @@ PAGES = {
           sec={"r51":"장미 51송이","r101":"장미 101송이 이상","mixed":"믹스 꽃다발·꽃바구니"})),
  "balloons": dict(base="balloons", hero="img/products/nabor-sharov-m-cherno-zolotoy/1.webp",
   order=["b-helium","b-latex","b-combo"], assign=["b-combo","b-latex","b-helium"], multi=True,
-  ru=dict(title="Доставка шаров в Нячанге — гелиевые шары, цифры и наборы", desc="Доставка гелиевых шаров в Нячанге: наборы S, M и L, цифры, сердца и комбо с цветами. Бесплатно по городу, онлайн-заказ со следующего дня.", h1="Доставка гелиевых шаров в Нячанге", wa="Здравствуйте,%20хочу%20заказать%20шары", h2="шары",
+  ru=dict(title="Доставка шаров в Нячанге — гелиевые шары, цифры и наборы", desc="Доставка гелиевых шаров в Нячанге: наборы S, M и L, цифры, сердца и комбо с цветами. Бесплатно по центру города, онлайн-заказ со следующего дня.", h1="Доставка гелиевых шаров в Нячанге", wa="Здравствуйте,%20хочу%20заказать%20шары", h2="шары",
           sec={"b-helium":"Наборы из фольгированных шаров","b-latex":"Резиновые шары","b-combo":"Шары вместе с цветами и тортом"}),
   en=dict(title=None, desc=None, h1="Balloon Delivery in Nha Trang", wa="Hello,%20I'd%20like%20to%20order%20balloons", h2="balloons",
           sec={"b-helium":"Foil balloon sets","b-latex":"Latex balloons","b-combo":"Balloons with flowers and cake"}),

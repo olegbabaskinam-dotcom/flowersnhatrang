@@ -25,17 +25,17 @@ ROOT = Path(__file__).resolve().parent.parent
 CORE: dict[str, tuple[str, str, str | None]] = {
     "index.html": (
         "Доставка цветов в Нячанге — цветы, шары и торты | Surprise Service",
-        "Доставка цветов в Нячанге и Камрани: розы, букеты и корзины от 600 000 ₫, гелиевые шары и торты. Бесплатно по городу, заказ онлайн со следующего дня.",
+        "Доставка цветов в Нячанге и Камрани: розы, букеты и корзины от 600 000 ₫, гелиевые шары и торты. Бесплатно по центру города, заказ онлайн со следующего дня.",
         "Доставка цветов и шаров в Нячанге",
     ),
     "index-en.html": (
         "Flower Delivery Nha Trang — Balloons, Cakes & Gifts | Surprise Service",
-        "Flower delivery in Nha Trang and Cam Ranh: roses, bouquets and baskets from 600,000₫, helium balloons and cakes. Free city delivery from the next day; English support via WhatsApp.",
+        "Flower delivery in Nha Trang and Cam Ranh: roses, bouquets and baskets from 600,000₫, helium balloons and cakes. Free delivery in the city center from the next day; English support via WhatsApp.",
         "Flower Delivery in Nha Trang",
     ),
     "index-kr.html": (
         "나트랑 꽃배달 — 꽃·풍선·케이크·선물 배달 | Surprise Service",
-        "나트랑 꽃배달 전문점. 장미·꽃다발·꽃바구니 600,000동부터, 헬륨풍선과 케이크까지 시내 무료 배달. 온라인 주문은 다음 날부터 가능하며 카카오톡으로 상담합니다.",
+        "나트랑 꽃배달 전문점. 장미·꽃다발·꽃바구니 600,000동부터, 헬륨풍선과 케이크까지 시내 중심 무료 배달. 온라인 주문은 다음 날부터 가능하며 카카오톡으로 상담합니다.",
         "나트랑 꽃배달·꽃집",
     ),
     "catalog-ru.html": (
@@ -45,27 +45,27 @@ CORE: dict[str, tuple[str, str, str | None]] = {
     ),
     "catalog-en.html": (
         "Flower & Bouquet Catalog Nha Trang — Prices & Delivery",
-        "Browse flowers and bouquets in Nha Trang with prices from 600,000₫. Roses, baskets, balloons and gifts; free city delivery from the next day.",
+        "Browse flowers and bouquets in Nha Trang with prices from 600,000₫. Roses, baskets, balloons and gifts; free delivery in the city center from the next day.",
         "Flower & Bouquet Catalog in Nha Trang",
     ),
     "catalog-ko.html": (
         "나트랑 꽃배달 카탈로그 — 장미·꽃다발 가격",
-        "나트랑 꽃배달 상품과 가격을 한눈에 확인하세요. 장미·꽃다발·꽃바구니 600,000동부터, 시내 무료 배달은 온라인 주문 다음 날부터 가능합니다.",
+        "나트랑 꽃배달 상품과 가격을 한눈에 확인하세요. 장미·꽃다발·꽃바구니 600,000동부터, 시내 중심 무료 배달은 온라인 주문 다음 날부터 가능합니다.",
         "나트랑 꽃배달 카탈로그",
     ),
     "balloons.html": (
         "Доставка шаров в Нячанге — гелиевые шары, цифры и наборы",
-        "Доставка гелиевых шаров в Нячанге: наборы S, M и L, цифры, сердца и комбо с цветами. Бесплатно по городу, онлайн-заказ со следующего дня.",
+        "Доставка гелиевых шаров в Нячанге: наборы S, M и L, цифры, сердца и комбо с цветами. Бесплатно по центру города, онлайн-заказ со следующего дня.",
         "Гелиевые шары с доставкой в Нячанге",
     ),
     "balloons-en.html": (
         "Helium Balloon Delivery Nha Trang — S, M & L Sets",
-        "Order helium balloons in Nha Trang: S, M and L sets, number balloons, hearts and flower combos. Free city delivery from the next day.",
+        "Order helium balloons in Nha Trang: S, M and L sets, number balloons, hearts and flower combos. Free delivery in the city center from the next day.",
         "Helium Balloon Delivery in Nha Trang",
     ),
     "balloons-kr.html": (
         "나트랑 풍선 배달 — 헬륨풍선 S·M·L 세트",
-        "나트랑 헬륨풍선 배달: S·M·L 세트, 숫자·하트 풍선과 꽃 콤보. 시내 무료 배달은 온라인 주문 다음 날부터, 카카오톡으로 상담합니다.",
+        "나트랑 헬륨풍선 배달: S·M·L 세트, 숫자·하트 풍선과 꽃 콤보. 시내 중심 무료 배달은 온라인 주문 다음 날부터, 카카오톡으로 상담합니다.",
         "나트랑 헬륨풍선 배달",
     ),
     "torty.html": (
@@ -95,7 +95,7 @@ CORE: dict[str, tuple[str, str, str | None]] = {
     ),
     "nabory-kr.html": (
         "나트랑 선물세트 배달 — 꽃·풍선·케이크",
-        "나트랑 선물세트: 꽃다발, 헬륨풍선, 케이크와 선물을 한 번에 주문하세요. 시내 무료 배달은 온라인 주문 다음 날부터 가능합니다.",
+        "나트랑 선물세트: 꽃다발, 헬륨풍선, 케이크와 선물을 한 번에 주문하세요. 시내 중심 무료 배달은 온라인 주문 다음 날부터 가능합니다.",
         None,
     ),
     "prazdnik.html": (
@@ -134,39 +134,39 @@ CORE: dict[str, tuple[str, str, str | None]] = {
 PRIORITY_PRODUCTS: dict[str, tuple[str, str]] = {
     "catalog/101-roza-v-korzine-ru.html": (
         "101 роза в корзине — 2 000 000 ₫, доставка в Нячанге",
-        "Закажите корзину из 101 розы за 2 000 000 ₫. Бесплатная доставка по Нячангу со следующего дня, фото композиции перед отправкой.",
+        "Закажите корзину из 101 розы за 2 000 000 ₫. Бесплатная доставка по центру Нячанга со следующего дня, фото композиции перед отправкой.",
     ),
     "catalog/7-vetok-liliy-ru.html": (
         "7 веток лилий — 600 000 ₫, доставка в Нячанге",
-        "Букет из 7 веток лилий за 600 000 ₫. Бесплатная доставка по Нячангу со следующего дня, заказ онлайн или через оператора.",
+        "Букет из 7 веток лилий за 600 000 ₫. Бесплатная доставка по центру Нячанга со следующего дня, заказ онлайн или через оператора.",
     ),
     "catalog/nabor-sharov-s-7-sharov-ru.html": (
         "7 гелиевых шаров в Нячанге — набор S за 1 000 000 ₫",
-        "Набор S из 7 гелиевых шаров за 1 000 000 ₫. Бесплатная доставка по Нячангу со следующего дня; цвета согласуем перед заказом.",
+        "Набор S из 7 гелиевых шаров за 1 000 000 ₫. Бесплатная доставка по центру Нячанга со следующего дня; цвета согласуем перед заказом.",
     ),
     "catalog/nabor-sharov-s-en.html": (
         "7 Helium Balloons in Nha Trang — Set S, 1,000,000₫",
-        "Order a Set S of 7 helium balloons for 1,000,000₫. Free Nha Trang delivery from the next day; choose colours with our English-speaking operator.",
+        "Order a Set S of 7 helium balloons for 1,000,000₫. Free delivery in central Nha Trang from the next day; choose colours with our English-speaking operator.",
     ),
     "catalog/101-roza-v-korzine-en.html": (
         "101 Roses in a Basket — Nha Trang Delivery, 2,000,000₫",
-        "Order 101 roses arranged in a basket for 2,000,000₫. Free Nha Trang delivery from the next day, with a photo before dispatch.",
+        "Order 101 roses arranged in a basket for 2,000,000₫. Free delivery in central Nha Trang from the next day, with a photo before dispatch.",
     ),
     "catalog/nabor-sharov-l-ko.html": (
         "나트랑 풍선 세트 L — 헬륨풍선 2,000,000동",
-        "나트랑 헬륨풍선 L 세트 2,000,000동. 시내 무료 배달은 온라인 주문 다음 날부터 가능하며 색상은 카카오톡으로 상담합니다.",
+        "나트랑 헬륨풍선 L 세트 2,000,000동. 시내 중심 무료 배달은 온라인 주문 다음 날부터 가능하며 색상은 카카오톡으로 상담합니다.",
     ),
     "catalog/nabor-sharov-m-cifry-3-shara-ko.html": (
         "나트랑 숫자 풍선 세트 M — 1,500,000동",
-        "대형 숫자 2개와 헬륨풍선 3개로 구성한 나트랑 풍선 세트 M, 1,500,000동. 시내 무료 배달, 카카오톡 주문 상담.",
+        "대형 숫자 2개와 헬륨풍선 3개로 구성한 나트랑 풍선 세트 M, 1,500,000동. 시내 중심 무료 배달, 카카오톡 주문 상담.",
     ),
     "catalog/101-fioletovaya-roza-v-upakovke-ko.html": (
         "나트랑 보라 장미 101송이 — 1,000,000동 꽃배달",
-        "보라 장미 101송이 꽃다발 1,000,000동. 나트랑 시내 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
+        "보라 장미 101송이 꽃다발 1,000,000동. 나트랑 시내 중심 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
     ),
     "catalog/101-krasnaya-roza-v-upakovke-ko.html": (
         "나트랑 빨간 장미 101송이 — 1,000,000동 꽃배달",
-        "화이트 포장 빨간 장미 101송이 1,000,000동. 나트랑 시내 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
+        "화이트 포장 빨간 장미 101송이 1,000,000동. 나트랑 시내 중심 무료 꽃배달은 온라인 주문 다음 날부터, 카카오톡으로 주문합니다.",
     ),
 }
 
@@ -183,12 +183,12 @@ LANDINGS: dict[str, tuple[str, str, str]] = {
     "balloons-en.html": (
         "Helium balloon delivery in Nha Trang: S, M and L sets, number balloons, hearts and flower combos. Online delivery from the next day.",
         "Helium Balloon<br>Delivery in Nha Trang",
-        "Free city delivery. Online orders are delivered from the next day.",
+        "Free delivery in the city center. Online orders are delivered from the next day.",
     ),
     "balloons-kr.html": (
         "나트랑 헬륨풍선 배달: S·M·L 세트, 숫자·하트 풍선과 꽃 콤보. 온라인 주문은 다음 날부터 배달합니다.",
         "나트랑 헬륨풍선<br>배달 서비스",
-        "나트랑 시내 무료 배달. 온라인 주문은 다음 날부터 가능합니다.",
+        "나트랑 시내 중심 무료 배달. 온라인 주문은 다음 날부터 가능합니다.",
     ),
     "torty.html": (
         "Торты и пирожные с доставкой в Нячанге. Торты заказываются только вместе с букетом, шарами или подарочным набором; доставка со следующего дня.",
@@ -213,12 +213,12 @@ LANDINGS: dict[str, tuple[str, str, str]] = {
     "nabory-en.html": (
         "Gift set delivery in Nha Trang with flowers, helium balloons, cake and gifts in one order. Online delivery from the next day.",
         "Gift Set Delivery<br>in Nha Trang",
-        "Free city delivery. Online orders are delivered from the next day.",
+        "Free delivery in the city center. Online orders are delivered from the next day.",
     ),
     "nabory-kr.html": (
         "나트랑 선물세트 배달: 꽃다발, 헬륨풍선, 케이크와 선물을 한 번에. 온라인 주문은 다음 날부터 배달합니다.",
         "나트랑 선물세트<br>배달 서비스",
-        "나트랑 시내 무료 배달. 온라인 주문은 다음 날부터 가능합니다.",
+        "나트랑 시내 중심 무료 배달. 온라인 주문은 다음 날부터 가능합니다.",
     ),
     "prazdnik.html": (
         "Готовые наборы для праздника в Нячанге: шары, цифры, фотозона, торт, посуда и декор. Онлайн-доставка со следующего дня.",
@@ -228,12 +228,12 @@ LANDINGS: dict[str, tuple[str, str, str]] = {
     "prazdnik-en.html": (
         "Ready party sets delivered in Nha Trang with balloons, number figures, a photo zone, cake, tableware and decor. Delivery from the next day.",
         "Ready Party Sets<br>Delivery in Nha Trang",
-        "Free city delivery. Online orders are delivered from the next day.",
+        "Free delivery in the city center. Online orders are delivered from the next day.",
     ),
     "prazdnik-kr.html": (
         "나트랑 파티세트 배달: 풍선, 숫자 장식, 포토존, 케이크, 식기와 데코. 온라인 주문은 다음 날부터 배달합니다.",
         "나트랑 파티세트<br>배달 서비스",
-        "나트랑 시내 무료 배달. 온라인 주문은 다음 날부터 가능합니다.",
+        "나트랑 시내 중심 무료 배달. 온라인 주문은 다음 날부터 가능합니다.",
     ),
 }
 
@@ -374,14 +374,14 @@ def product_snippet(path: Path, source: str) -> tuple[str, str] | None:
     )
     if lang.startswith("en"):
         title = f"{name} — Nha Trang Delivery"
-        description = f"{name}. Price {formatted}₫. Free Nha Trang delivery from the next day; order online or via WhatsApp."
+        description = f"{name}. Price {formatted}₫. Free delivery in central Nha Trang from the next day; order online or via WhatsApp."
     elif lang.startswith("ko"):
         service = "케이크 배달" if is_cake else "풍선 배달" if is_balloon_only else "꽃배달"
         title = f"{name} — 나트랑 {service}"
-        description = f"{name}. 가격 {formatted}동. 나트랑 시내 무료 배달, 온라인 주문은 다음 날부터; 카카오톡 상담."
+        description = f"{name}. 가격 {formatted}동. 나트랑 시내 중심 무료 배달, 온라인 주문은 다음 날부터; 카카오톡 상담."
     else:
         title = f"{name} — доставка в Нячанге"
-        description = f"{name}. Цена {formatted} ₫. Бесплатная доставка по Нячангу со следующего дня; заказ онлайн или через оператора."
+        description = f"{name}. Цена {formatted} ₫. Бесплатная доставка по центру Нячанга со следующего дня; заказ онлайн или через оператора."
     return title, description
 
 

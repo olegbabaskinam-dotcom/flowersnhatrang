@@ -34,7 +34,7 @@
       },
       {
         "h2": "Доставка и заказ",
-        "html": "<p class=\"text-stone-600 leading-relaxed mb-4\">По Нячангу доставка бесплатная, со следующего дня — в отель, на виллу или ресепшен. Привезём к нужному времени и вложим открытку по желанию.</p><p class=\"text-stone-600 leading-relaxed\">Напишите нам в WhatsApp или Telegram — подберём букет, покажем фото и назовём цену в вашей валюте.</p>"
+        "html": "<p class=\"text-stone-600 leading-relaxed mb-4\">По центру Нячанга доставка бесплатная, со следующего дня — в отель, на виллу или ресепшен. Привезём к нужному времени и вложим открытку по желанию.</p><p class=\"text-stone-600 leading-relaxed\">Напишите нам в WhatsApp или Telegram — подберём букет, покажем фото и назовём цену в вашей валюте.</p>"
       }
     ],
     "faq": [
@@ -52,7 +52,7 @@
       ],
       [
         "Нужно ли платить за доставку?",
-        "По Нячангу доставка бесплатная, со следующего дня. Оплату принимаем удобным вам способом, подтверждаем заказ обычно за 10 минут."
+        "По центру Нячанга доставка бесплатная, со следующего дня. Оплату принимаем удобным вам способом, подтверждаем заказ обычно за 10 минут."
       ]
     ]
   },
@@ -81,7 +81,7 @@
       },
       {
         "h2": "Delivery and ordering",
-        "html": "<p class=\"text-stone-600 leading-relaxed mb-4\">Delivery within Nha Trang is free and next-day — to a hotel, villa or front desk. We bring it at the right time and add a card on request.</p><p class=\"text-stone-600 leading-relaxed\">Message us on WhatsApp or Telegram — we will pick a bouquet, show photos and quote the price in your currency.</p>"
+        "html": "<p class=\"text-stone-600 leading-relaxed mb-4\">Delivery in central Nha Trang is free and next-day — to a hotel, villa or front desk. We bring it at the right time and add a card on request.</p><p class=\"text-stone-600 leading-relaxed\">Message us on WhatsApp or Telegram — we will pick a bouquet, show photos and quote the price in your currency.</p>"
       }
     ],
     "faq": [
@@ -99,7 +99,7 @@
       ],
       [
         "Is there a delivery fee?",
-        "Delivery within Nha Trang is free and next-day. We accept payment by your preferred method and usually confirm within 10 minutes."
+        "Delivery in central Nha Trang is free and next-day. We accept payment by your preferred method and usually confirm within 10 minutes."
       ]
     ]
   },
