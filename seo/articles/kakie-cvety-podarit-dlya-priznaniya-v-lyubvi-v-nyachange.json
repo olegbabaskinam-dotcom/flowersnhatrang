@@ -47,7 +47,7 @@
         "1 роза — «ты у меня одна(один)», 25 — тёплое признание, 51 — сильные чувства, 101 — «люблю всем сердцем». Если сомневаетесь, берите нечётное число и любимый цвет получателя."
       ],
       [
-        "Можно устроить сюрприз в номере отеля?",
+        "Можно устроить сюрприз в отеле?",
         "Да, привезём букет в отель или на виллу в Нячанге и Камрани: передаём из рук в руки или оставляем на ресепшене по номеру комнаты. Вручим в нужный момент, можем добавить шары-сердца и открытку."
       ],
       [
@@ -77,7 +77,7 @@
       },
       {
         "h2": "How to set up the surprise in Nha Trang",
-        "html": "<p class=\"text-stone-600 leading-relaxed mb-4\">We deliver the bouquet to the hotel or villa and hand it over at the agreed moment; if the recipient isn’t there, we leave it at reception under the room number. On request we add helium heart balloons, a card with your text or a small cake.</p><p class=\"text-stone-600 leading-relaxed\">A popular scenario: the flowers wait in the room when you come back from dinner. Another is to hand over the bouquet at sunset by the sea; we will suggest a time that fits your plan.</p>"
+        "html": "<p class=\"text-stone-600 leading-relaxed mb-4\">We deliver the bouquet to the hotel or villa and hand it over at the agreed moment; if the recipient isn’t there, we leave it at reception under the room number. On request we add helium heart balloons, a card with your text or a small cake.</p><p class=\"text-stone-600 leading-relaxed\">A popular scenario: we hand over the bouquet at the hotel when you come back from dinner. Another is to hand it over at sunset by the sea; we will suggest a time that fits your plan.</p>"
       },
       {
         "h2": "How to order and pay",
@@ -94,7 +94,7 @@
         "1 rose — \"you are my only one\", 25 — a warm confession, 51 — strong feelings, 101 — \"I love you with all my heart\". If unsure, pick an odd number and the recipient's favourite colour."
       ],
       [
-        "Can you set up a surprise in the hotel room?",
+        "Can you arrange a surprise at the hotel?",
         "Yes, we deliver to hotels and villas in Nha Trang and Cam Ranh: we hand it over in person or leave it at reception under the room number. We hand it over at the right moment and can add heart balloons and a card."
       ],
       [
@@ -141,7 +141,7 @@
         "1송이 — \"당신은 나의 유일\", 25송이 — 따뜻한 고백, 51송이 — 강한 마음, 101송이 — \"온 마음으로 사랑해\". 고민되면 홀수와 상대가 좋아하는 색을 고르세요."
       ],
       [
-        "호텔 객실에서 서프라이즈가 가능한가요?",
+        "호텔에서 서프라이즈가 가능한가요?",
         "네, 나트랑과 깜라인의 호텔과 빌라로 배달합니다: 직접 전달하거나 객실 번호로 리셉션에 맡깁니다. 원하는 순간에 직접 전달하고, 하트 풍선과 카드를 더할 수 있습니다."
       ],
       [
