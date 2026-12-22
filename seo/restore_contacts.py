@@ -11,7 +11,7 @@
     (../order.html) ПЕРВОЙ кнопкой и Instagram — ПОСЛЕДНЕЙ. KO не трогает (там уже
     онлайн + Kakao + Instagram).
   Шапка (ряд иконок) страниц товара и каталогов-списков:
-    RU/EN — добавляет иконку Корзины (cart.html) и Instagram (flowers_vietnam_inst);
+    RU/EN — добавляет иконку Корзины (cart.html) и Instagram (surprise_service_nhatrang);
     KO — добавляет только Корзину (Instagram уже есть).
 Футер, главные, лендинги, статьи — не затрагиваются.
 """
@@ -20,7 +20,7 @@ import build_site as b
 
 ORDER_SVG = b.ORDER_SVG
 IG_SVG = b.IG_SVG
-IG_RU = "https://instagram.com/flowers_vietnam_inst"
+IG_RU = "https://instagram.com/surprise_service_nhatrang"
 
 CART_ARIA = {"ru": "Корзина", "en": "Cart", "ko": "장바구니"}
 ONLINE_LABEL = {"ru": "Оформить онлайн заказ", "en": "Order online"}
@@ -51,7 +51,7 @@ def patch_header(s, lang, base):
             add_cart = (f'<a href="{base}cart.html" class="{ICON_CLS}" '
                         f'aria-label="{CART_ARIA[lang]}">{ORDER_SVG}</a>')
         add_ig = ""
-        if lang in ("ru", "en") and "flowers_vietnam_inst" not in inner:
+        if lang in ("ru", "en") and "surprise_service_nhatrang" not in inner:
             add_ig = (f'<a href="{IG_RU}" target="_blank" rel="noopener noreferrer" '
                       f'class="{ICON_CLS}" aria-label="Instagram">{IG_SVG}</a>')
         return open_tag + add_cart + inner + add_ig + close

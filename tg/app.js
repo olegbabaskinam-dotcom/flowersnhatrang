@@ -415,7 +415,7 @@ function updateSpecialOrderUi() {
   var notice = document.getElementById("specialScheduleNotice");
   if (notice) {
     notice.classList.toggle("hidden", !active);
-    notice.textContent = "🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @flowers_vietnam_inst. Онлайн-оформление доступно на даты с 21 октября.";
+    notice.textContent = "🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @surprise_service_nhatrang. Онлайн-оформление доступно на даты с 21 октября.";
   }
   var btn = document.getElementById("submitBtn"), closed = specialOrderClosed();
   if (btn) {

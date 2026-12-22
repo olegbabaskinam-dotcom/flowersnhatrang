@@ -144,7 +144,7 @@ def buttons(lang, t):
         q = t["wa_text"].replace(" ", "%20")
         items = [(f"https://wa.me/37443529162?text={q}", ICON.get("wa", "") + " WhatsApp"),
                  (f"https://t.me/babaskin_o?text={q}", ICON.get("tg", "") + " Telegram"),
-                 ("https://instagram.com/flowers_vietnam_inst", ICON.get("ig", "") + " Instagram")]
+                 ("https://instagram.com/surprise_service_nhatrang", ICON.get("ig", "") + " Instagram")]
     return "".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" class="kl-btn">{l}</a>' for u, l in items)
 
 CSS = """<style id="kl-css">

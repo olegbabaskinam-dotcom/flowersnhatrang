@@ -22,7 +22,7 @@ TG = "https://t.me/babaskin_o"
 KAKAO = "https://pf.kakao.com/_zbwKX"
 KAKAO_DIRECT = "https://open.kakao.com/o/seD8jkIi"
 IG_KO = "https://instagram.com/nhatrang.kkot"
-IG_RU = "https://instagram.com/flowers_vietnam_inst"
+IG_RU = "https://instagram.com/surprise_service_nhatrang"
 CART_ARIA = {"ru": "Корзина", "en": "Cart", "ko": "장바구니"}
 DOMAIN = "https://flowers-nha-trang.online"
 
