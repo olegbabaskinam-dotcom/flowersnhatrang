@@ -69,18 +69,18 @@ CORE: dict[str, tuple[str, str, str | None]] = {
         "나트랑 헬륨풍선 배달",
     ),
     "torty.html": (
-        "Торты на заказ в Нячанге — от 500 000 ₫",
-        "Торты на заказ в Нячанге от 500 000 ₫ и пирожные от 100 000 ₫. Доставка со следующего дня только вместе с букетом, шарами или подарочным набором.",
+        "Торты на заказ в Нячанге — от 300 000 ₫",
+        "Торты на заказ в Нячанге 600 000 ₫, мини-торты 300 000 ₫. Доставка со следующего дня только вместе с букетом, шарами или подарочным набором.",
         "Торты на заказ в Нячанге",
     ),
     "torty-en.html": (
-        "Cakes in Nha Trang — Order from 500,000₫",
-        "Order cakes in Nha Trang from 500,000₫ or pastries from 100,000₫. Next-day delivery only with flowers, balloons or a gift set.",
+        "Cakes in Nha Trang — Order from 300,000₫",
+        "Order cakes in Nha Trang for 600,000₫ or mini cakes for 300,000₫. Next-day delivery only with flowers, balloons or a gift set.",
         "Cakes to Order in Nha Trang",
     ),
     "torty-kr.html": (
-        "나트랑 케이크 주문·배달 — 생일 케이크 500,000동부터",
-        "나트랑 생일·기념일 케이크 500,000동부터, 디저트 100,000동부터. 실제 사진 확인 후 카카오톡으로 주문하고 꽃다발·풍선과 함께 다음 날 배달합니다. 구글 리뷰 다수.",
+        "나트랑 케이크 주문·배달 — 케이크 300,000동부터",
+        "나트랑 생일·기념일 케이크 600,000동, 미니 케이크 300,000동. 실제 사진 확인 후 카카오톡으로 주문하고 꽃다발·풍선과 함께 다음 날 배달합니다. 구글 리뷰 다수.",
         "나트랑 생일 케이크 주문·배달",
     ),
     "nabory.html": (
@@ -191,17 +191,17 @@ LANDINGS: dict[str, tuple[str, str, str]] = {
         "나트랑 시내 중심 무료 배달. 온라인 주문은 다음 날부터 가능합니다.",
     ),
     "torty.html": (
-        "Торты и пирожные с доставкой в Нячанге. Торты заказываются только вместе с букетом, шарами или подарочным набором; доставка со следующего дня.",
-        "Торты и пирожные<br>с доставкой в Нячанге",
+        "Торты и мини-торты с доставкой в Нячанге. Торты заказываются только вместе с букетом, шарами или подарочным набором; доставка со следующего дня.",
+        "Торты и мини-торты<br>с доставкой в Нячанге",
         "Торты — только вместе с букетом, шарами или подарочным набором. Онлайн-доставка со следующего дня.",
     ),
     "torty-en.html": (
-        "Cakes and pastries delivered in Nha Trang. Cakes are available only with flowers, balloons or a gift set; delivery from the next day.",
-        "Cakes & Pastries<br>Delivery in Nha Trang",
+        "Cakes and mini cakes delivered in Nha Trang. Cakes are available only with flowers, balloons or a gift set; delivery from the next day.",
+        "Cakes & Mini Cakes<br>Delivery in Nha Trang",
         "Cakes are delivered only with flowers, balloons or a gift set. Online delivery starts the next day.",
     ),
     "torty-kr.html": (
-        "나트랑 생일·기념일 케이크와 디저트 배달. 실제 사진 확인 후 카카오톡으로 주문하고, 꽃다발·풍선·선물세트와 함께 다음 날부터 배달합니다.",
+        "나트랑 생일·기념일 케이크·미니 케이크 배달. 실제 사진 확인 후 카카오톡으로 주문하고, 꽃다발·풍선·선물세트와 함께 다음 날부터 배달합니다.",
         "나트랑 생일 케이크<br>주문·배달",
         "실제 사진 확인 후 카카오톡 주문. 꽃다발·풍선과 함께 다음 날 배달.",
     ),
