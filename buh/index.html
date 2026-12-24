@@ -418,6 +418,14 @@
   <button class="back" onclick="go('main')">‹ Назад</button>
   <h2 style="margin:6px 0">🚚 Курьеры</h2>
   <div class="muted" style="font-size:12px;margin-bottom:10px">Кто может открыть курьерский бот и видеть Карту заказов (только просмотр). Впиши ник Telegram (без @).</div>
+  <div class="row" style="gap:6px;margin-bottom:10px">
+    <button id="crNT" class="btn" style="flex:1;margin:0;padding:9px" onclick="courCity('nt')">📍 Нячанг</button>
+    <button id="crHC" class="btn ghost" style="flex:1;margin:0;padding:9px" onclick="courCity('hcmc')">🏙 Хошимин</button>
+  </div>
+  <div id="hcSetup" class="card hidden" style="margin-bottom:10px">
+    <div id="hcState" style="font-size:13px;margin-bottom:8px"></div>
+    <button class="btn" style="margin:0" onclick="hcConnect()">🔗 Подключить чат Хошимина</button>
+  </div>
   <div class="card">
     <div class="row" style="gap:8px">
       <input id="courNick" placeholder="ivan_courier" style="flex:1;margin:0">
@@ -1388,7 +1396,14 @@ async function rentSaveItem(){
 }
 
 // ── Курьеры (доступ к курьерской Карте) ──
-async function openCouriers(){ var res=await api('courierList',{}); go('couriers'); renderCouriers((res&&res.couriers)||[]); }
+var COUR_CITY='nt';   // 🏙 24.12.2026: у Хошимина свой бот, чат и список курьеров
+async function openCouriers(){ var res=await api('courierList',{city:COUR_CITY}); go('couriers'); var hc=COUR_CITY==='hcmc';
+  document.getElementById('crNT').className='btn'+(hc?' ghost':''); document.getElementById('crHC').className='btn'+(hc?'':' ghost');
+  document.getElementById('hcSetup').classList.toggle('hidden',!hc);
+  if(hc) document.getElementById('hcState').textContent=(res&&res.hcReady)?'✅ Чат Хошимина подключён':'Чат Хошимина ещё не подключён. Добавь бота в чат и нажми кнопку.';
+  renderCouriers((res&&res.couriers)||[]); }
+function courCity(c){ COUR_CITY=c; openCouriers(); }
+async function hcConnect(){ var res=await api('courierHcSetup',{}); if(res&&res.ok){ await openCouriers(); document.getElementById('hcState').textContent='✅ Подключено: чат «'+res.chat+'», бот @'+res.bot+(res.menu?'':' (кнопка Карты в боте не поставилась — нажми ещё раз)'); toast('Чат подключён'); } else { document.getElementById('hcState').textContent='⚠️ '+((res&&res.error)||'Ошибка'); } }
 function renderCouriers(list){
   var box=document.getElementById('courList');
   if(!list.length){ box.innerHTML='<div class="muted center" style="padding:8px">Пока никого. Впиши ник и добавь.</div>'; return; }
@@ -1396,8 +1411,8 @@ function renderCouriers(list){
     d.innerHTML='<div class="row"><b>@'+esc(u)+'</b><small class="link" style="color:#e0524d" onclick="removeCourier(\''+esc(u)+'\')">удалить</small></div>';
     box.appendChild(d); });
 }
-async function addCourier(){ var u=document.getElementById('courNick').value.trim(); if(!u){ toast('Впиши ник'); return; } var res=await api('courierAdd',{username:u}); if(res.ok){ document.getElementById('courNick').value=''; renderCouriers(res.couriers||[]); toast('Добавлен'); } else toast(res.error||'Ошибка'); }
-async function removeCourier(u){ var res=await api('courierRemove',{username:u}); if(res.ok){ renderCouriers(res.couriers||[]); toast('Удалён'); } else toast(res.error||'Ошибка'); }
+async function addCourier(){ var u=document.getElementById('courNick').value.trim(); if(!u){ toast('Впиши ник'); return; } var res=await api('courierAdd',{username:u,city:COUR_CITY}); if(res.ok){ document.getElementById('courNick').value=''; renderCouriers(res.couriers||[]); toast('Добавлен'); } else toast(res.error||'Ошибка'); }
+async function removeCourier(u){ var res=await api('courierRemove',{username:u,city:COUR_CITY}); if(res.ok){ renderCouriers(res.couriers||[]); toast('Удалён'); } else toast(res.error||'Ошибка'); }
 
 function openMapExport(){ document.getElementById('mapExpDate').textContent=humanDate(MAP_DATE||vnToday()); go('mapexport'); mapExport('courier'); }
 async function mapExport(kind){
