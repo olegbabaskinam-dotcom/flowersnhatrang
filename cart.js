@@ -81,8 +81,8 @@
       fetch(PJ, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
         var P = {}; (d.products || []).forEach(function (p) { P[p.slug] = p; });
         var c2 = read(), ch = false;
-        /* 24.12.2026: в Хошимине пока нет шаров — убираем из корзины то, чего нет в /hcmc/products.json, и доп. шары */
-        if (HC && d.products && d.products.length) { var n2 = c2.length; c2 = c2.filter(function (x) { return x.cat === "addon" ? !/^dop-folgirovannyy-shar/.test(x.id) : !!P[baseId(x.id)]; }); ch = c2.length !== n2; }
+        /* 24.12.2026: в Хошимине только цветы и торты — убираем из корзины то, чего нет в /hcmc/products.json */
+        if (HC && d.products && d.products.length) { var n2 = c2.length; c2 = c2.filter(function (x) { return !!P[baseId(x.id)]; }); ch = c2.length !== n2; }
         c2.forEach(function (x) {
           var p = P[baseId(x.id)]; if (!p || x.cat === "addon") return;
           if (p.price_vnd && x.price !== p.price_vnd) { x.price = p.price_vnd; ch = true; }
