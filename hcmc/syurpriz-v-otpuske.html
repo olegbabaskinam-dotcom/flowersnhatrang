@@ -298,7 +298,7 @@ a.nv-c{transition:.2s}a.nv-c:hover{border-color:#c0687a;transform:translateY(-2p
                 </a>
             </div>
 </div><div class="nv-note">🎁 К каждому букету в подарок — тара, гранулы и открытка с вашим текстом (к корзинам — гранулы и открытка). При заказе от 3 000 000 ₫ — мягкая игрушка на выбор.</div></section>
-<section class="nv"><h2>Сроки и доставка</h2><div class="nv-note">Заказ — на сайте или через оператора в WhatsApp или Telegram. Заказ день в день — до 17:00. Работаем ежедневно с 09:00 до 21:00. Доставка — 150 000 ₫ — центр и ближние районы Хошимина.</div></section>
+<section class="nv"><h2>Сроки и доставка</h2><div class="nv-note">Заказ — на сайте или через оператора в WhatsApp или Telegram. Заказ день в день — до 17:00. Работаем ежедневно с 09:00 до 21:00. Доставка — 150 000 ₫, центр и ближние районы Хошимина.</div></section>
 <section class="nv"><h2>Как заказать — 3 шага</h2><div class="nv-g nv-g3 nv-steps"><div class="nv-c"><b>Напишите нам</b><p>Повод, дату и адрес или отель.</p></div><div class="nv-c"><b>Согласуем</b><p>Состав и цену.</p></div><div class="nv-c"><b>Соберём и привезём</b><p>Пришлём фотоотчёт и доставим.</p></div></div><div class="nv-btns"><a href="https://wa.me/37443529162?text=Здравствуйте,%20хочу%20заказать%20цветы" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://t.me/babaskin_o?text=Здравствуйте,%20хочу%20заказать%20цветы" target="_blank" rel="noopener noreferrer">Telegram</a><a class="o" href="/hcmc/catalog-ru.html">Весь каталог →</a></div></section>
 <!--REVIEWS-START-->
     <section class="reveal py-10 px-4 border-b border-stone-100">
@@ -795,7 +795,7 @@ document.querySelectorAll('a[href*="wa.me"], a[href*="t.me"], a[href*="instagram
     function nt(){try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});var p={};f.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return {h:+p.hour%24,m:+p.minute,s:+p.second};}catch(e){var d=new Date();return {h:d.getHours(),m:d.getMinutes(),s:d.getSeconds()};}}
     function update(){
         var t=nt(), sec=t.h*3600+t.m*60+t.s;
-        if(sec<7*3600||sec>=21*3600){ el.style.display='none'; return; }
+        if(sec<9*3600||sec>=21*3600){ el.style.display='none'; return; }
         el.style.display='';
         if(sec>=17*3600){ el.textContent='⏱ приём заказов на сегодня закрыт — напишите оператору, доставим завтра'; return; }
         var diff=17*3600-sec, p=function(n){return('0'+n).slice(-2);};
