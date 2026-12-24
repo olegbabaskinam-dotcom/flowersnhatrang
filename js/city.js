@@ -133,6 +133,8 @@
     bar();
     if (isBot()) return;
     var qc = location.search.match(/[?&]city=(nt|hc)\b/); if (qc) { save(qc[1]); return; }
+    // 24.12.2026: пришёл с рекламы — остаётся город, куда ведёт объявление (без окна и переброса)
+    if (/[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|utm_[a-z]+)=/i.test(location.search)) { save(HC ? 'hc' : 'nt'); return; }
     var c = get();
     if (c === 'nt' || c === 'hc') {
       if ((c === 'hc') !== HC) nav(urlFor(c), c, true);
