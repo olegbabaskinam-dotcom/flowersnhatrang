@@ -151,7 +151,7 @@
                 <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-medium italic mb-5 leading-tight hero-animate" style="color:#1a1a1a;">
                     호치민 꽃집 · 꽃다발 주문
                 </h1>
-                <p class="text-stone-700 text-sm md:text-base mb-2 hero-animate-delay">카카오톡으로 주문하세요. 오늘 긴급 배송 — 15:00까지 상담원 주문.</p>
+                <p class="text-stone-700 text-sm md:text-base mb-2 hero-animate-delay">카카오톡으로 주문하세요. 오늘 긴급 배송 — 17:00까지 상담원 주문.</p>
                 <p class="text-xs mb-1 hero-animate-delay" style="color:#c0687a;">
                     🕐 영업시간 09:00 ~ 21:00</p>
                 <p id="countdown" style="display:none; color:#c0687a;" class="text-xs mb-6"></p>
@@ -2131,14 +2131,14 @@ document.querySelectorAll('a[href*="kakao.com"], a[href*="instagram.com"]').forE
 (function(){
     var el = document.getElementById('countdown');
     if(!el) return;
-    // время Хошимина (Asia/Ho_Chi_Minh): срочно на сегодня — через оператора до 15:00
+    // время Хошимина (Asia/Ho_Chi_Minh): срочно на сегодня — через оператора до 17:00
     function nt(){try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});var p={};f.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return {h:+p.hour%24,m:+p.minute,s:+p.second};}catch(e){var d=new Date();return {h:d.getHours(),m:d.getMinutes(),s:d.getSeconds()};}}
     function update(){
         var t=nt(), sec=t.h*3600+t.m*60+t.s;
         if(sec<7*3600||sec>=21*3600){ el.style.display='none'; return; }
         el.style.display='';
-        if(sec>=15*3600){ el.textContent='⏱ 오늘 주문은 마감되었습니다 — 내일 배송은 카카오톡으로 문의하세요'; return; }
-        var diff=15*3600-sec, p=function(n){return('0'+n).slice(-2);};
+        if(sec>=17*3600){ el.textContent='⏱ 오늘 주문은 마감되었습니다 — 내일 배송은 카카오톡으로 문의하세요'; return; }
+        var diff=17*3600-sec, p=function(n){return('0'+n).slice(-2);};
         el.textContent='⏱ 오늘 긴급 주문 마감까지 '+p(Math.floor(diff/3600))+':'+p(Math.floor(diff%3600/60))+':'+p(diff%60);
     }
     update(); setInterval(update,1000);
