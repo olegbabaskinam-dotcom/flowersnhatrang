@@ -245,8 +245,8 @@ a.nv-c{transition:.2s}a.nv-c:hover{border-color:#c0687a;transform:translateY(-2p
                     <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">details →</span>
                 </a>
             </div>
-</div><div class="nv-note">🎁 Every bouquet comes with a free vase, water granules and a greeting card with your text (baskets — water granules and a card).</div></section>
-<section class="nv"><h2>Delivery times and terms</h2><div class="nv-note">Orders via our operator on WhatsApp or Telegram. Same-day orders — until 15:00. We work every day 09:00–21:00. Delivery — 150,000 ₫ to central and nearby districts of Ho Chi Minh City.</div></section>
+</div><div class="nv-note">🎁 Every bouquet comes with a free vase, water granules and a greeting card with your text (baskets — water granules and a card). Orders from 3,000,000 ₫ — a soft toy of your choice.</div></section>
+<section class="nv"><h2>Delivery times and terms</h2><div class="nv-note">Order on the site or via our operator on WhatsApp or Telegram. Same-day orders — until 15:00. We work every day 09:00–21:00. Delivery — 150,000 ₫ to central and nearby districts of Ho Chi Minh City.</div></section>
 <section class="nv"><h2>How to order — 3 steps</h2><div class="nv-g nv-g3 nv-steps"><div class="nv-c"><b>Message us</b><p>The occasion, date and address or hotel.</p></div><div class="nv-c"><b>We agree</b><p>The contents and the price.</p></div><div class="nv-c"><b>We make it and deliver</b><p>We send a photo report and deliver.</p></div></div><div class="nv-btns"><a href="https://wa.me/37443529162?text=Hello,%20I'd%20like%20to%20order%20flowers" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://t.me/babaskin_o" target="_blank" rel="noopener noreferrer">Telegram</a><a class="o" href="/hcmc/catalog-en.html">Full catalog →</a></div></section>
 <!--REVIEWS-START-->
     <section class="reveal py-10 px-4 border-b border-stone-100">
@@ -738,8 +738,8 @@ document.querySelectorAll('a[href*="wa.me"], a[href*="t.me"], a[href*="instagram
         var t=nt(), sec=t.h*3600+t.m*60+t.s;
         if(sec<7*3600||sec>=21*3600){ el.style.display='none'; return; }
         el.style.display='';
-        if(sec>=17*3600){ el.textContent='⏱ orders for today are closed — message our operator for tomorrow'; return; }
-        var diff=17*3600-sec, p=function(n){return('0'+n).slice(-2);};
+        if(sec>=15*3600){ el.textContent='⏱ orders for today are closed — message our operator for tomorrow'; return; }
+        var diff=15*3600-sec, p=function(n){return('0'+n).slice(-2);};
         el.textContent='⏱ urgent order for today — time left '+p(Math.floor(diff/3600))+':'+p(Math.floor(diff%3600/60))+':'+p(diff%60);
     }
     update(); setInterval(update,1000);
@@ -806,6 +806,6 @@ document.querySelectorAll('a[href*="wa.me"], a[href*="t.me"], a[href*="instagram
   }
 })();
 </script>
-    <script src="/cart.js?v=20261224b" defer></script><script src="/js/gifts.js?v=20261224a" defer></script>
+    <script src="/cart.js?v=20261224b" defer></script><script src="/js/gifts.js?v=20261224b" defer></script>
 </body>
 </html>

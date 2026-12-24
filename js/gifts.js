@@ -7,7 +7,7 @@
    Мягкие игрушки: TOYS ниже (по 300 000 ₫, можно купить отдельно). */
 (function () {
   var BIG = 3000000;
-  var HC = /^\/hcmc\//.test(location.pathname);   // 24.12.2026: в Хошимине игрушек и наборов нет — только тара, гранулы, открытка
+  var HC = /^\/hcmc\//.test(location.pathname);   // Хошимин: подарки те же, но подарочных наборов нет
   var TOYS = [
     { id: "dop-myagkaya-igrushka-7", price: 300000, img: "/img/products/dop-myagkaya-igrushka-7/1.webp", name: { ru: "Белый мишка с красным бантом", en: "White teddy bear with a red bow", ko: "빨간 리본 흰 곰 인형" } },
     { id: "dop-myagkaya-igrushka-8", price: 300000, img: "/img/products/dop-myagkaya-igrushka-8/1.webp", name: { ru: "Бежевый мишка с коричневым бантом", en: "Beige teddy bear with a brown bow", ko: "갈색 리본 베이지 곰 인형" } },
@@ -52,7 +52,7 @@
       total += it.price * it.qty;
       if (has(it, "r51") || has(it, "r101") || has(it, "mixed")) { flowers = true; if (!isBasket(it.id)) bouquet = true; }
     });
-    var tier = !HC && total >= BIG ? "D" : (flowers ? "A" : "");
+    var tier = total >= BIG ? "D" : (flowers ? "A" : "");
     return { tier: tier, total: total, flowers: flowers, bouquet: bouquet };
   }
   function gifts(st, l) {
@@ -65,10 +65,10 @@
   }
   function hints(st, l) {
     var t = T[lang(l)], h = [];
-    if (!st.total || HC) return h;
+    if (!st.total) return h;
     if (st.tier === "D") return [t.top];
     var LL = lang(l), web = !/\/tg\//.test(location.pathname);
-    var cat = "/catalog-" + (LL === "ko" ? "ko" : LL) + ".html#";
+    var cat = (HC ? "/hcmc" : "") + "/catalog-" + (LL === "ko" ? "ko" : LL) + ".html#";
     var B = {
       ru: { set: "Добавить подарочный набор ↓", more: "Выбрать в каталоге →" },
       en: { set: "Add a gift set ↓", more: "Open the catalog →" },
@@ -78,7 +78,7 @@
       return '<a href="' + href + '"' + (scroll ? ' data-scroll="' + scroll + '"' : '') + ' style="display:inline-block;margin:7px 6px 0 0;background:#c0687a;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:9px">' + txt + '</a>';
     };
     var txt = t.hToy.replace("{x}", fmt(BIG - st.total));
-    var onCart = /\/cart\.html$/.test(location.pathname) && document.getElementById("setBox");
+    var onCart = !HC && /\/cart\.html$/.test(location.pathname) && document.getElementById("setBox");
     var links = onCart ? btn("#setBox", B.set, "setBox") + btn(cat, B.more) : btn(cat, B.more);
     h.push(web ? txt + '<br>' + links : txt);
     return h;

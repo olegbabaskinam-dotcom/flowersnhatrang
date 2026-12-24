@@ -16,7 +16,7 @@
       out:'<b>배달 불가:</b> 외곽 지역 — 12군, 빈떤, 9군, 투득, 냐베, 빈짠, 혹몬, 꾸찌, 껀저.'}};
   function L(){var l=(window.FLW_LANG||document.documentElement.lang||'ru').slice(0,2);return T[l]?l:'ru';}
   function inside(a,o){var c=false;for(var i=0,j=P.length-1;i<P.length;j=i++){if(((P[i][1]>o)!==(P[j][1]>o))&&(a<(P[j][0]-P[i][0])*(o-P[i][1])/(P[j][1]-P[i][1])+P[i][0]))c=!c;}return c;}
-  window.HC_ZONE={poly:P,inside:inside};
+  window.HC_ZONE={poly:P,no:N,inside:inside};
   function lib(cb){
     if(window.L&&window.L.map)return cb();
     var B='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
@@ -24,7 +24,7 @@
     var s=document.createElement('script');s.src=B+'js';s.crossOrigin='anonymous';s.integrity='sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==';s.onload=cb;document.head.appendChild(s);
   }
   function text(el){var t=T[L()];
-    el.querySelector('.hz-h').textContent=t.hint;
+    var hh=el.querySelector('.hz-h'); if(hh) hh.textContent=t.hint;
     var row=function(b,x){return '<div style="display:flex;align-items:center;gap:10px"><span style="flex:0 0 44px;border-top:'+b+'"></span><span>'+x+'</span></div>';};
     el.querySelector('.hz-l').innerHTML=row('4px solid #a94f63',t.l1)+row('3px dashed #44403c',t.l2);
     el.querySelector('.hz-t').innerHTML='<p style="margin:0 0 6px">'+t.in_+'</p><p style="margin:0">'+t.out+'</p>';}
@@ -37,11 +37,14 @@
     m.on('click',function(e){var t=T[L()];F.popup().setLatLng(e.latlng).setContent('<b>'+(inside(e.latlng.lat,e.latlng.lng)?t.yes:t.no)+'</b>').openOn(m);});
     if(window.ResizeObserver)new ResizeObserver(function(){m.invalidateSize();if(!el._fit&&el.offsetWidth){el._fit=1;m.fitBounds(V);}}).observe(el);
   });}
-  function init(){[].forEach.call(document.querySelectorAll('.hcZone'),function(el){
+  function init(){
+    [].forEach.call(document.querySelectorAll('.hcZoneLegend'),function(el){   // корзина: только подписи, карта — в форме
+      el.innerHTML='<div class="hz-l" style="display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:#1a1a1a"></div><div class="hz-t" style="font-size:13px;line-height:1.5;color:#57534e;margin-top:8px"></div>';text(el);setTimeout(function(){text(el);},700);});
+    [].forEach.call(document.querySelectorAll('.hcZone'),function(el){
     el.innerHTML='<div class="hz-h" style="text-align:center;font-size:13px;color:#78716c;margin-bottom:8px"></div><div class="hz-m" style="height:clamp(300px,60vw,420px);border-radius:20px;border:1px solid #f0e0e5;overflow:hidden;position:relative;z-index:0;background:#f5f5f4"></div><div class="hz-l" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:14px;font-weight:600;color:#1a1a1a;text-align:left"></div><div class="hz-t" style="font-size:14px;line-height:1.5;color:#57534e;margin-top:12px;text-align:left"></div>';
     text(el);setTimeout(function(){text(el);},700);
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(r){if(r.some(function(x){return x.isIntersecting;})){io.disconnect();draw(el);}},{rootMargin:'400px'});io.observe(el);}else draw(el);
   });
-    document.addEventListener('click',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('.hcZone'),text);},150);});}
+    document.addEventListener('click',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('.hcZone,.hcZoneLegend'),text);},150);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

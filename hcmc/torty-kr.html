@@ -378,7 +378,7 @@
                 <a href="catalog/51-malinovaya-roza-belaya-upakovka-prazdnichnyy-tort-ko.html" class="p-5 flex flex-col flex-grow">
                     <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">화이트 포장 라즈베리 장미 51송이 + 축하 케이크</h3>
                     <p class="combo-note">🎁 구성: 장미 51송이 · 케이크</p>
-                    <p class="text-stone-600 text-xs mb-3 flex-grow">생일이나 기념일을 위한 고급 선물 듀오. 화이트 포장의 코랄·라즈베리 장미 51송이 풍성한 부케와 그린 드립으로 장식하고 크림·핑크 장미와 안개꽃을 올린 축하 케이크. 케이크에는 초, 접시, 포크가 함께 제공됩니다. 호치민 카카오톡 상담원 주문 가능하며</p>
+                    <p class="text-stone-600 text-xs mb-3 flex-grow">생일이나 기념일을 위한 고급 선물 듀오. 화이트 포장의 코랄·라즈베리 장미 51송이 풍성한 부케와 그린 드립으로 장식하고 크림·핑크 장미와 안개꽃을 올린 축하 케이크. 케이크에는 초, 접시, 포크가 함께 제공됩니다. 호치민 온라인 주문 가능하며</p>
                     <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 600 000 동</p>
                     <p class="text-stone-500 text-xs mb-4">≈ $64 · 88 000 원</p>
                     <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">자세히 →</span>
@@ -1152,8 +1152,8 @@ document.querySelectorAll('a[href*="kakao.com"], a[href*="instagram.com"]').forE
         var t=nt(), sec=t.h*3600+t.m*60+t.s;
         if(sec<7*3600||sec>=21*3600){ el.style.display='none'; return; }
         el.style.display='';
-        if(sec>=17*3600){ el.textContent='⏱ 오늘 주문은 마감되었습니다 — 내일 배송은 카카오톡으로 문의하세요'; return; }
-        var diff=17*3600-sec, p=function(n){return('0'+n).slice(-2);};
+        if(sec>=15*3600){ el.textContent='⏱ 오늘 주문은 마감되었습니다 — 내일 배송은 카카오톡으로 문의하세요'; return; }
+        var diff=15*3600-sec, p=function(n){return('0'+n).slice(-2);};
         el.textContent='⏱ 오늘 긴급 주문 마감까지 '+p(Math.floor(diff/3600))+':'+p(Math.floor(diff%3600/60))+':'+p(diff%60);
     }
     update(); setInterval(update,1000);
@@ -1220,6 +1220,6 @@ document.querySelectorAll('a[href*="kakao.com"], a[href*="instagram.com"]').forE
   }
 })();
 </script>
-    <script src="/cart.js?v=20261224b" defer></script><script src="/js/gifts.js?v=20261224a" defer></script>
+    <script src="/cart.js?v=20261224b" defer></script><script src="/js/gifts.js?v=20261224b" defer></script>
 </body>
 </html>
