@@ -1,5 +1,5 @@
 /* Правило (03.11.2026): проданные товары всегда после тех, что в наличии */
-(function(){function s(){try{var seen=[];document.querySelectorAll('.product-card').forEach(function(c){var p=c.parentNode;if(p&&seen.indexOf(p)<0)seen.push(p);});seen.forEach(function(p){var sold=[];Array.prototype.slice.call(p.children).forEach(function(c){if(c.classList.contains('product-card')&&c.querySelector('.sold-badge'))sold.push(c);});sold.forEach(function(c){p.appendChild(c);});});}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+(function(){function s(){try{var seen=[];document.querySelectorAll('.product-card').forEach(function(c){var p=c.parentNode;if(p&&seen.indexOf(p)<0)seen.push(p);});seen.forEach(function(p){var sold=[];Array.prototype.slice.call(p.children).forEach(function(c){if(c.classList.contains('product-card')&&c.querySelector('.sold-badge,.hc-soon-b'))sold.push(c);});sold.forEach(function(c){p.appendChild(c);});});}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
 /* Градиент Instagram для цветных иконок (30.09.2026) */
 (function(){function a(){try{if(document.getElementById('igGradDefs'))return;document.body.insertAdjacentHTML('afterbegin','<svg id="igGradDefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs></svg>');}catch(e){}}if(document.body)a();else document.addEventListener('DOMContentLoaded',a);})();
 /* ============================================================
@@ -82,7 +82,7 @@
         var P = {}; (d.products || []).forEach(function (p) { P[p.slug] = p; });
         var c2 = read(), ch = false;
         /* 24.12.2026: в Хошимине только цветы и торты — убираем из корзины то, чего нет в /hcmc/products.json */
-        if (HC && d.products && d.products.length) { var n2 = c2.length; c2 = c2.filter(function (x) { return !!P[baseId(x.id)]; }); ch = c2.length !== n2; }
+        if (HC && d.products && d.products.length) { var n2 = c2.length; c2 = c2.filter(function (x) { var q = P[baseId(x.id)]; return !!q && !q.soon; }); ch = c2.length !== n2; }
         c2.forEach(function (x) {
           var p = P[baseId(x.id)]; if (!p || x.cat === "addon") return;
           if (p.price_vnd && x.price !== p.price_vnd) { x.price = p.price_vnd; ch = true; }
@@ -158,7 +158,7 @@
   }
   function injectButtons() {
     document.querySelectorAll(".product-card").forEach(function (card) {
-      if (card.querySelector(".flw-add")) return;
+      if (card.querySelector(".flw-add") || card.classList.contains("hc-soon")) return; // hc-soon = «Скоро в продаже» (Хошимин)
       var d = parseCard(card);
       if (!d || !d.price) return;
       // «подробнее» делаем вторичной кнопкой (контур), чтобы не было двух одинаковых
@@ -196,7 +196,7 @@
   // страница товара (detail): цена в .price-box
   function injectProductPage() {
     var pb = document.querySelector(".price-box");
-    if (!pb || document.querySelector(".flw-add-detail")) return;
+    if (!pb || pb.classList.contains("hc-soon-p") || document.querySelector(".flw-add-detail")) return;
     var m = location.pathname.match(/catalog\/(.+?)-(?:ru|en|ko)\.html/);
     var id = m ? m[1] : location.pathname;
     var h1 = document.querySelector("h1");

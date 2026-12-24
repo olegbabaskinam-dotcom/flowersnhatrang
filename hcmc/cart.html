@@ -198,7 +198,7 @@ var I18N_RAW={
  z_total:{ru:"Итого к оплате",en:"Total to pay",ko:"결제 총액"},
  zone_prefix:{ru:"🚚 Зона доставки: ",en:"🚚 Delivery zone: ",ko:"🚚 배달 지역: "},
  surcharge_pre:{ru: "",en: "",ko: ""},
- zone_min:{ru: "Минимальный заказ — 1 000 000 ₫ (букет из 51 розы), без учёта доставки.",en: "Minimum order — 1,000,000 ₫ (a bouquet of 51 roses), delivery not included.",ko: "최소 주문 금액은 배달비 제외 1,000,000동(장미 51송이 꽃다발)입니다."},
+ zone_min:{ru: "Минимальный заказ — 1 500 000 ₫ (букет из 51 розы).",en: "Minimum order — 1,500,000 ₫ (a bouquet of 51 roses).",ko: "최소 주문 금액은 1,500,000동(장미 51송이 꽃다발)입니다."},
  amt_delivery:{ru:"доставка",en:"delivery",ko:"배달"},
  amt_free_full:{ru:"доставка бесплатно",en:"free delivery",ko:"무료 배달"},
  search_unavail:{ru:"Поиск недоступен — включите карту кнопкой «Моё местоположение» или введите детали ниже",en:"Search unavailable — enable the map via 'My location' or enter the details below",ko:"검색을 사용할 수 없습니다 — '내 위치' 버튼으로 지도를 켜거나 아래에 세부 정보를 입력하세요"},
@@ -213,7 +213,7 @@ var I18N_RAW={
  err_addr:{ru:"Укажите адрес доставки — найдите в поиске или нажмите «Моё местоположение».",en:"Enter the delivery address — search or tap 'My location'.",ko:"배달 주소를 입력하세요 — 검색하거나 '내 위치'를 누르세요."},
  err_airport:{ru:"✈️ Доставка в аэропорт и южнее аэропорта не осуществляется. Укажите адрес севернее аэропорта.",en:"✈️ We don't deliver to the airport or south of it. Please enter an address north of the airport.",ko:"✈️ 공항 및 공항 남쪽은 배달 불가합니다. 공항 북쪽 주소를 입력해 주세요."},
  err_outside:{ru: "❌ Извините, по этому адресу доставить не сможем — он вне зоны доставки. Возим в центр и ближние районы Хошимина (зелёная зона на карте).",en: "❌ Sorry, we can’t deliver to this address — it is outside our delivery zone. We deliver to central and nearby districts of Ho Chi Minh City (the green zone on the map).",ko: "❌ 죄송합니다. 배달 지역을 벗어난 주소라 배달할 수 없습니다. 호치민 중심 및 인근 지역(지도의 초록색 구역)만 배달합니다."},
- err_min:{ru: "Минимальный заказ — 1 000 000 ₫ (букет из 51 розы). У вас {x} — добавьте товары.",en: "Minimum order — 1,000,000 ₫ (a bouquet of 51 roses). You have {x} — please add items.",ko: "최소 주문 금액은 1,000,000동(장미 51송이 꽃다발)입니다. 현재 {x} — 상품을 추가해 주세요."},
+ err_min:{ru: "Минимальный заказ — 1 500 000 ₫ (букет из 51 розы). У вас {x} — добавьте товары.",en: "Minimum order — 1,500,000 ₫ (a bouquet of 51 roses). You have {x} — please add items.",ko: "최소 주문 금액은 1,500,000동(장미 51송이 꽃다발)입니다. 현재 {x} — 상품을 추가해 주세요."},
  err_send:{ru:"Не удалось отправить. Проверьте интернет и попробуйте ещё раз.",en:"Couldn't send. Check your connection and try again.",ko:"전송하지 못했습니다. 인터넷을 확인하고 다시 시도해 주세요."},
  err_receipt:{ru:"Не удалось отправить чек. Попробуйте ещё раз.",en:"Couldn't send the receipt. Please try again.",ko:"영수증을 전송하지 못했습니다. 다시 시도해 주세요."}
 };
@@ -496,8 +496,8 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
 <section style="padding:30px 16px 6px;max-width:1024px;margin:0 auto;width:100%;"><div style="position:relative;border-radius:24px;overflow:hidden;height:clamp(220px,34vw,320px);background:#3a3a3a;"><img src="/img/site/cart-banner.webp" alt="Корзина" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;" width="1600" height="1067" loading="lazy" decoding="async"><div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.62),rgba(0,0,0,.12));"></div><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,6vw,56px);"><p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fce8ee;opacity:.9;margin:0 0 12px;" data-i18n="cart_kicker">ваш заказ</p><h1 class="font-serif" style="font-size:clamp(30px,5.4vw,52px);font-style:italic;color:#fff;line-height:1.08;margin:0;" data-i18n="cart_title">Корзина</h1></div></div></section><section id="cartView" style="padding:28px 0 6px;"><div class="flw-wrap"><div class="cur" id="curBox" style="display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;"></div><div id="taraFlag" data-i18n="taraFlag" style="display:inline-block;background:#fff1f4;border:1.5px solid #e3a5b4;color:#a8566a;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;line-height:1.4;margin:0 0 16px;">🎁 К каждому букету в подарок — тара, гранулы и открытка с вашим текстом (по желанию)</div><div id="list"></div><div id="sumBox"></div><div id="cakeWarn" style="display:none;background:#fff4f4;border:1px solid #f3cccc;color:#9b2c2c;border-radius:14px;padding:12px 15px;font-size:15px;margin-top:12px;" data-i18n="cakeWarn">🎂 Торт можно заказать только вместе с букетом. Добавьте к заказу что-то ещё.</div><div id="cakeInfo" style="display:none;background:#fdf6ec;border:1.5px solid #ecd3a8;color:#5f4514;border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.45;margin:4px 0 14px;"></div><div id="giftBox"></div><div id="setBox"></div><div id="addonBox"></div></div></section><!--HCMC-KEEP-->
 <!--HCMC-ORDER-->
 <script>
-/* 24.12.2026: онлайн-заказ в Хошимине открыт. Доставка всегда 150 000 ₫ — и до выбора адреса */
-(function(){var DEL=150000,N={ru:'Хошимин',en:'Ho Chi Minh City',ko:'호치민'};
+/* 24.12.2026: онлайн-заказ в Хошимине открыт. Доставка бесплатная — и до выбора адреса */
+(function(){var DEL=0,N={ru:'Хошимин',en:'Ho Chi Minh City',ko:'호치민'};
   Object.defineProperty(window,'__delFee',{get:function(){return DEL;},set:function(){}});
   Object.defineProperty(window,'__delLabel',{get:function(){return N[window.FLW_LANG]||N.ru;},set:function(){}});
 })();
@@ -732,21 +732,8 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
                     <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">51 розовая роза в белой упаковке</h3>
 
                     <p class="text-stone-600 text-xs mb-3 flex-grow">нежный букет из 51 пионовидной розовой розы в белой упаковке — романтичный подарок</p>
-                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 донгов</p>
-                    <p class="text-stone-500 text-xs mb-4">≈ $40 · 3 600 ₽</p>
-                    <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
-                </a>
-            </div>
-            <div class="reveal product-card bg-white rounded-2xl overflow-hidden flex flex-col group" data-cat="mixed" data-color="">
-                <div class="pcard-slider">
-                    <img src="/img/products/7-vetok-liliy/1.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide active" width="800" height="926" decoding="async"><img src="/img/products/7-vetok-liliy/2.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/3.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/4.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/5.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="900" height="1200" decoding="async"><img src="/img/products/7-vetok-liliy/6.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/7-vetok-liliy/7.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async"><img src="/img/products/7-vetok-liliy/8.webp" alt="7 веток лилий Хошимин доставка" loading="lazy" class="pcard-slide" width="1200" height="900" decoding="async">
-                    <button type="button" class="pcard-arrow pcard-prev" aria-label="prev">‹</button><button type="button" class="pcard-arrow pcard-next" aria-label="next">›</button><div class="pcard-dots"><span class="pcard-dot active"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
-                </div>
-                <a href="catalog/7-vetok-liliy-ru.html" class="p-5 flex flex-col flex-grow">
-                    <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">7 веток лилий</h3>
-                    <p class="text-stone-600 text-xs mb-3 flex-grow">свежие белые лилии в белой упаковке — нежный и ароматный букет</p>
-                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">600 000 донгов</p>
-                    <p class="text-stone-500 text-xs mb-4">≈ $24 · 2 200 ₽</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 500 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $60 · 5 400 ₽</p>
                     <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
                 </a>
             </div>
@@ -758,8 +745,8 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
                 <a href="catalog/51-belaya-roza-s-evkaliptom-ru.html" class="p-5 flex flex-col flex-grow">
                     <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">51 белая роза с эвкалиптом</h3>
                     <p class="text-stone-600 text-xs mb-3 flex-grow">элегантный букет белых роз с веточками эвкалипта</p>
-                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 000 000 донгов</p>
-                    <p class="text-stone-500 text-xs mb-4">≈ $40 · 3 600 ₽</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">1 500 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $60 · 5 400 ₽</p>
                     <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
                 </a>
             </div>
@@ -798,8 +785,8 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
                 <a href="catalog/151-fioletovaya-roza-ru.html" class="p-5 flex flex-col flex-grow">
                     <h3 class="font-serif text-xl font-bold mb-1" style="color:#1a1a1a;">151 фиолетовая роза</h3>
                     <p class="text-stone-600 text-xs mb-3 flex-grow">грандиозный букет из фиолетовых роз — максимальное впечатление</p>
-                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">2 000 000 донгов</p>
-                    <p class="text-stone-500 text-xs mb-4">≈ $80 · 7 200 ₽</p>
+                    <p class="font-bold text-base mb-0.5" style="color:#1a1a1a;">2 500 000 донгов</p>
+                    <p class="text-stone-500 text-xs mb-4">≈ $100 · 9 000 ₽</p>
                     <span class="btn-rose-filled text-center font-medium py-2.5 px-4 rounded-xl text-xs w-full">подробнее →</span>
                 </a>
             </div>
@@ -819,7 +806,7 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
         </div>
         <div class="sf-copy">&copy; 2026 Surprise Service Ho Chi Minh. все права защищены.</div>
     </footer>
-<script src="/cart.js?v=20261224b"></script><script src="/js/gifts.js?v=20261224b"></script>
+<script src="/cart.js?v=20261224d"></script><script src="/js/gifts.js?v=20261224d"></script>
 <script>/*MARK-CARD-JS*/
 (function(){
   document.querySelectorAll('.pcard-slider').forEach(function(sl){
@@ -1106,18 +1093,18 @@ document.addEventListener('DOMContentLoaded',function(){applyI18n();});
     var grand=total+delFee;
     sum.innerHTML='<div style="background:#fff;border:1px solid #f0e0e5;border-radius:16px;padding:16px 18px;margin-top:4px">'+
       '<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+tr('itemsCount')+'</span><span>'+Cart.count()+' '+tr('pcs')+'</span></div>'+
-      (delFee>0?'<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+tr('deliveryWord')+' · '+(window.__delLabel||"")+'</span><span style="color:#8a6d3b;font-weight:600">'+money(delFee)+'</span></div>':'')+
+      (delFee>0?'<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+tr('deliveryWord')+' · '+(window.__delLabel||"")+'</span><span style="color:#8a6d3b;font-weight:600">'+money(delFee)+'</span></div>':(window.__outside?'':'<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+tr('deliveryWord')+'</span><span style="color:#256b3c;font-weight:600">'+tr('z_free')+'</span></div>'))+
       '<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:21px;font-weight:800"><span>'+tr('total')+'</span><span>'+money(grand)+'</span></div>'+
       (CUR!=="VND"?'<div style="display:flex;justify-content:space-between;padding:4px 0;color:#78716c;font-size:13px"><span>'+tr('inVnd')+'</span><span>'+window.fmtMoney(grand,"VND")+'</span></div>':'')+
       '</div>'+
-      ((!cakeBlocked&&total<1000000)?'<div style="background:#fdf6ec;border:1px solid #f3e2c7;color:#8a6d3b;border-radius:12px;padding:10px 13px;font-size:13px;margin-top:12px">'+tr('zone_min')+'</div>':'')+
+      ((!cakeBlocked&&total<1500000)?'<div style="background:#fdf6ec;border:1px solid #f3e2c7;color:#8a6d3b;border-radius:12px;padding:10px 13px;font-size:13px;margin-top:12px">'+tr('zone_min')+'</div>':'')+
       (cakeBlocked?'<div style="background:#fdf6ec;border:1px solid #f3e2c7;color:#8a6d3b;border-radius:12px;padding:10px 13px;font-size:13px;margin-top:12px">'+tr('cakeBlockedNote')+'</div>':'')+
       '<a class="flw-btn flw-btn-outline" style="display:block;margin-top:10px" href="/hcmc/'+tr('href_catalog')+'">'+tr('addMore')+'</a>';
   }
   document.addEventListener("cart:change",render);
   render();
 </script>
-<script src="/hcmc/js/zone.js?v=20261224c"></script>
+<script src="/hcmc/js/zone.js?v=20261224d"></script>
 <script>
 /* ================== КОНФИГ ================== */
 const CONFIG = {
@@ -1284,7 +1271,7 @@ function isAirport(){ return false; }
 function isIsland(){ return false; }
 var PORT_MAPS="https://maps.app.goo.gl/c5muBjFmnKhqNNGi8";  // порт: Vinpearl Land Terminal — реальный причал (паром+канатка), 12.1975954,109.2151318
 /* 5 ЗОН ДОСТАВКИ (полигоны, [lat,lng]). Точка-в-полигоне. Границы = контуры Олега 23.08. */
-var HC_FEE=150000, HC_MIN=1000000;   // 24.12.2026: минимальный заказ = букет из 51 розы
+var HC_FEE=0, HC_MIN=1500000;   // 24.12.2026: минимальный заказ = букет из 51 розы
 var DZONES={hcmc:{fee:HC_FEE,slots:2,min:HC_MIN,label:"Хошимин",poly:[[10.80594,106.60654],[10.80868,106.60678],[10.81837,106.61396],[10.81983,106.61596],[10.819,106.62029],[10.82063,106.62384],[10.82495,106.62751],[10.83401,106.63202],[10.84154,106.64696],[10.8458,106.66255],[10.84697,106.6746],[10.84615,106.68836],[10.84509,106.68917],[10.8386,106.68939],[10.83262,106.69217],[10.83187,106.69419],[10.83238,106.69598],[10.83534,106.69967],[10.83942,106.70262],[10.83435,106.70855],[10.82401,106.71095],[10.82092,106.71658],[10.82197,106.72485],[10.82439,106.72911],[10.82663,106.73104],[10.81722,106.74023],[10.8057,106.74821],[10.793,106.75409],[10.7795,106.75769],[10.76558,106.7589],[10.75167,106.75768],[10.73816,106.75408],[10.72546,106.7482],[10.71095,106.73759],[10.7002,106.72558],[10.70552,106.72435],[10.71044,106.72519],[10.71779,106.7218],[10.71998,106.71217],[10.71917,106.70837],[10.72318,106.70687],[10.72456,106.70484],[10.72479,106.68993],[10.7307,106.6902],[10.73486,106.69349],[10.7372,106.69375],[10.74027,106.69116],[10.73951,106.68554],[10.73813,106.68351],[10.7342,106.68227],[10.73474,106.67657],[10.73603,106.67322],[10.73201,106.66706],[10.73347,106.6632],[10.73044,106.65002],[10.72704,106.6427],[10.69959,106.62846],[10.70664,106.61987],[10.71448,106.61257],[10.71616,106.61732],[10.71789,106.61872],[10.74131,106.62185],[10.74381,106.62107],[10.74686,106.62345],[10.75742,106.62472],[10.77729,106.62071],[10.78959,106.61634],[10.80437,106.60866]]}};
 function pointInPoly(la,ln,poly){var x=ln,y=la,inside=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var yi=poly[i][0],xi=poly[i][1],yj=poly[j][0],xj=poly[j][1];var intersect=((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);if(intersect)inside=!inside;}return inside;}
 function zoneForPoint(la,ln){for(var k in DZONES){if(pointInPoly(la,ln,DZONES[k].poly))return {key:k,label:window.__delLabel,fee:DZONES[k].fee,slots:DZONES[k].slots,min:DZONES[k].min};}return null;}
@@ -1496,11 +1483,11 @@ form.addEventListener('submit',async e=>{
   if(!latlng){ err.textContent=tr('err_addr'); return; }
   if(window.__outside){ err.textContent=(window.__delLabel==='аэропорт')?tr('err_airport'):tr('err_outside'); return; }
   if(!form.deliveryTime.value){ err.textContent=tr('err_time'); return; }
-  // доставка по зоне + минимум 1 000 000 ₫ в платные зоны
+  // доставка по зоне + минимум 1 500 000 ₫
   var delFee=window.__delFee||0, delLabel=window.__delLabel||'Хошимин';
   var subtotal=(window.Cart?Cart.total():0);
   if(subtotal>0) window.__orderTotal=subtotal+delFee;
-  if(delFee>0 && subtotal>0 && subtotal<HC_MIN){
+  if(subtotal>0 && subtotal<HC_MIN){
     err.textContent=tr('err_min').replace('{label}',delLabel).replace('{x}',window.fmtMoney(subtotal,'VND'));
     return;
   }
