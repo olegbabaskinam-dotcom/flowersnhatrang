@@ -87,7 +87,7 @@ var I18N_RAW={
  special_closed:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @surprise_service_nhatrang. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @surprise_service_nhatrang. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
  special_closed_btn:{ru:"Онлайн-заказы закрыты до 21 октября",en:"Online ordering closed until October 21",ko:"10월 21일까지 온라인 주문 마감"},
  special_delivery_closed:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @surprise_service_nhatrang. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @surprise_service_nhatrang. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
- special_dec:{ru:"🌸 Здравствуйте! 1 декабря до 15:00 и весь день 2 декабря онлайн-оформление заказов закрыто. С 3 декабря работаем в обычном режиме, с 07:00 до 21:00. Спасибо за понимание!",en:"🌸 Hello! Online ordering is closed on December 1 until 15:00 and all day on December 2. From December 3 we work as usual, 07:00–21:00. Thank you for understanding!",ko:"🌸 안녕하세요! 12월 1일 15:00까지, 12월 2일은 하루 종일 온라인 주문이 마감됩니다. 12월 3일부터 평소대로 07:00~21:00 운영합니다. 양해해 주셔서 감사합니다!"},
+ special_dec:{ru:"🌸 Здравствуйте! 31 декабря мы работаем с 07:00 до 18:00: онлайн-заказы и доставка — только в эти часы. С 1 января работаем в обычном режиме, с 07:00 до 21:00. С наступающим Новым годом!",en:"🌸 Hello! On December 31 we work from 07:00 to 18:00: online orders and delivery are available only during these hours. From January 1 we work as usual, 07:00–21:00. Happy New Year!",ko:"🌸 안녕하세요! 12월 31일은 07:00~18:00에 운영하며, 온라인 주문과 배달도 이 시간에만 가능합니다. 1월 1일부터는 평소대로 07:00~21:00 운영합니다. 새해 복 많이 받으세요!"},
  special_date_sep3:{ru:"Здравствуйте! 3 сентября заказы принимаем только до 14:00. 4 сентября мы не работаем. Спасибо за понимание 🌸",en:"Hello! On September 3, we accept orders only until 14:00. We are closed on September 4. Thank you for understanding 🌸",ko:"안녕하세요! 9월 3일 주문은 14:00까지만 접수합니다. 9월 4일은 휴무입니다. 양해해 주셔서 감사합니다 🌸"},
  special_date_sep4:{ru:"🌸 Извините! В связи с повышенным спросом (20 октября — Вьетнамский женский день) заказы на 17–20 октября принимаются только напрямую через оператора: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @surprise_service_nhatrang. Онлайн-оформление доступно на даты с 21 октября.",en:"🌸 We're sorry! Due to high demand (October 20 is Vietnamese Women's Day), orders for October 17–20 are accepted only directly through our operator: Telegram @babaskin_o · WhatsApp +374 43 529162 · Instagram @surprise_service_nhatrang. Online ordering is available for dates from October 21.",ko:"🌸 죄송합니다! 수요 급증(10월 20일 베트남 여성의 날)으로 10월 17일~20일 주문은 상담원을 통해서만 직접 접수합니다: 카카오톡(위 버튼) · Instagram @nhatrang.kkot. 온라인 주문은 10월 21일 이후 날짜로 가능합니다."},
  help:{ru:"💬 Есть вопросы или нужна помощь с выбором и оформлением? Напишите нам лично — ответим быстро:",en:"💬 Questions or need help choosing and ordering? Message us directly — we reply fast:",ko:"💬 궁금한 점이 있거나 선택·주문에 도움이 필요하신가요? 바로 메시지 주세요 — 빠르게 답변드립니다:"},
@@ -1183,17 +1183,18 @@ function ntParts(now){
 }
 function pad(n){return n<10?'0'+n:''+n}
 function isoDate(t){return t.y+'-'+pad(t.mo)+'-'+pad(t.d)}
-function isClosedDeliveryDate(iso){return iso==='2026-12-02'} // 02.12.2026 не работаем (Олег)
+function isClosedDeliveryDate(iso){return false} // полностью закрытых дней сейчас нет
+const SHORT_DAY='2026-12-31', SHORT_END=18; // 31.12.2026 работаем 07:00–18:00 (Олег), с 01.01 обычный режим
 function skipClosedDeliveryDate(base){
   while(isClosedDeliveryDate(base.getUTCFullYear()+'-'+pad(base.getUTCMonth()+1)+'-'+pad(base.getUTCDate()))) base.setUTCDate(base.getUTCDate()+1);
   return base;
 }
 function specialOrderClosed(now){
   const t=ntParts(now), d=isoDate(t);
-  return (d==='2026-12-01'&&t.h<15)||d==='2026-12-02'; // онлайн-оформление закрыто 01.12 до 15:00 и весь день 02.12; 03.12 само открывается
+  return d===SHORT_DAY&&(t.h<7||t.h>=SHORT_END); // 31.12 онлайн-оформление только 07:00–18:00 (время Вьетнама); 01.01 само открывается
 }
 function updateSpecialOrderUi(){
-  const t=ntParts(), d=isoDate(t), active=false; // плашка 01–02.12 показывается только по нажатию «Оформить заказ»
+  const t=ntParts(), d=isoDate(t), active=false; // плашка 31.12 показывается только по нажатию «Оформить заказ»
   const notice=document.getElementById('specialScheduleNotice');
   if(notice){ notice.classList.toggle('hidden',!active); notice.textContent=specialOrderClosed()?tr('special_closed'):tr('special_schedule'); }
   const btn=document.getElementById('submitBtn');
@@ -1225,11 +1226,9 @@ async function rebuildTimes(){
   const inp=document.getElementById('deliveryDate');
   if(inp.value && inp.value<MIN_DATE){ inp.value=MIN_DATE; }
   const selectedDate=inp.value;
-  const adjusted=isClosedDeliveryDate(selectedDate);
-  if(adjusted) inp.value='2026-12-03';
   const dateNotice=document.getElementById('dateScheduleNotice');
   if(dateNotice){
-    const key=isClosedDeliveryDate(selectedDate)?'special_dec':'';
+    const key=(selectedDate===SHORT_DAY||isClosedDeliveryDate(selectedDate))?'special_dec':'';
     dateNotice.classList.toggle('hidden',!key);
     dateNotice.textContent=key?tr(key):'';
   }
@@ -1237,20 +1236,20 @@ async function rebuildTimes(){
   const zone=window.__zoneKey;
   if(!zone || window.__outside){ sel.innerHTML='<option value="">'+tr('time_need_addr')+'</option>'; hint.textContent=tr('time_need_addr'); return; }
   let startMin=((inp.value===MIN_DATE)?MIN_START:7)*60;
-  if(inp.value==='2026-12-01') startMin=Math.max(startMin,15*60); // 01.12 доставка только с 15:00
+  const endH=(inp.value===SHORT_DAY)?SHORT_END:21; // 31.12 последняя доставка в 18:00
   sel.innerHTML='<option value="">'+tr('time_loading')+'</option>'; hint.textContent=tr('time_loading');
   const myDate=inp.value;
   try{
     const r=await fetch(CONFIG.BUHPROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'slotsPublic',date:myDate,zone:zone})}).then(x=>x.json());
     if(document.getElementById('deliveryDate').value!==myDate) return; // дата успела смениться
     let free=(r&&r.ok&&r.free)?r.free:[];
-    free=free.filter(function(t){var p2=t.split(':');return (+p2[0]*60+ +p2[1])>=startMin;});
+    free=free.filter(function(t){var p2=t.split(':');var m2=+p2[0]*60+ +p2[1];return m2>=startMin&&m2<=endH*60;});
     if(zone==='camranh'){ free=free.filter(function(t){var hh=+t.split(':')[0];return hh>=7&&hh<=20;}); } // CAMRANH_HOURS: Камрань 07:00–20:00
     if(!free.length){ sel.innerHTML='<option value="">'+tr('time_full')+'</option>'; hint.textContent=tr('time_full'); return; }
     sel.innerHTML=""; free.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o);});
     hint.textContent=tr('time_pick_hint');
   }catch(e){
-    sel.innerHTML=""; for(var h=Math.max(Math.ceil(startMin/60),zone==='camranh'?7:0);h<=(zone==='camranh'?20:21);h++){var o=document.createElement('option');o.value=pad(h)+":00";o.textContent=pad(h)+":00";sel.appendChild(o);}
+    sel.innerHTML=""; for(var h=Math.max(Math.ceil(startMin/60),zone==='camranh'?7:0);h<=Math.min(endH,zone==='camranh'?20:21);h++){var o=document.createElement('option');o.value=pad(h)+":00";o.textContent=pad(h)+":00";sel.appendChild(o);}
     hint.textContent=tr('time_pick_hint');
   }
 }

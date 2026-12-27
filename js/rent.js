@@ -97,6 +97,9 @@
     // прокрутить календарь так, чтобы первым был сегодняшний день (на телефоне видно ближайшие даты)
     try{ var w=root.querySelector('.rq-wrap'), th=root.querySelector('.rq-t th.now'), it=root.querySelector('.rq-t th.it'); if(w&&th&&it) w.scrollLeft=Math.max(0,th.offsetLeft-it.offsetWidth); }catch(_){}
   }
+  // 31.12.2026 работаем 07:00–18:00 (Олег); с 01.01 обычный режим
+  var SHORT_DAY='2026-12-31', SHORT_END=18, SHORT_TXT={ru:'🌸 Здравствуйте! 31 декабря мы работаем с 07:00 до 18:00: онлайн-заказы и доставка — только в эти часы. С 1 января работаем в обычном режиме, с 07:00 до 21:00. С наступающим Новым годом!',en:'🌸 Hello! On December 31 we work from 07:00 to 18:00: online orders and delivery are available only during these hours. From January 1 we work as usual, 07:00–21:00. Happy New Year!',ko:'🌸 안녕하세요! 12월 31일은 07:00~18:00에 운영하며, 온라인 주문과 배달도 이 시간에만 가능합니다. 1월 1일부터는 평소대로 07:00~21:00 운영합니다. 새해 복 많이 받으세요!'}[L];
+  function shortClosed(){ var n=new Date(Date.now()+7*36e5); return n.toISOString().slice(0,10)===SHORT_DAY&&(n.getUTCHours()<7||n.getUTCHours()>=SHORT_END); }
   function form(){
     var box=document.getElementById('rqForm'); if(!box) return;
     if(!S.sel.length){ box.innerHTML=''; return; }
@@ -104,11 +107,11 @@
     if(!S.e){ box.innerHTML='<div class="rq-f"><div class="rq-sum">'+T.deliv+': <b>'+dm(S.s)+'</b><br>'+T.pickEnd+'</div><button type="button" class="rq-lnk" data-reset="1">'+T.reset+'</button></div>'; return; }
     var n=days(S.s,S.e), per=price(n), tot=per*S.sel.length;
     var names=S.data.items.filter(function(x){ return S.sel.indexOf(x.id)>=0; }).map(function(x){ return '№'+x.num+' '+esc(itemName(x)); }).join(', ');
-    var topt=function(v){ var o=''; for(var t=420;t<=1260;t+=30){ var hh=two(Math.floor(t/60))+':'+two(t%60); o+='<option'+(hh===v?' selected':'')+'>'+hh+'</option>'; } return o; };
+    var topt=function(v,ds){ var o='', T1=ds===SHORT_DAY?SHORT_END*60:1260; for(var t=420;t<=T1;t+=30){ var hh=two(Math.floor(t/60))+':'+two(t%60); o+='<option'+(hh===v?' selected':'')+'>'+hh+'</option>'; } return o; };
     var keep=function(id){ var el=document.getElementById(id); return el?el.value:''; };
     var v={st:keep('rq_st')||'10:00',et:keep('rq_et')||'18:00',h:keep('rq_h'),r:keep('rq_r'),g:keep('rq_g'),c:keep('rq_c'),ch:keep('rq_ch')||CH[0],e:keep('rq_e'),n:keep('rq_n')};
     box.innerHTML='<div class="rq-f"><div class="rq-sum">👶 '+names+'<br>'+T.deliv+': <b>'+dm(S.s)+'</b> → '+T.pick+': <b>'+dm(S.e)+'</b> · '+n+' '+T.days+(n>30?' — <b>'+T.max+'</b>':'')+'<br>'+T.sum+': <b>'+money(tot)+'</b>'+(S.sel.length>1?' ('+money(per)+' '+T.perOne+')':'')+(n>7?'<br><small>'+T.more+'</small>':'')+'</div>'+
-      '<div class="rq-2"><div><label>'+T.deliv+' · '+T.time+'</label><select id="rq_st">'+topt(v.st)+'</select></div><div><label>'+T.pick+' · '+T.time+'</label><select id="rq_et">'+topt(v.et)+'</select></div></div>'+
+      '<div class="rq-2"><div><label>'+T.deliv+' · '+T.time+'</label><select id="rq_st">'+topt(v.st,S.s)+'</select></div><div><label>'+T.pick+' · '+T.time+'</label><select id="rq_et">'+topt(v.et,S.e)+'</select></div></div>'+(S.s===SHORT_DAY||S.e===SHORT_DAY?'<p class="rq-note">'+SHORT_TXT+'</p>':'')+
       '<label>'+T.hotel+'</label><input id="rq_h" value="'+esc(v.h)+'" autocomplete="off">'+
       '<div class="rq-2"><div><label>'+T.room+'</label><input id="rq_r" value="'+esc(v.r)+'"></div><div><label>'+T.chan+'</label><select id="rq_ch">'+CH.map(function(c){ return '<option'+(c===v.ch?' selected':'')+'>'+c+'</option>'; }).join('')+'</select></div></div>'+
       '<label>'+T.guest+'</label><input id="rq_g" value="'+esc(v.g)+'" autocomplete="name">'+
@@ -134,6 +137,7 @@
   function send(){
     var err=document.getElementById('rqErr'), btn=document.getElementById('rqGo'); err.textContent='';
     var g=function(id){ return (document.getElementById(id).value||'').trim(); };
+    if(shortClosed()){ err.textContent=SHORT_TXT; return; }
     if(!S.sel.length){ err.textContent=T.pickItem; return; }
     if(!g('rq_h')){ err.textContent=T.eHotel; return; } if(!g('rq_r')){ err.textContent=T.eRoom; return; }
     if(!g('rq_g')){ err.textContent=T.eGuest; return; } if(!g('rq_c')){ err.textContent=T.eContact; return; }

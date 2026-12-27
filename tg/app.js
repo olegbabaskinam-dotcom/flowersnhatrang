@@ -400,18 +400,19 @@ function ntParts(now) {
 }
 function pad(n) { return n < 10 ? "0" + n : "" + n; }
 function isoDate(t) { return t.y + "-" + pad(t.mo) + "-" + pad(t.d); }
-function isClosedDeliveryDate(iso) { return iso === "2026-12-02"; } // 02.12.2026 не работаем (Олег)
-var DEC_TXT = "🌸 Здравствуйте! 1 декабря до 15:00 и весь день 2 декабря онлайн-оформление заказов закрыто. С 3 декабря работаем в обычном режиме, с 07:00 до 21:00. Спасибо за понимание!";
+function isClosedDeliveryDate(iso) { return false; } // полностью закрытых дней сейчас нет
+var SHORT_DAY = "2026-12-31", SHORT_END = 18; // 31.12.2026 работаем 07:00–18:00 (Олег), с 01.01 обычный режим
+var DEC_TXT = "🌸 Здравствуйте! 31 декабря мы работаем с 07:00 до 18:00: онлайн-заказы и доставка — только в эти часы. С 1 января работаем в обычном режиме, с 07:00 до 21:00. С наступающим Новым годом!";
 function skipClosedDeliveryDate(base) {
   while (isClosedDeliveryDate(base.getUTCFullYear() + "-" + pad(base.getUTCMonth() + 1) + "-" + pad(base.getUTCDate()))) base.setUTCDate(base.getUTCDate() + 1);
   return base;
 }
 function specialOrderClosed(now) {
   var t = ntParts(now), d = isoDate(t);
-  return (d === "2026-12-01" && t.h < 15) || d === "2026-12-02"; // онлайн-оформление закрыто 01.12 до 15:00 и весь день 02.12; 03.12 само открывается
+  return d === SHORT_DAY && (t.h < 7 || t.h >= SHORT_END); // 31.12 онлайн-оформление только 07:00–18:00 (время Вьетнама); 01.01 само открывается
 }
 function updateSpecialOrderUi() {
-  var t = ntParts(), d = isoDate(t), active = false; // плашка 01–02.12 — только по нажатию «Оформить заказ»
+  var t = ntParts(), d = isoDate(t), active = false; // плашка 31.12 — только по нажатию «Оформить заказ»
   var notice = document.getElementById("specialScheduleNotice");
   if (notice) {
     notice.classList.toggle("hidden", !active);
@@ -442,11 +443,9 @@ async function rebuildTimes() {
   var inp = document.getElementById("deliveryDate");
   if (inp.value && inp.value < MIN_DATE) inp.value = MIN_DATE;
   var selectedDate = inp.value;
-  var adjusted = isClosedDeliveryDate(selectedDate);
-  if (adjusted) inp.value = "2026-12-03";
   var dateNotice = document.getElementById("dateScheduleNotice");
   if (dateNotice) {
-    var message = isClosedDeliveryDate(selectedDate)
+    var message = (selectedDate === SHORT_DAY || isClosedDeliveryDate(selectedDate))
       ? DEC_TXT
       : "";
     dateNotice.classList.toggle("hidden", !message);
@@ -456,20 +455,20 @@ async function rebuildTimes() {
   var zone = window.__zoneKey;
   if (!zone || window.__outside) { sel.innerHTML = '<option value="">Сначала укажите адрес на карте</option>'; hint.textContent = "Сначала укажите адрес на карте"; return; }
   var startMin = ((inp.value === MIN_DATE) ? MIN_START : 7) * 60;
-  if (inp.value === "2026-12-01") startMin = Math.max(startMin, 15 * 60); // 01.12 доставка только с 15:00
+  var endH = (inp.value === SHORT_DAY) ? SHORT_END : 21; // 31.12 последняя доставка в 18:00
   sel.innerHTML = '<option value="">Загружаем свободное время…</option>'; hint.textContent = "Загружаем свободное время…";
   var myDate = inp.value;
   try {
     var r = await fetch(CONFIG.BUHPROXY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "slotsPublic", date: myDate, zone: zone }) }).then(function (x) { return x.json(); });
     if (document.getElementById("deliveryDate").value !== myDate) return;
     var free = (r && r.ok && r.free) ? r.free : [];
-    free = free.filter(function (t) { var p2 = t.split(":"); return (+p2[0] * 60 + +p2[1]) >= startMin; });
+    free = free.filter(function (t) { var p2 = t.split(":"); var m2 = +p2[0] * 60 + +p2[1]; return m2 >= startMin && m2 <= endH * 60; });
     if (window.__zoneKey === "camranh" || (typeof zone !== "undefined" && zone === "camranh")) { free = free.filter(function (t) { var hh = +t.split(":")[0]; return hh >= 7 && hh <= 20; }); } // CAMRANH_HOURS: Камрань 07:00–20:00
     if (!free.length) { sel.innerHTML = '<option value="">На этот день всё занято — выберите другой день</option>'; hint.textContent = "На этот день всё занято — выберите другой день"; return; }
     sel.innerHTML = ""; free.forEach(function (t) { var o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o); });
     hint.textContent = "Выберите удобное время прибытия — доставим ±10–15 мин";
   } catch (e) {
-    sel.innerHTML = ""; var _cr = (window.__zoneKey === "camranh" || (typeof zone !== "undefined" && zone === "camranh")); for (var h = Math.max(Math.ceil(startMin / 60), _cr ? 7 : 0); h <= (_cr ? 20 : 21); h++) { var o = document.createElement("option"); o.value = pad(h) + ":00"; o.textContent = pad(h) + ":00"; sel.appendChild(o); }
+    sel.innerHTML = ""; var _cr = (window.__zoneKey === "camranh" || (typeof zone !== "undefined" && zone === "camranh")); for (var h = Math.max(Math.ceil(startMin / 60), _cr ? 7 : 0); h <= Math.min(endH, _cr ? 20 : 21); h++) { var o = document.createElement("option"); o.value = pad(h) + ":00"; o.textContent = pad(h) + ":00"; sel.appendChild(o); }
     hint.textContent = "Выберите удобное время прибытия — доставим ±10–15 мин";
   }
 }
