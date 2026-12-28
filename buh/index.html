@@ -204,6 +204,7 @@
     <div class="tile" onclick="openExpense()"><span class="ic">🔴</span>Расход</div>
     <div class="tile" onclick="openTransfer()"><span class="ic">🔁</span>Перевод</div>
     <div class="tile bk-only" onclick="openBikes()"><span class="ic">🏍</span>Байки</div>
+    <div class="tile fl-only" onclick="openCompany()"><span class="ic">🏙</span>Живая компания</div>
     <div class="tile fl-only" onclick="openAnalytics()"><span class="ic">📊</span>Аналитика</div>
     <div class="tile" onclick="openXfer()"><span class="ic">🔀</span>Между бух.</div>
     <div class="tile fl-only" onclick="openHorizon()"><span class="ic">📅</span>Горизонт</div>
@@ -1703,6 +1704,16 @@ function anDelta(c,p,invert){ if(p==null||c==null||!p) return '<span class="an-d
   var x=Math.round((c-p)/Math.abs(p)*100); if(!x) return '<span class="an-d">= как раньше</span>';
   var good=invert?x<0:x>0; return '<span class="an-d '+(good?'up':'dn')+'">'+(x>0?'▲ +':'▼ ')+x+'%</span>'; }
 function anTile(t,v,d,sub){ return '<div class="an-t"><div class="muted">'+t+'</div><div class="an-v">'+v+'</div>'+(d||'')+(sub?'<div class="an-s">'+sub+'</div>':'')+'</div>'; }
+// 🏙 Живая компания (28.12.2026): 3D-экран двух городов, только чтение. Код экрана — /buh/company.js, грузится по нажатию.
+function openCompany(){
+  var show=function(){ try{ if(tg&&tg.disableVerticalSwipes) tg.disableVerticalSwipes(); }catch(e){}
+    openCompanyView(function(a,q){ return api(a,q,true); }, function(){ try{ if(tg&&tg.enableVerticalSwipes) tg.enableVerticalSwipes(); }catch(e){} }); };
+  if(window.openCompanyView){ show(); return; }
+  loader(true); var s=document.createElement('script'); s.src='/buh/company.js?v=20261228a';
+  s.onload=function(){ loader(false); show(); };
+  s.onerror=function(){ loader(false); s.remove(); toast('Экран не загрузился, попробуйте ещё раз'); };
+  document.body.appendChild(s);
+}
 function openAnalytics(){
   var v=document.getElementById('v-analytics');
   if(!v){ v=document.createElement('div'); v.id='v-analytics'; document.body.appendChild(v); }
