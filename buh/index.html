@@ -133,6 +133,11 @@
   .kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border-bottom:none}
   .kv b{white-space:nowrap}
   .booktag{font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:8px;padding:2px 8px}
+  /* 🎯 2027 год: большая кнопка, шкала заполняется цветом слева направо */
+  .y27{display:block;position:relative;overflow:hidden;width:100%;border:2px solid #c2416c;border-radius:20px;background:#fdf1f5;color:#54264f;text-align:left;padding:22px 18px 20px;margin:0 0 14px;font-family:inherit}
+  .y27>i{position:absolute;left:0;top:0;bottom:0;width:0;background:#f2a9c1;transition:width .8s}
+  .y27>span{position:relative;display:block}.y27t{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.3px}.y27s{font-size:15px;font-weight:600;margin-top:9px}
+  .y27:active{opacity:.9}
   /* 👶 календарь аренды колясок */
   .rc-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .rc{border-collapse:separate;border-spacing:0;font-size:12px}
@@ -182,6 +187,7 @@
 
 <!-- ГЛАВНЫЙ -->
 <div id="v-main" class="hidden">
+  <button class="y27 fl-only" id="y27" onclick="openYear()"><i id="y27fill"></i><span class="y27t">2027 год: 1 миллиард донгов чистой прибыли</span><span class="y27s" id="y27s">Старт 5 января 2027</span></button>
   <h1>💰 Бухгалтерия <span class="booktag" id="bookTitle"></span></h1>
   <div class="card"><div class="muted">Какая бухгалтерия</div><div class="seg" id="bookSeg" style="margin-top:8px"><button data-b="flowers" onclick="switchBook('flowers')">🌸 Цветы</button><button onclick="openAnalytics()">📊 Аналитика</button></div></div>
 
@@ -748,7 +754,7 @@ async function saveStart(){
 
 // ---------- ГЛАВНЫЙ ----------
 function render(res){
-  STATE=res; cacheState(res); applyBookUi();
+  STATE=res; cacheState(res); applyBookUi(); y27Load();
   // прогноз
   var f=res.forecast||{}, fc=document.getElementById('fcBlock');
   fc.className='fc '+(f.enough?'ok':'no');
@@ -1710,6 +1716,20 @@ function openCompany(){
     openCompanyView(function(a,q){ return api(a,q,true); }, function(){ try{ if(tg&&tg.enableVerticalSwipes) tg.enableVerticalSwipes(); }catch(e){} }); };
   if(window.openCompanyView){ show(); return; }
   loader(true); var s=document.createElement('script'); s.src='/buh/company.js?v=20261228a';
+  s.onload=function(){ loader(false); show(); };
+  s.onerror=function(){ loader(false); s.remove(); toast('Экран не загрузился, попробуйте ещё раз'); };
+  document.body.appendChild(s);
+}
+// 🎯 «2027 год: 1 миллиард» (30.12.2026): кнопка вверху главного экрана; экран игры — /buh/year.js, грузится по нажатию
+function y27Head(r){ if(!r||!r.ok) return; var p=Math.max(0,Math.min(1,r.sum/r.goal)),f=document.getElementById('y27fill'),s=document.getElementById('y27s'); if(!f||!s) return;
+  f.style.width=(p*100)+'%'; var pc=(p*100).toFixed(1).replace('.',',')+'%';
+  s.textContent=r.started?(fmt(r.sum,'₫')+' · '+pc+(r.miss?' · не посчитано заказов: '+r.miss:'')):'Старт 5 января 2027'; }
+var Y27AT=0;
+function y27Load(){ if(BOOK==='bikes'||Date.now()-Y27AT<6e5) return; Y27AT=Date.now(); api('yrMoney',{head:1},true).then(y27Head).catch(function(){}); }
+function openYear(){
+  var show=function(){ openYearView(function(a,q){ return api(a,q,true); }, y27Head); };
+  if(window.openYearView){ show(); return; }
+  loader(true); var s=document.createElement('script'); s.src='/buh/year.js?v=20261230a';
   s.onload=function(){ loader(false); show(); };
   s.onerror=function(){ loader(false); s.remove(); toast('Экран не загрузился, попробуйте ещё раз'); };
   document.body.appendChild(s);
